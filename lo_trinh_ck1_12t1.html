@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lộ trình Tổng lực Ôn thi Cuối HK1 - Lớp 12T1</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #090d16;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Layout & Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #0f1624; }
+    ::-webkit-scrollbar-thumb { background: #293548; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b4c66; }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #11192c 0%, #0d1422 60%, #131c31 100%);
+      border: 1px solid #1f2b42;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+    .hero-sub {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #172236;
+      border: 1px solid #283753;
+      color: #cbd5e1;
+    }
+    .chip-accent {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+    }
+    .chip-danger {
+      background: rgba(244, 63, 94, 0.13);
+      border-color: rgba(244, 63, 94, 0.38);
+      color: #fda4af;
+    }
+    .chip-ok {
+      background: rgba(16, 185, 129, 0.13);
+      border-color: rgba(16, 185, 129, 0.38);
+      color: #6ee7b7;
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      background: #0b101c;
+      border: 1px solid #1d283d;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 9px;
+      background: #182235;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0ea5e9, #22c55e);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Exam counter strip */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .counter-card {
+      background: #0f1626;
+      border: 1px solid #1e2a40;
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .counter-info { min-width: 0; }
+    .counter-subj {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .counter-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+    }
+    .counter-target {
+      font-size: 11.5px;
+      color: #64748b;
+      font-weight: 500;
+    }
+    .counter-btns {
+      display: flex;
+      gap: 4px;
+    }
+    .mini-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #283650;
+      background: #162033;
+      color: #cbd5e1;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .mini-btn:hover { background: #22324f; color: #fff; border-color: #3b5278; }
+
+    /* Tabs Navigation */
+    .tabs-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .tab-btn {
+      background: transparent;
+      color: #94a3b8;
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      border-radius: 8px 8px 0 0;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover {
+      color: #e2e8f0;
+      background: #11192b;
+    }
+    .tab-btn.active {
+      color: #38bdf8;
+      background: #111a2e;
+      border-color: #1e2d4a;
+      border-bottom-color: #38bdf8;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Critique Banner */
+    .critique-box {
+      background: #101829;
+      border: 1px solid #223250;
+      border-left: 3px solid #38bdf8;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+    }
+    .critique-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 700;
+      font-size: 13px;
+      color: #bae6fd;
+    }
+    .critique-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .critique-item {
+      background: #0b101d;
+      border: 1px solid #1b273d;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+    .critique-item strong { color: #f8fafc; display: block; margin-bottom: 3px; }
+
+    /* Filter Toolbar */
+    .toolbar {
+      background: #0f1625;
+      border: 1px solid #1d293f;
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .filter-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-right: 4px;
+    }
+    .pill-btn {
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid #24324a;
+      background: #141e31;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill-btn:hover { background: #1c2a44; color: #fff; }
+    .pill-btn.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+    .action-btn {
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid #2a3954;
+      background: #162033;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .action-btn:hover { background: #1f2e49; color: #fff; }
+    .action-btn.toggle-on {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #10b981;
+      color: #6ee7b7;
+    }
+    .action-btn.danger {
+      border-color: rgba(244, 63, 94, 0.4);
+      color: #fda4af;
+    }
+    .action-btn.danger.confirming {
+      background: #e11d48;
+      border-color: #fb7185;
+      color: #ffffff;
+    }
+
+    /* Subject Badges */
+    .subj-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .s-ly    { background: rgba(14, 165, 233, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .s-hoa   { background: rgba(249, 115, 22, 0.16); color: #fb923c; border: 1px solid rgba(251, 146, 60, 0.38); }
+    .s-dia   { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.38); }
+    .s-toan  { background: rgba(99, 102, 241, 0.18); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.38); }
+    .s-anh   { background: rgba(168, 85, 247, 0.18); color: #c084fc; border: 1px solid rgba(192, 132, 252, 0.38); }
+    .s-van   { background: rgba(236, 72, 153, 0.16); color: #f472b6; border: 1px solid rgba(244, 114, 182, 0.38); }
+    .s-su    { background: rgba(234, 179, 8, 0.16);  color: #facc15; border: 1px solid rgba(250, 204, 21, 0.38); }
+    .s-fixed { background: rgba(100, 116, 139, 0.2); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.3); }
+    .s-exam  { background: rgba(244, 63, 94, 0.22);  color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.5); }
+
+    /* Time Slot Badges */
+    .slot-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .sl-early { background: #1e1b4b; color: #a5b4fc; border: 1px solid #3730a3; }
+    .sl-morn  { background: #0c2d48; color: #7dd3fc; border: 1px solid #0369a1; }
+    .sl-noon  { background: #1f2937; color: #cbd5e1; border: 1px solid #374151; }
+    .sl-aft   { background: #2b1d0e; color: #fdba74; border: 1px solid #9a3412; }
+    .sl-eve   { background: #132a24; color: #6ee7b7; border: 1px solid #047857; }
+    .sl-late  { background: #2a1228; color: #f0abfc; border: 1px solid #86198f; }
+
+    /* Day Cards */
+    .days-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .day-card {
+      background: #0f1625;
+      border: 1px solid #1e2a40;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .day-card.exam-day {
+      border-color: rgba(244, 63, 94, 0.45);
+      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.12);
+    }
+    .day-header {
+      background: #131c30;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #1d2940;
+      cursor: pointer;
+    }
+    .day-card.exam-day .day-header {
+      background: linear-gradient(90deg, rgba(136, 19, 55, 0.35) 0%, #131c30 65%);
+    }
+    .day-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+    .day-date {
+      font-size: 15px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .day-tag {
+      font-size: 12px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+    .day-prog {
+      font-size: 12px;
+      font-weight: 700;
+      color: #7dd3fc;
+      font-variant-numeric: tabular-nums;
+    }
+    .tasks-container {
+      display: flex;
+      flex-direction: column;
+    }
+    .task-row {
+      display: grid;
+      grid-template-columns: 28px 155px 1fr;
+      gap: 12px;
+      padding: 11px 16px;
+      border-bottom: 1px solid #172133;
+      align-items: flex-start;
+      transition: background 0.12s;
+    }
+    .task-row:last-child { border-bottom: none; }
+    .task-row:hover { background: #131d31; }
+    .task-row.done {
+      opacity: 0.48;
+      background: #0b101b;
+    }
+    .task-row.done .task-title {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+    .task-row.is-exam {
+      background: rgba(244, 63, 94, 0.08);
+      border-left: 3px solid #f43f5e;
+    }
+    .task-row.is-fixed {
+      background: rgba(100, 116, 139, 0.06);
+    }
+
+    .task-check {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: #22c55e;
+      cursor: pointer;
+    }
+    .task-time-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: flex-start;
+    }
+    .task-clock {
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+    .task-main { min-width: 0; }
+    .task-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 4px;
+    }
+    .task-title {
+      font-weight: 700;
+      color: #f1f5f9;
+      font-size: 13.5px;
+    }
+    .task-detail {
+      font-size: 12.5px;
+      color: #94a3b8;
+      margin: 0;
+    }
+
+    @media (max-width: 680px) {
+      .task-row {
+        grid-template-columns: 24px 1fr;
+        gap: 8px;
+        padding: 11px 12px;
+      }
+      .task-time-col {
+        grid-column: 2;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+      }
+      .task-main { grid-column: 2; }
+    }
+
+    /* Tab 2: HSXS Calculator */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: #0f1625;
+      border: 1px solid #1e2a40;
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #94a3b8;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .table-card {
+      background: #0f1625;
+      border: 1px solid #1e2a40;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.score-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+    .score-table th {
+      background: #131c30;
+      color: #94a3b8;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 11px 13px;
+      border-bottom: 1px solid #1f2d46;
+    }
+    .score-table td {
+      padding: 11px 13px;
+      border-bottom: 1px solid #172133;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+    .score-table tr:last-child td { border-bottom: none; }
+    .score-table tr:hover td { background: #131c2e; }
+
+    .ck-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ck-input {
+      width: 64px;
+      background: #090e18;
+      border: 1px solid #2b3b59;
+      border-radius: 6px;
+      color: #f8fafc;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      padding: 4px 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .ck-input:focus { outline: none; border-color: #38bdf8; }
+    .tbm-num {
+      font-size: 15.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .raw-num {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-left: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tab 3 & Tab 4 Grids */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 14px;
+    }
+    .info-card {
+      background: #0f1625;
+      border: 1px solid #1e2a40;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .info-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1b263b;
+    }
+    .info-card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin: 0;
+    }
+    .weight-row {
+      margin-bottom: 6px;
+    }
+    .weight-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 3px;
+    }
+    .weight-track {
+      height: 6px;
+      background: #172235;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .weight-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .clean-list {
+      margin: 0;
+      padding-left: 17px;
+      font-size: 12.8px;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .clean-list li strong { color: #f8fafc; }
+    .trap-box {
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.28);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 12.3px;
+      color: #fecdd3;
+    }
+    .trap-box strong { color: #fda4af; }
+    .note-area {
+      width: 100%;
+      min-height: 82px;
+      background: #090e18;
+      border: 1px solid #263550;
+      border-radius: 8px;
+      color: #e2e8f0;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 12.5px;
+      resize: vertical;
+    }
+    .note-area:focus { outline: none; border-color: #38bdf8; }
+    .note-hint {
+      font-size: 11px;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Timeline blocks in Tab 4 */
+    .pace-step {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #1e2a40;
+      font-size: 12.8px;
+    }
+    .pace-step:last-child { border-bottom: none; }
+    .pace-time {
+      font-weight: 800;
+      color: #38bdf8;
+      font-variant-numeric: tabular-nums;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: #64748b;
+      background: #0f1625;
+      border: 1px dashed #1f2d46;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-title">LỘ TRÌNH TỔNG LỰC ÔN THI CUỐI HK1 — LỚP 12T1</h1>
+          <div class="hero-sub">
+            <span class="chip chip-accent">Tổ hợp A01: Toán – Lý – Anh</span>
+            <span class="chip">12 Ngày All-in: Tối 29/12/2026 → 09/01/2027</span>
+            <span class="chip chip-danger">Mục tiêu: HSXS (≥ 6 môn 9.0+, mọi môn ≥ 6.5)</span>
+          </div>
+        </div>
+        <div id="liveExamCountdown" class="chip chip-ok">Chế độ Cực Đoan: Bật</div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span><strong>Tiến độ chiến dịch:</strong> <span id="progText">0 / 0 ca hoàn thành</span></span>
+          <span id="progPercent" style="font-weight:800;color:#38bdf8;">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progFill" class="progress-bar-fill"></div>
+        </div>
+        <div class="counter-grid" id="examCounters"></div>
+      </div>
+    </header>
+
+    <!-- TABS NAV -->
+    <nav class="tabs-nav" role="tablist">
+      <button class="tab-btn active" data-tab="tab-schedule">1. Lịch trình 12 ngày</button>
+      <button class="tab-btn" data-tab="tab-hsxs">2. Tính điểm HSXS</button>
+      <button class="tab-btn" data-tab="tab-matrix">3. Trọng tâm & Ma trận</button>
+      <button class="tab-btn" data-tab="tab-tactics">4. Chiến thuật phòng thi</button>
+    </nav>
+
+    <!-- ==================== TAB 1: LỊCH TRÌNH 12 NGÀY ==================== -->
+    <section id="tab-schedule" class="tab-panel active">
+      <div class="critique-box">
+        <div class="critique-header" id="toggleCritique">
+          <span>PHẢN BIỆN & TỐI ƯU CHIẾN THUẬT ĐÃ ÁP DỤNG (Bấm để thu gọn / mở rộng)</span>
+          <span id="critiqueArrow">▾</span>
+        </div>
+        <div class="critique-grid" id="critiqueBody">
+          <div class="critique-item">
+            <strong>1. Chống sập nguồn Hóa (9.25+) & Địa (9.5+)</strong>
+            Nếu đợi thi xong Lý (05/01) mới đụng Hóa & Địa thì 36h không kịp nhớ 100% mệnh đề Đúng/Sai. Lộ trình đã gài 25% ca "gieo nền + 5 đề Hóa + 4 đề Địa" ngay trong Đợt 1 để Đợt 2 bùng nổ lên 10 đề/môn.
+          </div>
+          <div class="critique-item">
+            <strong>2. Bão 16 đề Vật lí theo chu trình khép kín</strong>
+            Không cày mù quáng: mỗi đề 40p bắt buộc đi kèm 50–70p mổ xẻ từng ý Đúng/Sai, ghi Sổ Bẫy Lý Thuyết và định kỳ sau 24–48h giải lại toàn bộ câu từng sai trên giấy trắng.
+          </div>
+          <div class="critique-item">
+            <strong>3. Điều chỉnh học thêm tuần thi (05–08/01)</strong>
+            Vật lí thi xong sáng T3 (05/01), nên tối T4 (06/01) & tối T6 (08/01) cần xin nghỉ Lý học thêm để cứu Hóa–Địa và Toán–Sử. Đêm thường ngủ 00:45–05:00 (+30p trưa), riêng đêm sát ngày thi chốt ngủ 23:00–23:30.
+          </div>
+        </div>
+      </div>
+
+      <!-- FILTER TOOLBAR -->
+      <div class="toolbar">
+        <div class="filter-row">
+          <div class="filter-group" id="phaseFilters">
+            <span class="filter-label">Giai đoạn:</span>
+            <button class="pill-btn active" data-phase="all">Tất cả (12 ngày)</button>
+            <button class="pill-btn" data-phase="p1">Đợt 1: Bão Đề Lý & Gieo Nền (29/12–04/01)</button>
+            <button class="pill-btn" data-phase="p2">Đợt 2: Sinh Tử Hóa – Địa (05/01–07/01)</button>
+            <button class="pill-btn" data-phase="p3">Đợt 3: Văn – Anh & Toán – Sử (07/01–09/01)</button>
+          </div>
+          <div class="filter-group">
+            <button class="action-btn" id="btnHideDone">Ẩn việc đã xong</button>
+            <button class="action-btn danger" id="btnReset">Reset tiến độ</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-group" id="subjFilters">
+            <span class="filter-label">Môn học:</span>
+            <button class="pill-btn active" data-subj="all">Tất cả</button>
+            <button class="pill-btn" data-subj="ly">Vật lí</button>
+            <button class="pill-btn" data-subj="hoa">Hóa học</button>
+            <button class="pill-btn" data-subj="dia">Địa lí</button>
+            <button class="pill-btn" data-subj="toan">Toán</button>
+            <button class="pill-btn" data-subj="anh">Tiếng Anh</button>
+            <button class="pill-btn" data-subj="van">Ngữ văn</button>
+            <button class="pill-btn" data-subj="su">Lịch sử</button>
+            <button class="pill-btn" data-subj="exam">Giờ thi chính thức</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="scheduleContainer" class="days-list"></div>
+    </section>
+
+    <!-- ==================== TAB 2: TÍNH ĐIỂM HSXS ==================== -->
+    <section id="tab-hsxs" class="tab-panel">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Số suất đạt ≥ 9.0 (Yêu cầu ≥ 6)</div>
+          <div class="kpi-value" id="kpiNineCount">6 / 6</div>
+          <div class="kpi-sub" id="kpiOverallStatus">Đạt chuẩn HSXS HK1</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Môn điểm thấp nhất (Yêu cầu ≥ 6.5)</div>
+          <div class="kpi-value" id="kpiMinSubj">--</div>
+          <div class="kpi-sub" id="kpiMinNote">Mọi môn đánh giá nhận xét: Đạt (Đ)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Đòn bẩy Vật lí kéo Cả năm ≥ 9.0</div>
+          <div class="kpi-value" id="kpiLyHk2">HK2 ≥ 9.2</div>
+          <div class="kpi-sub" id="kpiLySub">Công thức năm: (HK1 + 2×HK2) / 3 ≥ 8.95</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Điểm nghẽn quyết định (Suất 5 & 6)</div>
+          <div class="kpi-value" id="kpiBottleneck" style="font-size:18px;">Hóa & Địa</div>
+          <div class="kpi-sub" id="kpiBottleneckSub">Biên độ sai tối đa: Hóa 0.75đ · Địa 0.50đ</div>
+        </div>
+      </div>
+
+      <div class="toolbar" style="flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;">
+        <div class="filter-group">
+          <span class="filter-label">Kịch bản nhanh:</span>
+          <button class="pill-btn" id="presetTarget">Mục tiêu tối ưu (ĐMT)</button>
+          <button class="pill-btn" id="presetMinNine">Vừa khít 6 suất 9.0</button>
+          <button class="pill-btn" id="presetSlip">Giả lập sẩy chân Địa 8.75</button>
+        </div>
+        <span style="font-size:12px;color:#94a3b8;">ĐTB HK = (Tổng TX + 2×GK + 3×CK) / (Số cột TX + 5) · Làm tròn 1 chữ số thập phân (≥ 8.95 → 9.0)</span>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="score-table">
+            <thead>
+              <tr>
+                <th>Môn học</th>
+                <th>Điểm Thường xuyên (TX)</th>
+                <th>Giữa kỳ</th>
+                <th>Mốc CK1 cần đạt</th>
+                <th>Nhập thử Điểm CK1</th>
+                <th>ĐTB HK1</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="scoreTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="critique-box">
+        <div style="font-size:12.5px;color:#cbd5e1;">
+          <strong>Lưu ý chiến lược cả năm (Thông tư 22):</strong> Danh hiệu HSXS chung cuộc xét theo <strong>ĐTB cả năm ≥ 9.0 ở ít nhất 6 môn</strong> (kèm 3 môn GDTC, GDĐP, HĐTN-HN đạt mức Đạt và Rèn luyện Tốt). Chốt ngay 6/6 suất ở HK1 (GDQP, Tin, Toán, Anh, Hóa, Địa) sẽ giải phóng áp lực cực lớn cho HK2 luyện thi THPTQG & V-ACT; đồng thời giữ Vật lí HK1 ở mức <strong>8.5–8.6</strong> để làm "suất dự phòng thứ 7" ở HK2 (chỉ cần HK2 đạt 9.2 là cả năm Vật lí cán mốc 9.0).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TRỌNG TÂM & MA TRẬN ==================== -->
+    <section id="tab-matrix" class="tab-panel">
+      <div class="cards-grid">
+        <!-- TOÁN -->
+        <div class="info-card">
+          <div class="info-card-head">
+            <h3 class="info-card-title">Toán học (90 phút · TNKQ)</h3>
+            <span class="subj-badge s-toan">Sáng T7 09/01 · 7g35</span>
+          </div>
+          <div style="font-size:12.5px;color:#94a3b8;">
+            <strong>Cấu trúc 22 câu (34 ý):</strong> Phần I: 12 MCQ (3.0đ) · Phần II: 4 Đúng/Sai (4.0đ) · Phần III: 6 TLN (3.0đ).
+          </div>
+          <div>
+            <div class="weight-row">
+              <div class="weight-label"><span>1. Ứng dụng đạo hàm (có 2 câu TLN thực tiễn VD)</span><strong>42.5%</strong></div>
+              <div class="weight-track"><div class="weight-fill" style="width:42.5%;background:#818cf8;"></div></div>
+            </div>
+            <div class="weight-row">
+              <div class="weight-label"><span>2. Vectơ & Hệ trục Oxyz (có 3 câu TLN tọa độ VD)</span><strong>32.5%</strong></div>
+              <div class="weight-track"><div class="weight-fill" style="width:32.5%;background:#38bdf8;"></div></div>
+            </div>
+            <div class="weight-row">
+              <div class="weight-label"><span>3. Độ phân tán mẫu số liệu ghép nhóm</span><strong>25.0%</strong></div>
+              <div class="weight-track"><div class="weight-fill" style="width:25%;background:#34d399;"></div></div>
+            </div>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Đạo hàm:</strong> Đơn điệu/cực trị (10%), GTLN/GTNN (7.5%), tiệm cận (5%), đồ thị (5%), tối ưu thực tiễn (15%).</li>
+            <li><strong>Oxyz:</strong> Vectơ không gian (2.5%), hệ trục (7.5%), biểu thức tọa độ (22.5%).</li>
+            <li><strong>Thống kê:</strong> Khoảng biến thiên & tứ phân vị (12.5%), phương sai & độ lệch chuẩn (12.5%).</li>
+          </ul>
+          <div class="trap-box">
+            <strong>Bẫy chí mạng:</strong> Quên căn bậc hai khi chuyển từ phương sai sang độ lệch chuẩn; nhầm mút nửa khoảng $[a; b)$ ở tứ phân vị; làm tròn bước trung gian ở 5 câu TLN thực tiễn & Oxyz; xét thiếu điều kiện xác định của tiệm cận.
+          </div>
+        </div>
+
+        <!-- TIẾNG ANH -->
+        <div class="info-card">
+          <div class="info-card-head">
+            <h3 class="info-card-title">Tiếng Anh CB (60 phút · 8.0đ + 2.0đ Nói)</h3>
+            <span class="subj-badge s-anh">Chiều T6 08/01 · 14g05</span>
+          </div>
+          <div style="font-size:12.5px;color:#94a3b8;">
+            <strong>Phạm vi Units 1–5:</strong> Life stories · Multicultural world · Green living · Urbanisation · World of work. (Đề chung 32 câu × 0.25đ = 8.0đ).
+          </div>
+          <div>
+            <div class="weight-row">
+              <div class="weight-label"><span>Part B: Language in Use (11 câu · 2 bài Cloze Ads & Leaflet)</span><strong>2.75đ</strong></div>
+              <div class="weight-track"><div class="weight-fill" style="width:34.4%;background:#c084fc;"></div></div>
+            </div>
+            <div class="weight-row">
+              <div class="weight-label"><span>Part C: Reading Comprehension (10 câu · 1 bài đọc dài)</span><strong>2.50đ</strong></div>
+              <div class="weight-track"><div class="weight-fill" style="width:31.25%;background:#818cf8;"></div></div>
+            </div>
+            <div class="weight-row">
+              <div class="weight-label"><span>Part A: Listening (6 câu: 4 Đúng/Sai + 2 MCQ)</span><strong>1.50đ</strong></div>
+              <div class="weight-track"><div class="weight-fill" style="width:18.75%;background:#38bdf8;"></div></div>
+            </div>
+            <div class="weight-row">
+              <div class="weight-label"><span>Part D: Writing Arrangement (5 câu sắp xếp)</span><strong>1.25đ</strong></div>
+              <div class="weight-track"><div class="weight-fill" style="width:15.6%;background:#34d399;"></div></div>
+            </div>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Ngữ pháp trọng tâm:</strong> HTHT vs QKĐ/QKTD, động từ + giới từ, MĐQH <em>which</em> thay cả mệnh đề, so sánh kép (<em>The more... the more</em>), câu đơn/ghép/phức.</li>
+            <li><strong>Vũ khí sẵn có:</strong> Cày nát <strong>16 đề GV</strong> + tài liệu mở rộng Units 1–5 trong Notebook.</li>
+          </ul>
+          <div class="trap-box">
+            <strong>Bẫy chí mạng:</strong> Từ phủ định/từ đồng nghĩa đánh lạc hướng trong 4 câu Listening Đúng/Sai; câu <em>Sentence Insertion</em> & <em>Unstated detail (NOT/EXCEPT)</em> ở bài Reading; nhầm <em>which</em> (có dấu phẩy bổ nghĩa cả câu) với <em>that/what</em>.
+          </div>
+        </div>
+
+        <!-- ĐỊA LÍ -->
+        <div class="info-card">
+          <div class="info-card-head">
+            <h3 class="info-card-title">Địa lí CB (45 phút · Cần CK ≥ 9.5)</h3>
+            <span class="subj-badge s-dia">Sáng T5 07/01 · 8g55</span>
+          </div>
+          <div style="font-size:12.5px;color:#94a3b8;">
+            <strong>Suất 6/6 sinh tử:</strong> Chỉ được phép mất tối đa 0.5đ trên toàn bài thi.
+          </div>
+          <ul class="clean-list">
+            <li><strong>1. Dân cư:</strong> Quy mô, cơ cấu dân số vàng, già hóa, phân bố dân cư không đều & giải pháp.</li>
+            <li><strong>2. Lao động – việc làm:</strong> Chất lượng lao động tăng nhưng thiếu lao động tay nghề cao; chuyển dịch cơ cấu lao động.</li>
+            <li><strong>3. Đô thị hóa:</strong> Tỉ lệ dân thành thị tăng, mạng lưới đô thị mở rộng nhưng trình độ đô thị hóa còn thấp.</li>
+            <li><strong>4. Chuyển dịch cơ cấu kinh tế:</strong> Theo ngành (giảm nông-lâm-ngư, tăng công nghiệp-xây dựng & dịch vụ), thành phần, lãnh thổ.</li>
+            <li><strong>5. Phát triển nông nghiệp:</strong> Nông nghiệp hàng hóa, công nghệ cao, xanh; phân biệt rõ trồng trọt – chăn nuôi – lâm nghiệp – thủy sản.</li>
+          </ul>
+          <div class="trap-box">
+            <strong>Bẫy chí mạng:</strong> Gài từ tuyệt đối trong câu Đúng/Sai (<em>"tăng liên tục", "chiếm tỉ trọng lớn nhất", "đồng đều khắp cả nước"</em>); nhầm <strong>tốc độ tăng</strong> (%) với <strong>quy mô tuyệt đối</strong> (triệu người / tỉ đồng) khi tính câu Trả lời ngắn.
+          </div>
+        </div>
+
+        <!-- NGỮ VĂN -->
+        <div class="info-card">
+          <div class="info-card-head">
+            <h3 class="info-card-title">Ngữ văn (90 phút · Tự luận)</h3>
+            <span class="subj-badge s-van">Sáng T6 08/01 · 7g35</span>
+          </div>
+          <div style="font-size:12.5px;color:#94a3b8;">
+            <strong>An toàn 6.5 chỉ cần 4.0 · ĐMT 8.0 cần 8.5:</strong> Viết sạch, trúng từ khóa barem.
+          </div>
+          <ul class="clean-list">
+            <li><strong>Đọc hiểu (5.0đ – 5 câu, ngữ liệu ngoài SGK):</strong> 2 Nhận biết (1.5đ) · 2 Thông hiểu (2.0đ) · 1 Vận dụng (1.5đ). Thể loại: tiểu thuyết hiện đại, thơ cổ điển/lãng mạn/hiện đại, nghị luận, truyện truyền kỳ/kỳ ảo, hài kịch.</li>
+            <li><strong>Tiếng Việt bắt buộc nắm:</strong> Nói mỉa, nghịch ngữ, BPTT trong thơ, sửa lỗi logic / câu mơ hồ, điển cố.</li>
+            <li><strong>Phần Viết (5.0đ – 1 bài văn hoàn chỉnh, 1 trong 3 dạng):</strong>
+              <br/>1) So sánh, đánh giá 2 đoạn/tác phẩm truyện hoặc thơ.
+              <br/>2) Nghị luận vấn đề tuổi trẻ (hoài bão, ước mơ, lý tưởng).
+              <br/>3) Nghị luận về sự vay mượn – cải biến – sáng tạo trong tác phẩm văn học.
+            </li>
+          </ul>
+          <div class="trap-box">
+            <strong>Bẫy mất điểm:</strong> Chỉ gọi tên biện pháp tu từ / nghịch ngữ mà quên nêu <strong>tác dụng về nội dung + nghệ thuật</strong>; sa đà Đọc hiểu quá 40 phút làm cụt bài Viết 5.0đ.
+          </div>
+        </div>
+
+        <!-- LỊCH SỬ -->
+        <div class="info-card">
+          <div class="info-card-head">
+            <h3 class="info-card-title">Lịch sử CB (45 phút · Mục tiêu ≥ 8.0)</h3>
+            <span class="subj-badge s-su">Sáng T7 09/01 · 9g35</span>
+          </div>
+          <div style="font-size:12.5px;color:#94a3b8;">
+            <strong>Phạm vi gọn đúng 3 bài:</strong> Tối ưu bằng bảng đối chiếu từ khóa.
+          </div>
+          <ul class="clean-list">
+            <li><strong>Bài 6 – Cách mạng tháng Tám 1945:</strong> Bối cảnh quốc tế/trong nước, thời cơ "ngàn năm có một" (Nhật đầu hàng Đồng minh → trước khi quân Đồng minh vào), diễn biến tổng khởi nghĩa, nguyên nhân, ý nghĩa, bài học, tính chất dân tộc dân chủ nhân dân.</li>
+            <li><strong>Bài 7 – Kháng chiến chống Pháp (1945–1954):</strong> Toàn quốc kháng chiến (12/1946), Việt Bắc 1947, Biên giới 1950 (giành thế chủ động trên chiến trường chính Bắc Bộ), Đông-Xuân 1953–1954 & Điện Biên Phủ, Hiệp định Giơ-ne-vơ.</li>
+            <li><strong>Bài 8 – Kháng chiến chống Mỹ (1954–1975):</strong> Đồng khởi, đánh bại Chiến tranh đặc biệt (1961–1965), Cục bộ (1965–1968), Việt Nam hóa (1969–1973), Hiệp định Paris 1973 ("Mỹ cút"), Tổng tiến công Mùa Xuân 1975 ("Ngụy nhào").</li>
+          </ul>
+          <div class="trap-box">
+            <strong>Bẫy chí mạng:</strong> Tráo mốc chiến thắng giữa các chiến lược chiến tranh của Mỹ (Ấp Bắc / Bình Giã / Vạn Tường / Mậu Thân 1968 / Điện Biên Phủ trên không 1972); nhầm điều khoản Hiệp định Giơ-ne-vơ 1954 và Hiệp định Paris 1973.
+          </div>
+        </div>
+
+        <!-- VẬT LÍ & HÓA HỌC (GHI CHÚ CẬP NHẬT MA TRẬN) -->
+        <div class="info-card">
+          <div class="info-card-head">
+            <h3 class="info-card-title">Vật lí CB & Hóa học CB (45 phút)</h3>
+            <div style="display:flex;gap:5px;">
+              <span class="subj-badge s-ly">Lý: 05/01</span>
+              <span class="subj-badge s-hoa">Hóa: 07/01</span>
+            </div>
+          </div>
+          <div style="font-size:12.5px;color:#94a3b8;">
+            Chưa có ma trận chính thức từ trường — điền ngay giới hạn bài/dạng câu giáo viên dặn vào 2 ô dưới đây (tự động lưu vào trình duyệt):
+          </div>
+          <div>
+            <label style="font-size:12px;font-weight:700;color:#38bdf8;display:block;margin-bottom:4px;">Ghi chú Ma trận & Trọng tâm VẬT LÍ CB (Mục tiêu CK 9.5–10):</label>
+            <textarea id="noteLy" class="note-area" placeholder="Nhập giới hạn chương, số câu MCQ / Đúng-Sai / TLN và các dạng bài thầy cô nhấn mạnh cho môn Vật lí..."></textarea>
+          </div>
+          <div>
+            <label style="font-size:12px;font-weight:700;color:#fb923c;display:block;margin-bottom:4px;">Ghi chú Ma trận & Trọng tâm HÓA HỌC CB (BẮT BUỘC CK ≥ 9.25):</label>
+            <textarea id="noteHoa" class="note-area" placeholder="Nhập giới hạn chương, dạng bài tính toán hiệu suất / lý thuyết đếm / Đúng-Sai giáo viên dặn cho môn Hóa học..."></textarea>
+          </div>
+          <div class="note-hint">
+            <span>Trạng thái: Tự động lưu ngay khi gõ</span>
+            <span id="noteSavedBadge" style="color:#34d399;">Đã đồng bộ localStorage</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CHIẾN THUẬT PHÒNG THI ==================== -->
+    <section id="tab-tactics" class="tab-panel">
+      <div class="cards-grid">
+        <!-- PHÂN BỔ THỜI GIAN ĐỀ 45P & 60P -->
+        <div class="info-card">
+          <div class="info-card-head">
+            <h3 class="info-card-title">Khung giờ vàng: Đề 45 Phút & 60 Phút</h3>
+            <span class="subj-badge s-exam">Quản trị tốc độ</span>
+          </div>
+          <div style="font-size:12.5px;font-weight:700;color:#f8fafc;">A. Đề 45 phút (Lý · Hóa · Địa · Sử — phát đề trước 5 phút):</div>
+          <div>
+            <div class="pace-step"><span class="pace-time">-5p → 0p</span><span><strong>5 phút phát đề:</strong> Soát lỗi in ấn, đọc bằng mắt giải nhẩm luôn 5–7 câu Nhận biết Phần I ngay trên đầu, gạch chân từ phủ định.</span></div>
+            <div class="pace-step"><span class="pace-time">Phút 0–10</span><span><strong>Phần I (MCQ):</strong> Quét dứt điểm toàn bộ câu trắc nghiệm 4 lựa chọn. Câu nào quá 45s chưa ra hướng thì khoanh tạm đánh dấu sao (*).</span></div>
+            <div class="pace-step"><span class="pace-time">Phút 10–27</span><span><strong>Phần II (Đúng/Sai):</strong> Tốc độ chậm lại, soi từng mệnh đề a-b-c-d theo giao thức chống bẫy (nơi quyết định mốc 9.25–9.5!).</span></div>
+            <div class="pace-step"><span class="pace-time">Phút 27–39</span><span><strong>Phần III (TLN) & câu (*):</strong> Tính nháp rõ ràng theo cột, đổi đơn vị ngay từ dòng tóm tắt.</span></div>
+            <div class="pace-step"><span class="pace-time">Phút 39–45</span><span><strong>6 phút khóa điểm:</strong> Đối chiếu phiếu tô với đề (chống lệch dòng), bấm lại máy tính các câu TLN, kiểm tra làm tròn & dấu âm.</span></div>
+          </div>
+          <div style="font-size:12.5px;font-weight:700;color:#f8fafc;margin-top:6px;">B. Đề 60 phút Tiếng Anh (32 câu = 8.0đ):</div>
+          <div style="font-size:12.5px;color:#cbd5e1;">
+            <strong>5p phát đề:</strong> Đọc trước từ khóa 6 câu Part A Listening · <strong>Phút 0–10:</strong> Nghe & chốt luôn Part A · <strong>Phút 10–24:</strong> Part B (11 câu Cloze) · <strong>Phút 24–34:</strong> Part D (5 câu sắp xếp — tìm câu chủ đề & cặp đại từ nối) · <strong>Phút 34–53:</strong> Part C (10 câu Reading) · <strong>7p cuối:</strong> Soát phiếu & câu phân vân.
+          </div>
+        </div>
+
+        <!-- PHÂN BỔ THỜI GIAN ĐỀ 90P -->
+        <div class="info-card">
+          <div class="info-card-head">
+            <h3 class="info-card-title">Khung giờ vàng: Đề 90 Phút (Toán & Văn)</h3>
+            <span class="subj-badge s-toan">90 Phút</span>
+          </div>
+          <div style="font-size:12.5px;font-weight:700;color:#818cf8;">A. Toán 90 phút (12 MCQ · 4 Đúng/Sai · 6 TLN):</div>
+          <div>
+            <div class="pace-step"><span class="pace-time">Phút 0–18</span><span><strong>12 câu MCQ (3.0đ):</strong> Ăn trọn 3.0đ nền, bấm máy kiểm tra nhanh cực trị/tiệm cận/vectơ cơ bản.</span></div>
+            <div class="pace-step"><span class="pace-time">Phút 18–48</span><span><strong>4 câu Đúng/Sai (4.0đ):</strong> Ý a, b thường rất dễ (lấy chắc), ý c, d kiểm tra kỹ trường hợp biên và mẫu số liệu ghép nhóm.</span></div>
+            <div class="pace-step"><span class="pace-time">Phút 48–80</span><span><strong>6 câu TLN (3.0đ):</strong> Làm câu Thống kê trước → 2 câu thực tiễn đạo hàm → 3 câu Oxyz tọa độ. Giữ nguyên phân số/căn tới bước cuối cùng mới làm tròn!</span></div>
+            <div class="pace-step"><span class="pace-time">Phút 80–90</span><span><strong>10 phút chống tính ẩu:</strong> Tô kín mã đề, số báo danh, dấu phẩy thập phân trên phiếu TLN; thay ngược nghiệm kiểm chứng.</span></div>
+          </div>
+          <div style="font-size:12.5px;font-weight:700;color:#f472b6;margin-top:6px;">B. Ngữ văn 90 phút (Đọc hiểu 5.0đ · Viết 5.0đ):</div>
+          <div style="font-size:12.5px;color:#cbd5e1;">
+            <strong>Phút 0–32 (Tối đa 35p):</strong> Xong trọn 5 câu Đọc hiểu (trả lời gạch ý rõ ràng, câu VD 1.5đ viết 7–10 dòng sắc gọn). <strong>Phút 32–37:</strong> Vạch nhanh dàn ý 4 gạch đầu dòng ra nháp. <strong>Phút 37–85:</strong> Viết bài Nghị luận đủ Mở – Thân (chia đoạn rõ luận điểm) – Kết. <strong>5p cuối:</strong> Rà lỗi chính tả & bổ sung từ khóa chốt.
+          </div>
+        </div>
+
+        <!-- GIAO THỨC DIỆT LỖI ĐÚNG/SAI & TÍNH ẨU -->
+        <div class="info-card">
+          <div class="info-card-head">
+            <h3 class="info-card-title">Giao thức Chống Mất Điểm Đúng/Sai & Tính Ẩu</h3>
+            <span class="subj-badge s-hoa">Khắc phục điểm yếu</span>
+          </div>
+          <div class="trap-box">
+            <strong>Sự khắc nghiệt của thang điểm Phần II:</strong> Đúng 4 ý = <strong>1.0đ</strong> · Đúng 3 ý = <strong>0.5đ</strong> (mất ngay 0.5đ chỉ vì 1 ý ẩu!) · Đúng 2 ý = <strong>0.25đ</strong> · Đúng 1 ý = <strong>0.1đ</strong>. Với Hóa (cần 9.25) và Địa (cần 9.5), <strong>sai 2 ý lẻ ở 2 câu Đúng/Sai là bay luôn 1.0đ = mất suất HSXS!</strong>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Quy tắc Khoanh Vùng Từ Gài:</strong> Dùng bút chì khoanh tròn ngay các từ: <em>KHÔNG, sai, luôn luôn, mọi, chỉ, duy nhất, liên tục, hoàn toàn, giảm dần</em> trước khi xét mệnh đề.</li>
+            <li><strong>Quy tắc Chứng Minh Phản Ví Dụ:</strong> Một mệnh đề lý thuyết/toán muốn kết luận <strong>ĐÚNG</strong> phải đúng trong mọi trường hợp thuộc điều kiện đề; chỉ cần thử 1 giá trị biên ($x=0$, $t=0$, góc $90^\circ$) thấy sai → chốt <strong>SAI</strong> ngay.</li>
+            <li><strong>Quy tắc 3 Không cho câu Trả lời ngắn (TLN):</strong>
+              <br/>1) <strong>Không</strong> làm tròn số ở phép tính trung gian (lưu vào biến <code>A, B, C, D</code> trên Casio).
+              <br/>2) <strong>Không</strong> điền phiếu khi chưa nhìn lại đơn vị đề hỏi (<em>phút vs giờ, cm vs m, % vs lần, lít vs $m^3$</em>).
+              <br/>3) <strong>Không</strong> bỏ qua yêu cầu làm tròn (<em>hàng đơn vị / hàng phần mười / hàng phần trăm</em>).
+            </li>
+          </ul>
+        </div>
+
+        <!-- QUẢN LÝ NĂNG LƯỢNG ALL-IN -->
+        <div class="info-card">
+          <div class="info-card-head">
+            <h3 class="info-card-title">Quản lý Năng lượng Chế độ "All-in" 12 Ngày</h3>
+            <span class="subj-badge s-dia">Sinh học thần kinh</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Hai chế độ giấc ngủ bắt buộc phân tách:</strong>
+              <br/>• <em>Ngày cày đề (29/12 → 03/01 & tối 05/01):</em> Ngủ <strong>00:45 – 05:00</strong> (4h15p) + <strong>bắt buộc ngủ trưa 25–30 phút</strong> để não củng cố trí nhớ dài hạn, chống quên lý thuyết.
+              <br/>• <em>Đêm SÁT sáng thi (04/01, 06/01, 07/01, 08/01):</em> Tắt đèn lúc <strong>23:00 – 23:30</strong>, dậy <strong>04:45</strong>. Thức tới 2h sáng trước ca thi 7g15 sẽ làm giảm ~25% khả năng soi bẫy câu chữ.
+            </li>
+            <li><strong>Giới hạn Caffeine (Cutoff 16:30):</strong> Chỉ uống cà phê/trà đậm vào <strong>05:15 sáng</strong> và <strong>13:15 chiều</strong>. Đêm trước ngày thi tuyệt đối cắt caffeine sau 16:30 để ngủ sâu ngay khi đặt lưng lúc 23:15.</li>
+            <li><strong>Chiến thuật "Xóa Bộ Nhớ Đệm" sáng thi kép (07/01 Hóa+Địa & 09/01 Toán+Sử):</strong> Vừa nộp bài môn 1 xong là <strong>CẤM tụ tập dò đáp án</strong> trong 45 phút giải lao! Uống nước, rửa mặt, dành trọn 30 phút quét tờ A4 từ khóa của môn thứ 2.</li>
+            <li><strong>Bữa sáng ngày thi (06:10):</strong> Ăn tinh bột chậm + đạm nhẹ (xôi/bánh mì trứng/yến mạch), tránh đồ quá ngọt gây tụt đường huyết lúc 8g30.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY_TASKS = "ck1_12t1_tasks_v1";
+      var STORAGE_KEY_EXTRA = "ck1_12t1_extra_papers_v1";
+      var STORAGE_KEY_SCORES = "ck1_12t1_scores_v1";
+      var STORAGE_KEY_NOTES = "ck1_12t1_notes_v1";
+
+      var memoryStore = {};
+      function loadJSON(key, fallback) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return memoryStore[key] || fallback;
+        }
+      }
+      function saveJSON(key, val) {
+        memoryStore[key] = val;
+        try {
+          window.localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
+
+      // Half-up rounding to 1 decimal place (avoids JS IEEE-754 float errors on x.x5)
+      function round1(num) {
+        return Math.floor(num * 10 + 0.5000001) / 10;
+      }
+
+      var SUBJECT_META = {
+        ly:    { label: "Vật lí",      cls: "s-ly",    targetPapers: 16, color: "#38bdf8" },
+        hoa:   { label: "Hóa học",     cls: "s-hoa",   targetPapers: 10, color: "#fb923c" },
+        dia:   { label: "Địa lí",      cls: "s-dia",   targetPapers: 10, color: "#34d399" },
+        toan:  { label: "Toán",        cls: "s-toan",  targetPapers: 4,  color: "#818cf8" },
+        anh:   { label: "Tiếng Anh",   cls: "s-anh",   targetPapers: 16, color: "#c084fc" },
+        van:   { label: "Ngữ văn",     cls: "s-van",   targetPapers: 2,  color: "#f472b6" },
+        su:    { label: "Lịch sử",     cls: "s-su",    targetPapers: 3,  color: "#facc15" },
+        fixed: { label: "Lịch cố định", cls: "s-fixed", targetPapers: 0,  color: "#94a3b8" },
+        exam:  { label: "THI CK1",     cls: "s-exam",  targetPapers: 0,  color: "#fda4af" }
+      };
+
+      var SLOT_META = {
+        early: { label: "Sáng sớm", cls: "sl-early" },
+        morn:  { label: "Sáng",     cls: "sl-morn" },
+        noon:  { label: "Trưa",     cls: "sl-noon" },
+        aft:   { label: "Chiều",    cls: "sl-aft" },
+        eve:   { label: "Tối",      cls: "sl-eve" },
+        late:  { label: "Đêm muộn", cls: "sl-late" }
+      };
+
+      // ==================== 12-DAY SCHEDULE DATA ====================
+      var SCHEDULE_DAYS = [
+        {
+          id: "d01",
+          date: "Thứ 3 · 29/12/2026",
+          phase: "p1",
+          phaseLabel: "Đợt 1 · Khởi động sau ca Toán thầy Dũng",
+          examDay: false,
+          tasks: [
+            { id: "d01_t1", slot: "eve", clock: "19:45 – 21:45", subj: "ly", papers: 1, title: "Luyện Đề Vật lí #1 (40p) + Chữa sâu câu Đúng/Sai", detail: "Bấm giờ nghiêm túc 40p; dành 80p mổ xẻ từng mệnh đề a-b-c-d, lập Sổ Bẫy Lý Thuyết Vật lí." },
+            { id: "d01_t2", slot: "late", clock: "22:00 – 23:25", subj: "dia", papers: 0, title: "Gieo nền Địa lí #1: Dân cư & Lao động – việc làm", detail: "Tóm tắt từ khóa cốt lõi Chủ đề 1 & 2; đánh dấu các nhận định hay gài từ 'tăng liên tục / lớn nhất'." },
+            { id: "d01_t3", slot: "late", clock: "23:30 – 00:45", subj: "hoa", papers: 0, title: "Gieo nền Hóa học #1: Tổng rà lý thuyết & công thức HK1", detail: "Hệ thống hóa phản ứng, tính chất dễ nhầm và quy tắc bảo toàn để chuẩn bị cày đề chuẩn ≥ 9.25." }
+          ]
+        },
+        {
+          id: "d02",
+          date: "Thứ 4 · 30/12/2026",
+          phase: "p1",
+          phaseLabel: "Đợt 1 · Kín lịch trường + Học bù + Lý thêm",
+          examDay: false,
+          tasks: [
+            { id: "d02_t1", slot: "early", clock: "05:00 – 06:45", subj: "ly", papers: 1, title: "Luyện Đề Vật lí #2 (40p) + Chữa chi tiết", detail: "Rèn tốc độ đọc đề buổi sáng sớm; ghi toàn bộ câu sai & công thức quên vào Sổ Bẫy Lý." },
+            { id: "d02_t2", slot: "morn", clock: "07:15 – 11:30", subj: "fixed", papers: 0, title: "Học online buổi sáng trên trường", detail: "Lịch cố định bắt buộc. Tranh thủ tiết nhẹ ghi chú từ khóa Địa/Sử. Trưa ngủ 30p (12:30–13:00)." },
+            { id: "d02_t3", slot: "aft", clock: "13:45 – 17:00", subj: "fixed", papers: 0, title: "Học bù buổi chiều", detail: "Lịch cố định của trường." },
+            { id: "d02_t4", slot: "aft", clock: "17:25 – 18:45", subj: "hoa", papers: 1, title: "Luyện Đề Hóa học #1 (40p) + Chấm khoanh lỗ hổng", detail: "Đo mức điểm thực tế môn Hóa hiện tại, đánh dấu câu lý thuyết đếm & câu TLN tính sai." },
+            { id: "d02_t5", slot: "eve", clock: "19:30 – 21:15", subj: "fixed", papers: 0, title: "Học thêm Vật lí", detail: "Hỏi thẳng giáo viên các dạng Đúng/Sai dễ gài và giới hạn trọng tâm CK1 (ghi vào Tab 3)." },
+            { id: "d02_t6", slot: "late", clock: "21:45 – 23:20", subj: "ly", papers: 1, title: "Luyện Đề Vật lí #3 (40p) + Làm lại câu sai Đề #1–2", detail: "Giải lại trên giấy trắng các câu từng sai ở Đề #1–2 (tạm gác V-ACT 21:30–23:00 sau 09/01 xem bù)." },
+            { id: "d02_t7", slot: "late", clock: "23:25 – 00:45", subj: "toan", papers: 0, title: "Toán: Khóa chặt 100% Mẫu số liệu ghép nhóm (25% đề)", detail: "Luyện bấm máy khoảng biến thiên, tứ phân vị, phương sai & độ lệch chuẩn — cấm mất điểm phần này." }
+          ]
+        },
+        {
+          id: "d03",
+          date: "Thứ 5 · 31/12/2026",
+          phase: "p1",
+          phaseLabel: "Đợt 1 · Chiều trống + Toán thầy Dũng",
+          examDay: false,
+          tasks: [
+            { id: "d03_t1", slot: "early", clock: "05:00 – 06:45", subj: "dia", papers: 1, title: "Địa lí: Đô thị hóa & Chuyển dịch cơ cấu KT + Đề Địa #1", detail: "Quét từ khóa Chủ đề 3 & 4 (45p) + bấm giờ Đề Địa #1 (40p) + soi lỗi mệnh đề Đúng/Sai." },
+            { id: "d03_t2", slot: "morn", clock: "07:15 – 11:30", subj: "fixed", papers: 0, title: "Học online buổi sáng trên trường", detail: "Lịch cố định. Ngủ trưa 30p từ 12:30–13:00 để chiều cày cường độ cao." },
+            { id: "d03_t3", slot: "aft", clock: "13:30 – 15:20", subj: "ly", papers: 1, title: "Luyện Đề Vật lí #4 (40p) + Mổ xẻ 16 ý Đúng/Sai", detail: "Phân tích kỹ tại sao từng mệnh đề đúng/sai, ghi chú các bẫy đơn vị và dấu." },
+            { id: "d03_t4", slot: "aft", clock: "15:30 – 17:15", subj: "hoa", papers: 1, title: "Chữa sâu Đề Hóa #1 + Luyện Đề Hóa học #2", detail: "Khắc phục lỗi Đề #1 (45p) + làm Đề Hóa #2 (40p) + kiểm tra ngược kết quả TLN." },
+            { id: "d03_t5", slot: "eve", clock: "17:45 – 19:15", subj: "fixed", papers: 0, title: "Học thêm Toán thầy Dũng", detail: "Lịch cố định tối Thứ 5." },
+            { id: "d03_t6", slot: "eve", clock: "19:45 – 22:00", subj: "ly", papers: 1, title: "Luyện Đề Vật lí #5 + Re-test câu sai Đề #3–4", detail: "Làm Đề Lý #5 (40p), chữa chi tiết (50p) và tự giải lại toàn bộ câu sai Đề #3–4 (45p)." },
+            { id: "d03_t7", slot: "late", clock: "22:10 – 00:50", subj: "anh", papers: 2, title: "Tiếng Anh: Cày Đề #1–2 (bộ 16 đề GV) + Toán Oxyz TLN", detail: "90p xử lý 2 đề Anh (chú trọng Cloze Ads/Leaflet & Sắp xếp 5 câu) + 65p luyện 3 dạng TLN Oxyz (22.5%)." }
+          ]
+        },
+        {
+          id: "d04",
+          date: "Thứ 6 · 01/01/2027",
+          phase: "p1",
+          phaseLabel: "Đợt 1 · Nghỉ lễ cả ngày (Tối vẫn học thêm Lý) — Ngày Vàng #1",
+          examDay: false,
+          tasks: [
+            { id: "d04_t1", slot: "early", clock: "05:15 – 07:15", subj: "ly", papers: 1, title: "Luyện Đề Vật lí #6 (40p) + Chữa sâu lý thuyết", detail: "Tận dụng sáng nghỉ lễ không học online: làm đề + hệ thống hóa các câu lý thuyết dễ quên." },
+            { id: "d04_t2", slot: "morn", clock: "07:45 – 09:40", subj: "dia", papers: 1, title: "Địa lí: Chủ đề 5 Nông nghiệp + Luyện Đề Địa #2", detail: "Hoàn tất 5/5 chủ đề Địa lí; làm & chữa kỹ từng câu Đúng/Sai của Đề Địa #2." },
+            { id: "d04_t3", slot: "morn", clock: "09:50 – 11:40", subj: "hoa", papers: 1, title: "Luyện Đề Hóa học #3 (40p) + Chữa sâu & Bảng bẫy Hóa", detail: "Tập trung diệt lỗi sai mệnh đề lý thuyết và bài toán hiệu suất/làm tròn. Trưa ngủ 30p." },
+            { id: "d04_t4", slot: "aft", clock: "13:30 – 15:30", subj: "ly", papers: 1, title: "Luyện Đề Vật lí #7 + Active Recall lỗi Đề #1–6", detail: "Làm Đề Lý #7 (40p) + tự truy hồi không nhìn vở toàn bộ lỗi từng vấp từ Đề #1 đến #6." },
+            { id: "d04_t5", slot: "aft", clock: "15:45 – 18:15", subj: "toan", papers: 1, title: "Luyện Đề Toán #1 (Full 90p chuẩn ma trận 22 câu) + Chữa", detail: "Bấm giờ thực chiến 12 MCQ + 4 Đ/S + 6 TLN; chữa kỹ 2 câu TLN thực tiễn đạo hàm (15%)." },
+            { id: "d04_t6", slot: "eve", clock: "19:30 – 21:15", subj: "fixed", papers: 0, title: "Học thêm Vật lí (Tối nghỉ lễ vẫn đi học)", detail: "Chốt sạch mọi dạng bài còn lấn cấn với giáo viên trước kỳ thi 05/01." },
+            { id: "d04_t7", slot: "late", clock: "21:45 – 00:45", subj: "ly", papers: 1, title: "Luyện Đề Vật lí #8 + Tiếng Anh Đề #3–4 (bộ 16 đề GV)", detail: "21:45–23:20 làm & chữa Đề Lý #8; 23:25–00:45 quét Đề Anh #3–4 + ngữ pháp Units 1–5." }
+          ]
+        },
+        {
+          id: "d05",
+          date: "Thứ 7 · 02/01/2027",
+          phase: "p1",
+          phaseLabel: "Đợt 1 · Sáng học online · Chiều–Đêm trống 100% (IELTS đã nghỉ)",
+          examDay: false,
+          tasks: [
+            { id: "d05_t1", slot: "early", clock: "05:00 – 06:45", subj: "ly", papers: 1, title: "Luyện Đề Vật lí #9 (40p) + Chữa sâu", detail: "Rèn phản xạ giải nhanh nhưng kiểm chứng 2 lần các ý Đúng/Sai." },
+            { id: "d05_t2", slot: "morn", clock: "07:15 – 11:30", subj: "fixed", papers: 0, title: "Học online buổi sáng Thứ 7 trên trường", detail: "Lịch cố định bắt buộc. Ngủ trưa 30p (12:30–13:00)." },
+            { id: "d05_t3", slot: "aft", clock: "13:30 – 15:35", subj: "ly", papers: 1, title: "Luyện Đề Vật lí #10 + Làm lại sạch câu sai Đề #5–9", detail: "Cán mốc 10 đề Lý; bắt buộc làm lại trên giấy trắng các câu sai từ Đề #5 đến #9." },
+            { id: "d05_t4", slot: "aft", clock: "15:45 – 17:45", subj: "dia", papers: 1, title: "Luyện Đề Địa lí #3 + Lập bảng so sánh nhanh 5 chủ đề", detail: "Bấm giờ 40p + phân tích kỹ các câu tính toán tỉ trọng/tốc độ tăng trưởng Địa lí." },
+            { id: "d05_t5", slot: "eve", clock: "19:00 – 22:00", subj: "hoa", papers: 1, title: "Luyện Đề Hóa học #4 + Toán Ứng dụng đạo hàm (42.5%)", detail: "95p làm & chữa Đề Hóa #4; 85p quét cực trị, GTLN/GTNN, tiệm cận & 4 câu Đúng/Sai hàm số." },
+            { id: "d05_t6", slot: "late", clock: "22:10 – 00:45", subj: "van", papers: 0, title: "Gieo khung Văn (3 dàn ý + Tiếng Việt) & Trục Sử Bài 6–7", detail: "80p đóng khung 3 dạng Nghị luận Văn + nói mỉa/nghịch ngữ/điển cố; 75p lập timeline Sử Bài 6 & 7." }
+          ]
+        },
+        {
+          id: "d06",
+          date: "Chủ nhật · 03/01/2027",
+          phase: "p1",
+          phaseLabel: "Đợt 1 · Trống trọn ngày — Đỉnh cao nhồi đề Lý & Khóa nền",
+          examDay: false,
+          tasks: [
+            { id: "d06_t1", slot: "early", clock: "05:00 – 07:00", subj: "ly", papers: 1, title: "Luyện Đề Vật lí #11 (40p) + Mổ xẻ bẫy câu chữ", detail: "Làm bài tốc độ phòng thi, tập khoanh tròn mọi từ khóa điều kiện/phủ định." },
+            { id: "d06_t2", slot: "morn", clock: "07:30 – 09:30", subj: "ly", papers: 1, title: "Luyện Đề Vật lí #12 + Active Recall 50 câu lý thuyết", detail: "Tự khảo nhanh toàn bộ định nghĩa, công thức, đơn vị hay quên không nhìn tài liệu." },
+            { id: "d06_t3", slot: "morn", clock: "09:45 – 11:45", subj: "toan", papers: 1, title: "Luyện Đề Toán #2 (Full 22 câu) + Chốt lỗi tính ẩu", detail: "Bấm giờ 80p + 10p rà kết quả + 30p ghi chú lỗi sai. Trưa ngủ 30p." },
+            { id: "d06_t4", slot: "aft", clock: "13:30 – 15:30", subj: "hoa", papers: 1, title: "Luyện Đề Hóa học #5 + Tổng kết Sổ Bẫy Hóa Đợt 1", detail: "Hoàn thành 5 đề Hóa gieo nền trước khi vào Đợt 2; đánh dấu mọi phản ứng/dạng toán còn chậm." },
+            { id: "d06_t5", slot: "aft", clock: "15:45 – 17:45", subj: "dia", papers: 1, title: "Luyện Đề Địa lí #4 + Truy hồi chủ động 5 chủ đề", detail: "Hoàn thành 4 đề Địa gieo nền; tự viết lại các từ khóa ăn điểm của từng chủ đề ra nháp." },
+            { id: "d06_t6", slot: "eve", clock: "19:00 – 21:45", subj: "ly", papers: 1, title: "Luyện Đề Vật lí #13 + Chiến dịch Diệt Sạch Câu Sai #1–12", detail: "40p làm Đề #13 + 125p giải lại toàn bộ những câu khó/từng sai suốt 12 đề đầu." },
+            { id: "d06_t7", slot: "late", clock: "22:00 – 00:35", subj: "anh", papers: 2, title: "Tiếng Anh Đề #5–6 (kèm Listening) + Trục Sử Bài 8", detail: "95p làm & chữa 2 đề Anh trong bộ 16 đề GV; 60p chốt sơ đồ Kháng chiến chống Mỹ (1954–1975)." }
+          ]
+        },
+        {
+          id: "d07",
+          date: "Thứ 2 · 04/01/2027",
+          phase: "p1",
+          phaseLabel: "Đợt 1 · Nghỉ trường — 100% Hỏa lực Vật lí trước giờ G (Ngủ 23:00)",
+          examDay: false,
+          tasks: [
+            { id: "d07_t1", slot: "early", clock: "05:15 – 07:10", subj: "ly", papers: 1, title: "Đề thực chiến Vật lí #14 + Chữa sâu Đúng/Sai", detail: "Khởi động đúng nhịp sáng sớm; kiểm soát thời gian 10p MCQ - 17p Đ/S - 12p TLN - 6p soát bài." },
+            { id: "d07_t2", slot: "morn", clock: "07:20 – 11:30", subj: "ly", papers: 1, title: "Đề thực chiến Vật lí #15 (đúng 7g20 giờ thi thật!) + Tổng ôn công thức", detail: "7g20–8g05 bấm giờ y hệt phòng thi; 8g15–11g30 chữa sâu & rà sạch toàn bộ đơn vị SI, đổi đơn vị, quy tắc làm tròn." },
+            { id: "d07_t3", slot: "aft", clock: "13:45 – 17:30", subj: "ly", papers: 1, title: "Đề chốt Vật lí #16 + Giải lại 100% Sổ Lỗi Sai 16 đề", detail: "Làm Đề #16 giữ cảm giác tay, sau đó tuyệt đối không cày đề lạ nữa — chỉ khóa chặt mọi câu từng sai." },
+            { id: "d07_t4", slot: "eve", clock: "19:00 – 22:15", subj: "ly", papers: 0, title: "Active Recall tờ chốt A4 Vật lí & Chuẩn bị dụng cụ thi", detail: "Đọc nhẩm các bẫy lý thuyết cuối cùng; kiểm tra pin Casio, bút chì 2B, tẩy, thẻ học sinh." },
+            { id: "d07_t5", slot: "late", clock: "22:30 – 23:00", subj: "fixed", papers: 0, title: "NGỦ SỚM CHIẾN THUẬT LÚC 23:00", detail: "Ngủ đủ ~5h45p để sáng mai não đạt 100% độ tỉnh táo săn 9.5–10 Vật lí." }
+          ]
+        },
+        {
+          id: "d08",
+          date: "Thứ 3 · 05/01/2027",
+          phase: "p2",
+          phaseLabel: "Đợt 2 · Sáng THI VẬT LÍ → Mở chiến dịch Sinh tử Hóa & Địa",
+          examDay: true,
+          tasks: [
+            { id: "d08_t1", slot: "early", clock: "05:00 – 06:30", subj: "ly", papers: 0, title: "Ăn sáng chắc bụng + Quét nhanh tờ A4 bẫy Vật lí", detail: "Chỉ đọc lại các gạch đầu dòng cảnh báo sai số/đơn vị, giữ tâm lý bình tĩnh." },
+            { id: "d08_t2", slot: "morn", clock: "07:00 – 08:05", subj: "exam", papers: 0, title: "THI CHÍNH THỨC: VẬT LÍ (CB) — 45 PHÚT", detail: "Tập trung 7g00 · Phát đề 7g15 · Tính giờ 7g20–8g05. Thi xong KHÔNG dò đáp án lan man, về nghỉ 60p." },
+            { id: "d08_t3", slot: "morn", clock: "09:30 – 11:45", subj: "dia", papers: 1, title: "Chuyển pha ngay: Đề Địa lí #5 + Rà sâu Chủ đề 1, 2, 3", detail: "Bấm giờ 40p Đề Địa #5 + rà soát từng chi tiết Dân cư, Lao động, Đô thị hóa. Trưa ngủ 30p." },
+            { id: "d08_t4", slot: "aft", clock: "13:45 – 17:30", subj: "hoa", papers: 2, title: "Tăng tốc Hóa (mục tiêu ≥ 9.25): Đề Hóa #6 & Đề Hóa #7", detail: "Làm và chữa sâu liên tiếp 2 đề Hóa; soi cực kỹ từng câu lý thuyết đếm & mệnh đề Đúng/Sai. (17:45 Toán thầy Dũng: chỉ đi nếu ôn đề CK1, nếu học HK2 xin nghỉ bù sau 09/01)." },
+            { id: "d08_t5", slot: "eve", clock: "19:30 – 22:00", subj: "dia", papers: 2, title: "Bùng nổ Địa (mục tiêu ≥ 9.5): Đề Địa #6 & Đề Địa #7", detail: "Làm 2 đề Địa + tổng hợp toàn bộ mệnh đề bẫy trong Chuyển dịch cơ cấu kinh tế & Nông nghiệp." },
+            { id: "d08_t6", slot: "late", clock: "22:15 – 00:45", subj: "hoa", papers: 1, title: "Luyện Đề Hóa học #8 + Giải lại sạch câu sai Đề Hóa #1–7", detail: "Không để sót bất kỳ dạng bài tính toán hay lý thuyết nào từng vấp." }
+          ]
+        },
+        {
+          id: "d09",
+          date: "Thứ 4 · 06/01/2027",
+          phase: "p2",
+          phaseLabel: "Đợt 2 · 24h Quyết định Danh hiệu HSXS (Hóa 9.25+ & Địa 9.5+)",
+          examDay: false,
+          tasks: [
+            { id: "d09_t1", slot: "early", clock: "05:00 – 07:00", subj: "hoa", papers: 1, title: "Giả lập ca thi 1: Đề Hóa học #9 + Chữa chi tiết", detail: "Làm đúng nhịp sáng sớm, luyện thói quen bấm lại máy tính 2 lần mọi câu Trả lời ngắn." },
+            { id: "d09_t2", slot: "morn", clock: "07:20 – 11:30", subj: "dia", papers: 2, title: "Giả lập cặp thi kép: Đề Địa #8 & #9 + Đề Hóa #10", detail: "7g20 làm Đề Hóa #10 (40p) → 8g55 làm Đề Địa #8 (40p) → 9g45 làm Đề Địa #9 & chữa sâu cả cụm." },
+            { id: "d09_t3", slot: "aft", clock: "13:45 – 17:45", subj: "dia", papers: 1, title: "Đề Địa chốt #10 + Diệt 100% Sổ Lỗi Sai cả Hóa & Địa", detail: "Chốt tròn 10 đề Hóa + 10 đề Địa; dành 2h30p giải lại toàn bộ câu từng sai của 2 môn trên giấy trắng." },
+            { id: "d09_t4", slot: "eve", clock: "19:00 – 22:15", subj: "hoa", papers: 0, title: "Active Recall Tờ Chốt Hóa & Địa (Nghỉ Lý học thêm tối T4)", detail: "19:00–20:35 dò thuộc lòng bẫy Hóa học; 20:45–22:15 dò thuộc lòng từ khóa 5 chủ đề Địa lí." },
+            { id: "d09_t5", slot: "late", clock: "22:30 – 23:15", subj: "fixed", papers: 0, title: "NGỦ SỚM CHIẾN THUẬT LÚC 23:15", detail: "Sáng mai thi kép 2 môn không có biên độ sai số — tuyệt đối tắt màn hình trước 23:15." }
+          ]
+        },
+        {
+          id: "d10",
+          date: "Thứ 5 · 07/01/2027",
+          phase: "p2",
+          phaseLabel: "Đợt 2 → Đợt 3 · Sáng THI HÓA + ĐỊA → Chiều/Đêm Dồn Văn + Anh",
+          examDay: true,
+          tasks: [
+            { id: "d10_t1", slot: "early", clock: "04:45 – 06:30", subj: "hoa", papers: 0, title: "Rà tờ A4 Hóa (45p) + tờ A4 Địa (45p) + Ăn sáng", detail: "Đem tờ A4 Địa lí theo để đọc trong 45 phút nghỉ giữa 2 môn thi." },
+            { id: "d10_t2", slot: "morn", clock: "07:00 – 08:05", subj: "exam", papers: 0, title: "THI CHÍNH THỨC CA 1: HÓA HỌC (CB) — 45 PHÚT", detail: "Tập trung 7g00 · Phát đề 7g15 · Làm bài 7g20–8g05. Ra khỏi phòng CẤM dò đáp án Hóa!" },
+            { id: "d10_t3", slot: "morn", clock: "08:50 – 09:40", subj: "exam", papers: 0, title: "THI CHÍNH THỨC CA 2: ĐỊA LÍ (CB) — 45 PHÚT", detail: "8g10–8g45 nhẩm tờ từ khóa Địa · Phát đề 8g50 · Làm bài 8g55–9g40. Chốt suất 5/6 & 6/6!" },
+            { id: "d10_t4", slot: "aft", clock: "13:30 – 15:30", subj: "van", papers: 1, title: "Ngữ văn: Khóa trọn 5.0đ Đọc hiểu & Tiếng Việt + 1 đề mẫu", detail: "Ôn kỹ cách ăn trọn điểm nói mỉa, nghịch ngữ, điển cố, lỗi logic/câu mơ hồ, BPTT thơ." },
+            { id: "d10_t5", slot: "aft", clock: "15:40 – 17:35", subj: "anh", papers: 3, title: "Tiếng Anh: Quét tốc độ Đề #7–9 (bộ 16 đề GV)", detail: "Tập trung sửa kỹ lỗi từ loại, giới từ, cụm động từ. (17:45 Toán thầy Dũng: linh hoạt như T3)." },
+            { id: "d10_t6", slot: "eve", clock: "19:30 – 22:10", subj: "van", papers: 1, title: "Ngữ văn: Khóa 3 dạng bài Viết (5.0đ) + Viết mở/kết mẫu", detail: "Chuẩn bị sẵn luận điểm & dẫn chứng cho: (1) So sánh 2 tác phẩm, (2) Tuổi trẻ/hoài bão, (3) Vay mượn – cải biến – sáng tạo." },
+            { id: "d10_t7", slot: "late", clock: "22:15 – 23:45", subj: "anh", papers: 3, title: "Tiếng Anh: Cày Đề #10–12 (bộ 16 đề GV) → Ngủ 23:45", detail: "Rà soát Reading & Part D sắp xếp đoạn văn; ngủ trước nửa đêm để sáng mai viết Văn 90p." }
+          ]
+        },
+        {
+          id: "d11",
+          date: "Thứ 6 · 08/01/2027",
+          phase: "p3",
+          phaseLabel: "Đợt 3 · Sáng THI VĂN · Chiều THI ANH → Đêm Tổng công kích Toán + Sử",
+          examDay: true,
+          tasks: [
+            { id: "d11_t1", slot: "early", clock: "05:00 – 06:30", subj: "van", papers: 0, title: "Nhẩm lại 3 khung dàn ý Nghị luận & dấu hiệu Tiếng Việt", detail: "Kiểm tra bút bi xanh viết trơn cùng màu mực, ăn sáng đầy đủ." },
+            { id: "d11_t2", slot: "morn", clock: "07:00 – 09:05", subj: "exam", papers: 0, title: "THI CHÍNH THỨC BUỔI SÁNG: NGỮ VĂN — 90 PHÚT", detail: "Tập trung 7g00 · Phát đề 7g30 · Làm bài 7g35–9g05 (Canh đúng 35p Đọc hiểu + 55p Bài Viết)." },
+            { id: "d11_t3", slot: "noon", clock: "10:00 – 13:15", subj: "anh", papers: 4, title: "3 Tiếng Vàng Tiếng Anh: Quét Đề #13–16 GV + Notebook Units 1–5", detail: "10:00–12:00 chốt nốt 4 đề cuối & rà toàn bộ câu sai cả 16 đề GV; 12:05 ngủ trưa 25p; 12:35 rà ngữ pháp & collocations." },
+            { id: "d11_t4", slot: "aft", clock: "13:45 – 15:05", subj: "exam", papers: 0, title: "THI CHÍNH THỨC BUỔI CHIỀU: TIẾNG ANH (CB) — 60 PHÚT", detail: "Tập trung 13g45 · Phát đề 14g00 · Làm bài 14g05–15g05. Chốt chắc suất 4/6 (hướng tới 9.5)!" },
+            { id: "d11_t5", slot: "aft", clock: "16:00 – 18:30", subj: "toan", papers: 1, title: "Tổng lực Toán: Đề thực chiến Toán #3 (22 câu) + Chữa sâu", detail: "Khôi phục 100% cảm giác bấm máy và giải toán thực tế sau 2 ca Văn - Anh." },
+            { id: "d11_t6", slot: "eve", clock: "19:15 – 22:00", subj: "toan", papers: 1, title: "Đề thực chiến Toán #4 + Rà sát 3 chuyên đề ma trận", detail: "Xin nghỉ Lý học thêm tối T6! Rà kỹ 5 câu TLN Vận dụng (2 thực tiễn Đạo hàm + 3 tọa độ Oxyz) & công thức Thống kê." },
+            { id: "d11_t7", slot: "late", clock: "22:05 – 23:45", subj: "su", papers: 3, title: "Lịch sử: Làm 3 đề trắc nghiệm Bài 6–7–8 + Bảng chốt từ khóa", detail: "Đối chiếu CMT8 1945 – Chống Pháp – Chống Mỹ để khóa mục tiêu 8.0+. Đi ngủ lúc 23:45." }
+          ]
+        },
+        {
+          id: "d12",
+          date: "Thứ 7 · 09/01/2027",
+          phase: "p3",
+          phaseLabel: "Đợt 3 · Sáng THI TOÁN + LỊCH SỬ → Hoàn thành chiến dịch & Ngủ bù",
+          examDay: true,
+          tasks: [
+            { id: "d12_t1", slot: "early", clock: "04:45 – 06:25", subj: "toan", papers: 0, title: "Rà công thức Toán (60p) + Quét tờ A4 Lịch sử Bài 6–7–8 (40p)", detail: "Nhẩm lại công thức tứ phân vị/độ lệch chuẩn, Oxyz, tiệm cận; bỏ tờ A4 Sử vào cặp mang đi." },
+            { id: "d12_t2", slot: "morn", clock: "07:00 – 09:05", subj: "exam", papers: 0, title: "THI CHÍNH THỨC CA 1: TOÁN — 90 PHÚT", detail: "Tập trung 7g00 · Phát đề 7g30 · Làm bài 7g35–9g05. Chốt suất 3/6 (mục tiêu ≥ 9.0)!" },
+            { id: "d12_t3", slot: "morn", clock: "09:30 – 10:20", subj: "exam", papers: 0, title: "THI CHÍNH THỨC CA 2: LỊCH SỬ (CB) — 45 PHÚT", detail: "9g05–9g28 đọc tờ từ khóa Bài 6–7–8 · Phát đề 9g30 · Làm bài 9g35–10g20." },
+            { id: "d12_t4", slot: "aft", clock: "11:00 trở đi", subj: "fixed", papers: 0, title: "KẾT THÚC KỲ THI CK1 — XẢ HƠI & NGỦ BÙ TOÀN DIỆN", detail: "Nghỉ bù trọn cuối tuần; từ tuần sau mới mở lại video V-ACT và khởi động kế hoạch HK2." }
+          ]
+        }
+      ];
+
+      // ==================== SUBJECT SCORES DATA ====================
+      var SCORE_SUBJECTS = [
+        { id: "gdqp", name: "GDQP",      cls: "s-fixed", tx: [9, 10],           gk: 9.0,  locked: true,  ck: 10.0, targetCk: 10.0, minNineText: "Đã thi CK: 10", note: "Suất 1/6 (Đã chốt)" },
+        { id: "tin",  name: "Tin học",   cls: "s-fixed", tx: [9.5, 10, 8.5],    gk: 9.5,  locked: true,  ck: 10.0, targetCk: 10.0, minNineText: "Đã thi CK: 10", note: "Suất 2/6 (Đã chốt)" },
+        { id: "toan", name: "Toán học",  cls: "s-toan",  tx: [8.8, 8.4, 10],    gk: 9.8,  locked: false, ck: 9.0,  targetCk: 9.0,  minNineCk: 8.5,  minNineText: "CK ≥ 8.3 (bậc 0.25: 8.5)", note: "Suất 3/6 · ĐMT 9.2" },
+        { id: "anh",  name: "Tiếng Anh", cls: "s-anh",   tx: [9, 9.5, 10, 10],  gk: 9.0,  locked: false, ck: 9.75, targetCk: 9.75, minNineCk: 8.25, minNineText: "CK ≥ 8.1 (bậc 0.25: 8.25)", note: "Suất 4/6 · ĐMT 9.5" },
+        { id: "hoa",  name: "Hóa học",   cls: "s-hoa",   tx: [6, 10],           gk: 9.5,  locked: false, ck: 9.25, targetCk: 9.25, minNineCk: 9.25, minNineText: "Bắt buộc CK ≥ 9.25", note: "Suất 5/6 (Rủi ro cao)" },
+        { id: "dia",  name: "Địa lí",    cls: "s-dia",   tx: [6, 9, 9],         gk: 9.8,  locked: false, ck: 9.5,  targetCk: 9.5,  minNineCk: 9.5,  minNineText: "CK ≥ 9.35 (bậc 0.25: 9.5)", note: "Suất 6/6 (Rủi ro rất cao)" },
+        { id: "ly",   name: "Vật lí",    cls: "s-ly",    tx: [5.5, 6, 9],       gk: 9.3,  locked: false, ck: 9.75, targetCk: 9.75, minNineCk: 10.0, minNineText: "Tối đa HK1: 8.6 (kéo ở HK2)", note: "Nền A01 + Dự phòng năm" },
+        { id: "van",  name: "Ngữ văn",   cls: "s-van",   tx: [8.5, 7, 6.25, 9], gk: 7.75, locked: false, ck: 8.5,  targetCk: 8.5,  minNineCk: 4.0,  minNineText: "An toàn 6.5: ≥ 4.0 · ĐMT: 8.5", note: "Nhóm an toàn · ĐMT 8.0" },
+        { id: "su",   name: "Lịch sử",   cls: "s-su",    tx: [8.5, 8.8, 9.8],   gk: 6.5,  locked: false, ck: 8.0,  targetCk: 8.0,  minNineCk: 4.0,  minNineText: "An toàn 6.5: ≥ 4.0 · ĐMT: 8.0", note: "Nhóm an toàn · ĐMT 8.0" }
+      ];
+
+      // ==================== STATE ====================
+      var checkedTasks = loadJSON(STORAGE_KEY_TASKS, {});
+      var extraPapers = loadJSON(STORAGE_KEY_EXTRA, {});
+      var savedScores = loadJSON(STORAGE_KEY_SCORES, {});
+      var savedNotes = loadJSON(STORAGE_KEY_NOTES, { ly: "", hoa: "" });
+
+      var currentPhase = "all";
+      var currentSubj = "all";
+      var hideDone = false;
+      var collapsedDays = {};
+      var resetConfirmTimer = null;
+
+      // Apply saved scores
+      SCORE_SUBJECTS.forEach(function (s) {
+        if (!s.locked && typeof savedScores[s.id] === "number") {
+          s.ck = savedScores[s.id];
+        }
+      });
+
+      // ==================== RENDER SCHEDULE & PROGRESS ====================
+      function renderProgressAndCounters() {
+        var totalTasks = 0;
+        var doneTasks = 0;
+        var paperCountBySubj = { ly: 0, hoa: 0, dia: 0, toan: 0, anh: 0, van: 0, su: 0 };
+
+        SCHEDULE_DAYS.forEach(function (day) {
+          day.tasks.forEach(function (t) {
+            totalTasks++;
+            if (checkedTasks[t.id]) {
+              doneTasks++;
+              if (t.papers && paperCountBySubj.hasOwnProperty(t.subj)) {
+                paperCountBySubj[t.subj] += t.papers;
+              }
+            }
+          });
+        });
+
+        var pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+        document.getElementById("progText").textContent = doneTasks + " / " + totalTasks + " ca hoàn thành";
+        document.getElementById("progPercent").textContent = pct + "%";
+        document.getElementById("progFill").style.width = pct + "%";
+
+        var counterEl = document.getElementById("examCounters");
+        var order = ["ly", "hoa", "dia", "toan", "anh", "su", "van"];
+        var html = "";
+        order.forEach(function (k) {
+          var meta = SUBJECT_META[k];
+          var bonus = extraPapers[k] || 0;
+          var count = Math.max(0, paperCountBySubj[k] + bonus);
+          html +=
+            '<div class="counter-card">' +
+              '<div class="counter-info">' +
+                '<div class="counter-subj" style="color:' + meta.color + '">' + meta.label + '</div>' +
+                '<div class="counter-val">' + count + ' <span class="counter-target">/ ' + meta.targetPapers + ' đề</span></div>' +
+              '</div>' +
+              '<div class="counter-btns">' +
+                '<button class="mini-btn" data-extra-subj="' + k + '" data-delta="-1" title="Giảm đề phụ">−</button>' +
+                '<button class="mini-btn" data-extra-subj="' + k + '" data-delta="1" title="Cộng thêm đề làm ngoài">+</button>' +
+              '</div>' +
+            '</div>';
+        });
+        counterEl.innerHTML = html;
+      }
+
+      function renderSchedule() {
+        var container = document.getElementById("scheduleContainer");
+        var html = "";
+        var visibleDayCount = 0;
+
+        SCHEDULE_DAYS.forEach(function (day) {
+          if (currentPhase !== "all" && day.phase !== currentPhase) {
+            // Special case: d10 spans p2 -> p3
+            if (!(day.id === "d10" && currentPhase === "p3")) return;
+          }
+
+          var filteredTasks = day.tasks.filter(function (t) {
+            if (currentSubj !== "all" && t.subj !== currentSubj) return false;
+            if (hideDone && checkedTasks[t.id]) return false;
+            return true;
+          });
+
+          if (filteredTasks.length === 0) return;
+          visibleDayCount++;
+
+          var dayTotal = day.tasks.length;
+          var dayDone = day.tasks.filter(function (t) { return !!checkedTasks[t.id]; }).length;
+          var isCollapsed = !!collapsedDays[day.id];
+
+          html +=
+            '<div class="day-card' + (day.examDay ? ' exam-day' : '') + '">' +
+              '<div class="day-header" data-toggle-day="' + day.id + '">' +
+                '<div class="day-title-group">' +
+                  '<span class="day-date">' + day.date + '</span>' +
+                  (day.examDay ? '<span class="subj-badge s-exam">NGÀY THI</span>' : '') +
+                  '<span class="day-tag">' + day.phaseLabel + '</span>' +
+                '</div>' +
+                '<div class="day-prog">' + dayDone + '/' + dayTotal + ' ca ' + (isCollapsed ? '▸' : '▾') + '</div>' +
+              '</div>';
+
+          if (!isCollapsed) {
+            html += '<div class="tasks-container">';
+            filteredTasks.forEach(function (t) {
+              var isDone = !!checkedTasks[t.id];
+              var sm = SUBJECT_META[t.subj] || SUBJECT_META.fixed;
+              var sl = SLOT_META[t.slot] || SLOT_META.morn;
+              var rowCls = "task-row" + (isDone ? " done" : "") + (t.subj === "exam" ? " is-exam" : "") + (t.subj === "fixed" ? " is-fixed" : "");
+
+              html +=
+                '<label class="' + rowCls + '">' +
+                  '<input type="checkbox" class="task-check" data-task-id="' + t.id + '"' + (isDone ? ' checked' : '') + ' />' +
+                  '<div class="task-time-col">' +
+                    '<span class="slot-badge ' + sl.cls + '">' + sl.label + '</span>' +
+                    '<span class="task-clock">' + t.clock + '</span>' +
+                  '</div>' +
+                  '<div class="task-main">' +
+                    '<div class="task-head">' +
+                      '<span class="subj-badge ' + sm.cls + '">' + sm.label + '</span>' +
+                      (t.papers > 0 ? '<span class="chip" style="padding:1px 7px;font-size:11px;">+' + t.papers + ' đề</span>' : '') +
+                      '<span class="task-title">' + t.title + '</span>' +
+                    '</div>' +
+                    '<p class="task-detail">' + t.detail + '</p>' +
+                  '</div>' +
+                '</label>';
+            });
+            html += '</div>';
+          }
+          html += '</div>';
+        });
+
+        if (visibleDayCount === 0) {
+          html = '<div class="empty-state">Không có ca học nào khớp với bộ lọc hiện tại (hoặc tất cả đã hoàn thành).</div>';
+        }
+        container.innerHTML = html;
+      }
+
+      // ==================== RENDER HSXS CALCULATOR ====================
+      function calcSubjectTBM(subj, ckVal) {
+        var sumTx = 0;
+        for (var i = 0; i < subj.tx.length; i++) sumTx += subj.tx[i];
+        var denom = subj.tx.length + 5;
+        var raw = (sumTx + 2 * subj.gk + 3 * ckVal) / denom;
+        var rounded = round1(raw);
+        return { raw: raw, tbm: rounded };
+      }
+
+      function calcMinHk2ForYearNine(hk1Rounded) {
+        for (var step = 50; step <= 100; step++) {
+          var hk2 = step / 10;
+          var yearAvg = round1((hk1Rounded + 2 * hk2) / 3);
+          if (yearAvg >= 9.0) return hk2.toFixed(1);
+        }
+        return "> 10.0";
+      }
+
+      function renderScoresTable() {
+        var tbody = document.getElementById("scoreTableBody");
+        var html = "";
+
+        SCORE_SUBJECTS.forEach(function (s) {
+          var res = calcSubjectTBM(s, s.ck);
+          var statusHtml = "";
+          var tbmColor = "#f8fafc";
+
+          if (s.locked) {
+            statusHtml = '<span class="chip chip-ok">ĐÃ CHỐT ≥ 9.0</span>';
+            tbmColor = "#34d399";
+          } else if (res.tbm >= 9.0) {
+            statusHtml = '<span class="chip chip-ok">ĐẠT ≥ 9.0</span>';
+            tbmColor = "#34d399";
+          } else if (res.tbm < 6.5) {
+            statusHtml = '<span class="chip chip-danger">NGUY HIỂM &lt; 6.5</span>';
+            tbmColor = "#fb7185";
+          } else if (s.id === "hoa" || s.id === "dia" || s.id === "toan" || s.id === "anh") {
+            statusHtml = '<span class="chip chip-danger">THIẾU MỐC 9.0</span>';
+            tbmColor = "#fbbf24";
+          } else {
+            statusHtml = '<span class="chip chip-accent">AN TOÀN ≥ 6.5</span>';
+            tbmColor = "#7dd3fc";
+          }
+
+          var controlHtml = s.locked
+            ? '<span style="font-weight:800;color:#94a3b8;">10.00 (Đã chốt)</span>'
+            : '<div class="ck-control">' +
+                '<button class="mini-btn" data-ck-step="' + s.id + '" data-dir="-1">−</button>' +
+                '<input type="number" class="ck-input" min="0" max="10" step="0.25" data-ck-input="' + s.id + '" value="' + s.ck.toFixed(2) + '" />' +
+                '<button class="mini-btn" data-ck-step="' + s.id + '" data-dir="1">+</button>' +
+              '</div>';
+
+          html +=
+            '<tr>' +
+              '<td><span class="subj-badge ' + s.cls + '">' + s.name + '</span><div style="font-size:11px;color:#64748b;margin-top:3px;">' + s.note + '</div></td>' +
+              '<td style="color:#cbd5e1;font-variant-numeric:tabular-nums;">' + s.tx.join(" · ") + '</td>' +
+              '<td style="font-weight:700;font-variant-numeric:tabular-nums;">' + s.gk + '</td>' +
+              '<td style="font-size:12px;color:#94a3b8;">' + s.minNineText + '</td>' +
+              '<td>' + controlHtml + '</td>' +
+              '<td id="cell_tbm_' + s.id + '"><span class="tbm-num" style="color:' + tbmColor + '">' + res.tbm.toFixed(1) + '</span><span class="raw-num">(' + res.raw.toFixed(2) + ')</span></td>' +
+              '<td id="cell_st_' + s.id + '">' + statusHtml + '</td>' +
+            '</tr>';
+        });
+
+        tbody.innerHTML = html;
+        updateKpis();
+      }
+
+      function updateRowAndKpis(subjId) {
+        var s = SCORE_SUBJECTS.find(function (x) { return x.id === subjId; });
+        if (!s) return;
+        var res = calcSubjectTBM(s, s.ck);
+        var statusHtml = "";
+        var tbmColor = "#f8fafc";
+
+        if (res.tbm >= 9.0) {
+          statusHtml = '<span class="chip chip-ok">ĐẠT ≥ 9.0</span>';
+          tbmColor = "#34d399";
+        } else if (res.tbm < 6.5) {
+          statusHtml = '<span class="chip chip-danger">NGUY HIỂM &lt; 6.5</span>';
+          tbmColor = "#fb7185";
+        } else if (s.id === "hoa" || s.id === "dia" || s.id === "toan" || s.id === "anh") {
+          statusHtml = '<span class="chip chip-danger">THIẾU MỐC 9.0</span>';
+          tbmColor = "#fbbf24";
+        } else {
+          statusHtml = '<span class="chip chip-accent">AN TOÀN ≥ 6.5</span>';
+          tbmColor = "#7dd3fc";
+        }
+
+        var cellTbm = document.getElementById("cell_tbm_" + s.id);
+        var cellSt = document.getElementById("cell_st_" + s.id);
+        if (cellTbm) cellTbm.innerHTML = '<span class="tbm-num" style="color:' + tbmColor + '">' + res.tbm.toFixed(1) + '</span><span class="raw-num">(' + res.raw.toFixed(2) + ')</span>';
+        if (cellSt) cellSt.innerHTML = statusHtml;
+        updateKpis();
+      }
+
+      function updateKpis() {
+        var nineCount = 0;
+        var minSubjName = "";
+        var minTbm = 99;
+        var anyBelow65 = false;
+        var lyTbm = 8.6;
+        var hoaTbm = 9.0;
+        var diaTbm = 9.0;
+
+        SCORE_SUBJECTS.forEach(function (s) {
+          var res = calcSubjectTBM(s, s.ck);
+          if (res.tbm >= 9.0) nineCount++;
+          if (res.tbm < minTbm) {
+            minTbm = res.tbm;
+            minSubjName = s.name;
+          }
+          if (res.tbm < 6.5) anyBelow65 = true;
+          if (s.id === "ly") lyTbm = res.tbm;
+          if (s.id === "hoa") hoaTbm = res.tbm;
+          if (s.id === "dia") diaTbm = res.tbm;
+        });
+
+        var nineEl = document.getElementById("kpiNineCount");
+        var statusEl = document.getElementById("kpiOverallStatus");
+        nineEl.textContent = nineCount + " / 6 suất";
+
+        if (!anyBelow65 && nineCount >= 6) {
+          nineEl.style.color = "#34d399";
+          statusEl.textContent = "ĐẠT CHUẨN HSXS HK1 (Giữ rèn luyện Tốt)";
+          statusEl.style.color = "#6ee7b7";
+        } else if (anyBelow65) {
+          nineEl.style.color = "#fb7185";
+          statusEl.textContent = "KHÔNG ĐẠT: Có môn dưới 6.5!";
+          statusEl.style.color = "#fda4af";
+        } else {
+          nineEl.style.color = "#fbbf24";
+          statusEl.textContent = "Thiếu " + (6 - nineCount) + " suất ≥ 9.0 (Cần bù ở HK2 cho cả năm)";
+          statusEl.style.color = "#fcd34d";
+        }
+
+        var minEl = document.getElementById("kpiMinSubj");
+        minEl.textContent = minSubjName + " (" + minTbm.toFixed(1) + ")";
+        minEl.style.color = minTbm >= 6.5 ? "#f8fafc" : "#fb7185";
+
+        var reqHk2 = calcMinHk2ForYearNine(lyTbm);
+        var lyHk2El = document.getElementById("kpiLyHk2");
+        lyHk2El.textContent = "HK2 ≥ " + reqHk2;
+        lyHk2El.style.color = reqHk2 === "> 10.0" ? "#fb7185" : "#38bdf8";
+        document.getElementById("kpiLySub").textContent =
+          "Với Vật lí HK1 = " + lyTbm.toFixed(1) + " → cần ĐTB HK2 ≥ " + reqHk2 + " để cả năm ≥ 9.0";
+
+        var bnEl = document.getElementById("kpiBottleneck");
+        bnEl.textContent = "Hóa " + hoaTbm.toFixed(1) + " · Địa " + diaTbm.toFixed(1);
+        bnEl.style.color = (hoaTbm >= 9.0 && diaTbm >= 9.0) ? "#34d399" : "#fb923c";
+      }
+
+      function persistScores() {
+        var map = {};
+        SCORE_SUBJECTS.forEach(function (s) {
+          if (!s.locked) map[s.id] = s.ck;
+        });
+        saveJSON(STORAGE_KEY_SCORES, map);
+      }
+
+      // ==================== EVENTS ====================
+      // Tabs switching
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.getAttribute("data-tab");
+          document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+          document.querySelectorAll(".tab-panel").forEach(function (p) { p.classList.remove("active"); });
+          btn.classList.add("active");
+          document.getElementById(target).classList.add("active");
+        });
+      });
+
+      // Critique collapse
+      document.getElementById("toggleCritique").addEventListener("click", function () {
+        var body = document.getElementById("critiqueBody");
+        var arrow = document.getElementById("critiqueArrow");
+        var hidden = body.style.display === "none";
+        body.style.display = hidden ? "grid" : "none";
+        arrow.textContent = hidden ? "▾" : "▸";
+      });
+
+      // Phase filters
+      document.getElementById("phaseFilters").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-phase]");
+        if (!btn) return;
+        currentPhase = btn.getAttribute("data-phase");
+        document.querySelectorAll("#phaseFilters .pill-btn").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        renderSchedule();
+      });
+
+      // Subject filters
+      document.getElementById("subjFilters").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-subj]");
+        if (!btn) return;
+        currentSubj = btn.getAttribute("data-subj");
+        document.querySelectorAll("#subjFilters .pill-btn").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        renderSchedule();
+      });
+
+      // Hide done toggle
+      document.getElementById("btnHideDone").addEventListener("click", function () {
+        hideDone = !hideDone;
+        this.classList.toggle("toggle-on", hideDone);
+        renderSchedule();
+      });
+
+      // 2-step Reset button (no window.confirm dependency)
+      var btnReset = document.getElementById("btnReset");
+      btnReset.addEventListener("click", function () {
+        if (!btnReset.classList.contains("confirming")) {
+          btnReset.classList.add("confirming");
+          btnReset.textContent = "Bấm lần nữa để xác nhận Reset";
+          clearTimeout(resetConfirmTimer);
+          resetConfirmTimer = setTimeout(function () {
+            btnReset.classList.remove("confirming");
+            btnReset.textContent = "Reset tiến độ";
+          }, 3500);
+        } else {
+          clearTimeout(resetConfirmTimer);
+          checkedTasks = {};
+          extraPapers = {};
+          saveJSON(STORAGE_KEY_TASKS, checkedTasks);
+          saveJSON(STORAGE_KEY_EXTRA, extraPapers);
+          btnReset.classList.remove("confirming");
+          btnReset.textContent = "Reset tiến độ";
+          renderProgressAndCounters();
+          renderSchedule();
+        }
+      });
+
+      // Extra paper counters (+/-)
+      document.getElementById("examCounters").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-extra-subj]");
+        if (!btn) return;
+        var k = btn.getAttribute("data-extra-subj");
+        var delta = parseInt(btn.getAttribute("data-delta"), 10);
+        extraPapers[k] = (extraPapers[k] || 0) + delta;
+        saveJSON(STORAGE_KEY_EXTRA, extraPapers);
+        renderProgressAndCounters();
+      });
+
+      // Schedule delegation: checkbox & day collapse
+      document.getElementById("scheduleContainer").addEventListener("change", function (e) {
+        var cb = e.target.closest("[data-task-id]");
+        if (!cb) return;
+        var id = cb.getAttribute("data-task-id");
+        if (cb.checked) checkedTasks[id] = true;
+        else delete checkedTasks[id];
+        saveJSON(STORAGE_KEY_TASKS, checkedTasks);
+        renderProgressAndCounters();
+        renderSchedule();
+      });
+
+      document.getElementById("scheduleContainer").addEventListener("click", function (e) {
+        var hdr = e.target.closest("[data-toggle-day]");
+        if (!hdr) return;
+        var dayId = hdr.getAttribute("data-toggle-day");
+        collapsedDays[dayId] = !collapsedDays[dayId];
+        renderSchedule();
+      });
+
+      // Score simulator events
+      document.getElementById("scoreTableBody").addEventListener("input", function (e) {
+        var inp = e.target.closest("[data-ck-input]");
+        if (!inp) return;
+        var id = inp.getAttribute("data-ck-input");
+        var val = parseFloat(inp.value);
+        if (isNaN(val)) return;
+        val = Math.max(0, Math.min(10, val));
+        var s = SCORE_SUBJECTS.find(function (x) { return x.id === id; });
+        if (s && !s.locked) {
+          s.ck = val;
+          persistScores();
+          updateRowAndKpis(id);
+        }
+      });
+
+      document.getElementById("scoreTableBody").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-ck-step]");
+        if (!btn) return;
+        var id = btn.getAttribute("data-ck-step");
+        var dir = parseInt(btn.getAttribute("data-dir"), 10);
+        var s = SCORE_SUBJECTS.find(function (x) { return x.id === id; });
+        if (!s || s.locked) return;
+        s.ck = Math.max(0, Math.min(10, Math.round((s.ck + dir * 0.25) * 100) / 100));
+        persistScores();
+        var inp = document.querySelector('[data-ck-input="' + id + '"]');
+        if (inp) inp.value = s.ck.toFixed(2);
+        updateRowAndKpis(id);
+      });
+
+      // Score presets
+      document.getElementById("presetTarget").addEventListener("click", function () {
+        SCORE_SUBJECTS.forEach(function (s) { if (!s.locked) s.ck = s.targetCk; });
+        persistScores();
+        renderScoresTable();
+      });
+      document.getElementById("presetMinNine").addEventListener("click", function () {
+        SCORE_SUBJECTS.forEach(function (s) { if (!s.locked) s.ck = s.minNineCk; });
+        persistScores();
+        renderScoresTable();
+      });
+      document.getElementById("presetSlip").addEventListener("click", function () {
+        SCORE_SUBJECTS.forEach(function (s) {
+          if (!s.locked) s.ck = (s.id === "dia") ? 8.75 : s.targetCk;
+        });
+        persistScores();
+        renderScoresTable();
+      });
+
+      // Editable Notes for Lý & Hóa
+      var noteLyEl = document.getElementById("noteLy");
+      var noteHoaEl = document.getElementById("noteHoa");
+      var noteBadge = document.getElementById("noteSavedBadge");
+      noteLyEl.value = savedNotes.ly || "";
+      noteHoaEl.value = savedNotes.hoa || "";
+
+      function onNoteInput() {
+        savedNotes = { ly: noteLyEl.value, hoa: noteHoaEl.value };
+        saveJSON(STORAGE_KEY_NOTES, savedNotes);
+        noteBadge.textContent = "Đã lưu lúc " + new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+      }
+      noteLyEl.addEventListener("input", onNoteInput);
+      noteHoaEl.addEventListener("input", onNoteInput);
+
+      // Live countdown badge
+      function updateCountdownBadge() {
+        var now = new Date();
+        var firstExam = new Date("2027-01-05T07:00:00+07:00");
+        var endExam = new Date("2027-01-09T10:20:00+07:00");
+        var el = document.getElementById("liveExamCountdown");
+        if (now < firstExam) {
+          var diffH = Math.max(0, Math.floor((firstExam - now) / 3600000));
+          var d = Math.floor(diffH / 24);
+          var h = diffH % 24;
+          el.textContent = "Còn " + d + " ngày " + h + "h tới môn đầu tiên (Vật lí 05/01)";
+        } else if (now <= endExam) {
+          el.textContent = "ĐANG TRONG TUẦN THI CK1 (05/01 – 09/01)";
+        } else {
+          el.textContent = "Đã hoàn thành đợt thi CK1";
+        }
+      }
+
+      // Init
+      updateCountdownBadge();
+      renderProgressAndCounters();
+      renderSchedule();
+      renderScoresTable();
+    })();
+  </script>
+</body>
+</html>
