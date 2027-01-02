@@ -351,6 +351,8 @@
 
     /* Top Cutting-Mat Calibration Edge with numbered cm marks */
     .mat-ruler-top {
+      position: relative;
+      z-index: 1;
       height: 18px;
       background-color: var(--s-sheet-alt);
       border-bottom: 1px solid var(--s-border-subtle);
@@ -371,11 +373,77 @@
       user-select: none;
     }
 
+    /* =========================================================================
+       LIVING ARCHITECTURAL STUDY DESK BACKDROP (GPU-composited, theme-aware)
+       ========================================================================= */
+    .desk-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient-beam {
+      position: absolute;
+      top: -140px;
+      left: -80px;
+      width: 680px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 32% 28%, var(--s-lamp-glow) 0%, var(--s-desk-light) 38%, transparent 72%);
+      opacity: 0.72;
+      will-change: transform, opacity;
+      animation: ambientLampSway 13s ease-in-out infinite;
+    }
+    @keyframes ambientLampSway {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.62; }
+      50%      { transform: translate3d(18px, 10px, 0) scale(1.06); opacity: 0.88; }
+    }
+    .ambient-drafting {
+      position: absolute;
+      right: -64px;
+      bottom: -74px;
+      width: 390px;
+      height: 390px;
+      color: var(--s-ink-muted);
+      opacity: 0.055;
+      will-change: transform;
+      animation: draftingSlowTurn 95s linear infinite;
+    }
+    @keyframes draftingSlowTurn {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .ambient-mote {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--s-lamp-core);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: moteDrift var(--m-dur, 18s) ease-in-out infinite;
+      animation-delay: var(--m-delay, 0s);
+    }
+    @keyframes moteDrift {
+      0%   { transform: translate3d(0, 18px, 0) scale(0.75); opacity: 0; }
+      18%  { opacity: var(--m-op, 0.24); }
+      72%  { opacity: var(--m-op, 0.22); }
+      100% { transform: translate3d(var(--m-dx, 22px), -54px, 0) scale(1.05); opacity: 0; }
+    }
+    [data-theme="paper"] .ambient-mote {
+      background: var(--s-accent);
+      --m-op: 0.14;
+    }
+    @media (max-width: 680px) {
+      .ambient-drafting { width: 240px; height: 240px; right: -56px; bottom: -40px; opacity: 0.04; }
+      .ambient-mote:nth-child(n+6) { display: none; }
+    }
+
     .desk-shell {
       max-width: 1180px;
       margin: 0 auto;
       padding: var(--p-sp-5) var(--p-sp-5) 86px;
       position: relative;
+      z-index: 1;
     }
 
     /* =========================================================================
@@ -1192,6 +1260,72 @@
       font-weight: 700;
       white-space: nowrap;
     }
+    .logic-warn-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 7px;
+      border-radius: var(--p-r-pill);
+      background: var(--s-danger-soft);
+      border: 1px solid var(--sub-exam-bd);
+      color: var(--s-danger);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: help;
+    }
+
+    /* Monotasking Subject-Block Vertical Focus Thread (clean subtle left rail, zero gradient leak) */
+    .study-entry.in-block-start,
+    .study-entry.in-block-mid,
+    .study-entry.in-block-end {
+      padding-left: 16px;
+    }
+    .study-entry.in-block-start::before,
+    .study-entry.in-block-mid::before,
+    .study-entry.in-block-end::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      width: 2.5px;
+      background: var(--sub-ink);
+      opacity: 0.5;
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    .study-entry.in-block-start::before { top: 18px; bottom: -2px; }
+    .study-entry.in-block-mid::before   { top: -2px; bottom: -2px; }
+    .study-entry.in-block-end::before   { top: -2px; bottom: 18px; }
+    .study-entry.in-block-start::after,
+    .study-entry.in-block-end::after {
+      content: "";
+      position: absolute;
+      left: 1.25px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sub-ink);
+      opacity: 0.78;
+      pointer-events: none;
+    }
+    .study-entry.in-block-start::after { top: 16px; }
+    .study-entry.in-block-end::after   { bottom: 16px; }
+    .study-entry.is-now.in-block-start,
+    .study-entry.is-now.in-block-mid,
+    .study-entry.is-now.in-block-end {
+      padding-left: 22px;
+    }
+    .study-entry.is-now.in-block-start::before,
+    .study-entry.is-now.in-block-mid::before,
+    .study-entry.is-now.in-block-end::before { left: 8px; }
+    .study-entry.is-now.in-block-start::after,
+    .study-entry.is-now.in-block-end::after { left: 6.25px; }
+
+    /* Smooth tactile lift on hover & card entrance */
+    .study-entry:not(.is-sleep):hover .subj-chip {
+      transform: translateY(-0.5px);
+      transition: transform var(--p-dur-fast) var(--p-ease-out);
+    }
 
     /* Compact page-level flex action bar — spans full page header width cleanly */
     .page-flex-bar {
@@ -1221,6 +1355,91 @@
       transition: background-color var(--p-dur-fast) ease, border-color var(--p-dur-fast) ease, color var(--p-dur-fast) ease;
     }
     .flex-mini-btn:hover { background: var(--s-sheet-hover); border-color: var(--s-accent-bd); color: var(--s-accent); }
+    .flex-mini-btn.warn-hint { border-color: var(--sub-hoa-bd); color: var(--s-warn); background: var(--s-warn-soft); }
+    .flex-mini-btn.is-spinning .refresh-ico { animation: refreshSpin 460ms var(--p-ease-out); }
+    @keyframes refreshSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    /* 5-MINUTE DUAL TIME STEPPER PANEL IN TASK MODAL */
+    .time-stepper-box {
+      padding: 10px 11px;
+      margin-bottom: 10px;
+      border-radius: var(--p-r-sm);
+      border: 1px solid var(--s-border-mid);
+      background: var(--s-sheet-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .time-step-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .time-step-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 7px 8px;
+      border-radius: 5px;
+      background: var(--s-sheet-bg);
+      border: 1px solid var(--s-border-subtle);
+    }
+    .time-step-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--s-ink-muted);
+      text-align: center;
+    }
+    .time-step-ctrl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .step5-btn {
+      min-width: 38px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 4px;
+      border: 1px solid var(--s-border-mid);
+      background: var(--s-sheet-alt);
+      color: var(--s-ink-secondary);
+      font-family: var(--p-font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--p-dur-fast) ease, color var(--p-dur-fast) ease, border-color var(--p-dur-fast) ease;
+    }
+    .step5-btn:hover { background: var(--s-control-active); color: var(--s-accent); border-color: var(--s-accent-bd); }
+    .step5-btn:active { transform: scale(0.94); }
+    .time-step-val {
+      font-family: var(--p-font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--s-ink-primary);
+      text-align: center;
+      min-width: 46px;
+    }
+    .time-step-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.8px;
+      color: var(--s-ink-muted);
+    }
+    .entry-clock.clickable-clock {
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 1px 3px;
+      margin: -1px -3px;
+      transition: background-color var(--p-dur-fast) ease, color var(--p-dur-fast) ease;
+    }
+    .entry-clock.clickable-clock:hover {
+      background: var(--s-accent-soft);
+      color: var(--s-accent);
+    }
 
     /* COMPACT CUTE UNDO / REDO PILL CAPSULE */
     .undo-capsule {
@@ -2112,13 +2331,95 @@
     .grade-subline { font-size: 12.5px; color: var(--s-ink-secondary); margin-top: 5px; }
     .grade-cols {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 10px;
+      align-items: center;
+      gap: 6px 10px;
       font-size: 12.5px;
       color: var(--s-ink-muted);
       padding: 6px 10px;
       background: var(--s-sheet-bg);
       border-radius: 4px;
+    }
+    .grade-edit-tog {
+      padding: 2px 8px;
+      min-height: 24px;
+      border-radius: 4px;
+      border: 1px solid var(--s-border-mid);
+      background: var(--s-sheet-alt);
+      color: var(--s-ink-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--p-dur-fast) ease, color var(--p-dur-fast) ease, border-color var(--p-dur-fast) ease;
+    }
+    .grade-edit-tog:hover, .grade-edit-tog.open {
+      background: var(--s-control-active);
+      border-color: var(--s-accent-bd);
+      color: var(--s-accent);
+    }
+    .grade-edit-drawer {
+      padding: 10px 10px;
+      border-radius: 5px;
+      background: var(--s-sheet-bg);
+      border: 1px dashed var(--s-border-mid);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      animation: sheetFade 180ms var(--p-ease-out);
+    }
+    .tx-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .tx-pill-edit {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 4px;
+      border: 1px solid var(--s-border-mid);
+      background: var(--s-sheet-alt);
+      overflow: hidden;
+    }
+    .tx-num-in {
+      width: 50px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: var(--s-ink-primary);
+      font-family: var(--p-font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      padding: 0 3px;
+      outline: none;
+    }
+    .tx-del-btn {
+      width: 22px;
+      height: 28px;
+      border: none;
+      border-left: 1px solid var(--s-border-subtle);
+      background: transparent;
+      color: var(--s-ink-muted);
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 0;
+    }
+    .tx-del-btn:hover { background: var(--s-danger-soft); color: var(--s-danger); }
+    .gk-edit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 7px;
+      border-top: 1px solid var(--s-border-subtle);
+      font-size: 12.2px;
+      color: var(--s-ink-muted);
     }
 
     .ruler-gauge {
@@ -2621,6 +2922,7 @@
       .tool-desk-only { display: none; }
       .tool-mob-only { display: grid; }
       .form-grid-2 { grid-template-columns: 1fr; }
+      .time-step-grid { grid-template-columns: 1fr; }
       .trap-add-row { grid-template-columns: 1fr 1fr; }
       .trap-add-row .trap-text-in { grid-column: 1 / -1; }
       .trap-add-row .trap-add-btn { grid-column: 1 / -1; }
@@ -2639,6 +2941,28 @@
 </head>
 <body>
   <div class="app-root">
+    <!-- Living Architectural Study Desk Ambient Layer (lamp glow, drafting protractor, soft light motes) -->
+    <div class="desk-ambient" aria-hidden="true">
+      <div class="ambient-beam"></div>
+      <svg class="ambient-drafting" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="0.9">
+        <circle cx="120" cy="120" r="108" stroke-dasharray="4 4"/>
+        <circle cx="120" cy="120" r="82"/>
+        <circle cx="120" cy="120" r="46" stroke-dasharray="2 5"/>
+        <line x1="120" y1="6" x2="120" y2="234"/>
+        <line x1="6" y1="120" x2="234" y2="120"/>
+        <line x1="42" y1="42" x2="198" y2="198" stroke-dasharray="3 6"/>
+        <line x1="198" y1="42" x2="42" y2="198" stroke-dasharray="3 6"/>
+        <path d="M120 26 L124 38 L116 38 Z" fill="currentColor" opacity="0.5"/>
+      </svg>
+      <span class="ambient-mote" style="left:9%;  top:22%; width:4px; height:4px; --m-dur:17s; --m-delay:-2s; --m-dx:24px; --m-op:0.24;"></span>
+      <span class="ambient-mote" style="left:19%; top:14%; width:3px; height:3px; --m-dur:21s; --m-delay:-7s; --m-dx:-16px; --m-op:0.2;"></span>
+      <span class="ambient-mote" style="left:31%; top:29%; width:4px; height:4px; --m-dur:19s; --m-delay:-11s; --m-dx:18px; --m-op:0.18;"></span>
+      <span class="ambient-mote" style="left:14%; top:46%; width:3px; height:3px; --m-dur:23s; --m-delay:-4s; --m-dx:28px; --m-op:0.19;"></span>
+      <span class="ambient-mote" style="left:44%; top:18%; width:3px; height:3px; --m-dur:25s; --m-delay:-14s; --m-dx:-20px; --m-op:0.15;"></span>
+      <span class="ambient-mote" style="left:72%; top:26%; width:3.5px; height:3.5px; --m-dur:22s; --m-delay:-9s; --m-dx:15px; --m-op:0.14;"></span>
+      <span class="ambient-mote" style="left:84%; top:58%; width:4px; height:4px; --m-dur:20s; --m-delay:-5s; --m-dx:-18px; --m-op:0.15;"></span>
+    </div>
+
     <!-- Top Architectural Cutting-Mat Edge -->
     <div class="mat-ruler-top" aria-hidden="true">
       <span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30 cm</span>
@@ -2756,8 +3080,8 @@
             <div id="phaseBar" class="filter-line">
               <span style="font-size:12.5px; font-weight:700; color:var(--s-ink-muted); margin-right:4px;">Giai đoạn:</span>
               <button type="button" class="btn active" data-phase="all">Tất cả</button>
-              <button type="button" class="btn" data-phase="p1">Đợt 1: 24 Đề Lý (29/12–04/01)</button>
-              <button type="button" class="btn" data-phase="p2">Đợt 2: Hóa – Địa (05/01–07/01)</button>
+              <button type="button" class="btn" data-phase="p1">Đợt 1: Khối Lý & Full nền Hóa–Địa (02/01–04/01)</button>
+              <button type="button" class="btn" data-phase="p2">Đợt 2: Chốt Hóa – Địa (05/01–07/01)</button>
               <button type="button" class="btn" data-phase="p3">Đợt 3: Văn – Anh & Toán – Sử (07/01–09/01)</button>
             </div>
             <div id="subjBar" class="filter-scroll">
@@ -2803,11 +3127,11 @@
                   <span class="tabular" style="font-size:11.5px; color:var(--s-ink-muted);">Ngủ theo tải</span>
                 </div>
                 <ul class="postit-list">
-                  <li><strong style="color:var(--s-ink-primary);">31/12–03/01:</strong> ngủ 4.5h (3 REM) — mai nghỉ trường thức tới 01:00–01:30.</li>
-                  <li><strong style="color:var(--s-ink-primary);">Từ tối 04/01:</strong> ngủ sớm <strong style="color:var(--s-ink-primary);">22:00 / 22:30</strong> <span style="white-space:nowrap;">(6–6.5h).</span></li>
-                  <li><strong style="color:var(--sub-ly-ink);">Lý (45p):</strong> 18 MCQ, 4 Đ/S, 6 TLN (Bài 1–13).</li>
-                  <li><strong style="color:var(--sub-hoa-ink);">Hóa:</strong> 18 MCQ, 4 Đ/S, 6 TLN — <strong>35% Pin điện & Điện phân</strong>.</li>
-                  <li><strong style="color:var(--s-ink-primary);">Mệt / không kịp:</strong> đẩy ca vào khay Chờ học bù rồi bấm Xếp tự động.</li>
+                  <li><strong style="color:var(--s-ink-primary);">Học sâu theo khối môn:</strong> mỗi buổi ôm trọn 1 môn (tối 02/01: Vật lí; sáng 03/01: Vật lí; chiều 03/01: Hóa; tối 03/01: Địa) để vào mạch liên tục.</li>
+                  <li><strong style="color:var(--s-ink-primary);">Thứ tự bắt buộc:</strong> Học bài trước → Luyện đề #1, #2 → Chữa/Sổ bẫy → Tổng kết A4. Nút <strong>Sắp theo logic</strong> tự kiểm tra và chỉnh thứ tự.</li>
+                  <li><strong style="color:var(--sub-ly-ink);">Lý (thi 05/01):</strong> 4 cụm lý thuyết Bài 1–13 + 6 đề chữa sâu Đ/S.</li>
+                  <li><strong style="color:var(--sub-hoa-ink);">Hóa & Địa (thi 07/01):</strong> học đủ 5/5 CĐ trên Web Hoa12 & 5/5 CĐ Địa rồi giải 4 đề mỗi môn.</li>
+                  <li><strong style="color:var(--s-ink-primary);">Nhịp ngủ:</strong> 02–03/01 ngủ 5.5–5.8h; từ tối 04/01 ngủ sớm <strong>22:00 / 22:30</strong> (6–6.5h).</li>
                 </ul>
               </div>
 
@@ -2924,6 +3248,7 @@
               <button type="button" class="btn" id="btnPresetDmt">Mục tiêu</button>
               <button type="button" class="btn" id="btnPresetTight">Vừa đủ 6 môn 9.0</button>
               <button type="button" class="btn" id="btnPresetRisk">Thử Địa 8.75</button>
+              <button type="button" class="btn btn-danger" id="btnResetScores">Khôi phục điểm gốc</button>
             </div>
             <span class="tabular" style="font-size:12px; color:var(--s-ink-muted);">ĐTB = (ΣTX + 2×GK + 3×CK) / (n + 5)</span>
           </div>
@@ -3432,28 +3757,28 @@
 
             <article class="tactic-board">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                <h3 style="font-size:16px;">Nhịp ngủ theo tải (3 pha)</h3>
-                <span class="subj-chip sub-dia">4.5h → 6.5h</span>
+                <h3 style="font-size:16px;">Nhịp ngủ hồi sức theo tải</h3>
+                <span class="subj-chip sub-dia">5.5h → 6.5h</span>
               </div>
               <div class="sleep-cycle-bar">
                 <div class="rem-block">
-                  <div class="rem-t">00:30–01:30</div>
-                  <div class="rem-l">31/12–03/01: 4.5h</div>
+                  <div class="rem-t">00:05 – 05:45</div>
+                  <div class="rem-l">02–03/01: 5.5–5.8h</div>
                 </div>
                 <div class="rem-block">
                   <div class="rem-t">22:00/30 – 04:30</div>
                   <div class="rem-l">04–08/01: 6–6.5h</div>
                 </div>
                 <div class="rem-block nap">
-                  <div class="rem-t">25–35 phút</div>
+                  <div class="rem-t">25–40 phút</div>
                   <div class="rem-l">Ngủ trưa</div>
                 </div>
               </div>
               <ul class="doc-bullets">
-                <li><strong style="color:var(--s-ink-primary);">Pha 1 (31/12 – 03/01):</strong> Ngủ 4.5h (3 chu kỳ REM) theo tải hôm sau — trước ngày nghỉ trường/CN thức khuya <strong>01:00–01:30</strong>, dậy 05:30–06:00.</li>
-                <li><strong style="color:var(--s-ink-primary);">Pha 2 (04/01) & Pha 3 (05–08/01):</strong> Ngủ sớm <strong>22:00 (04/01 & 07/01: 6.5h)</strong> hoặc <strong>22:30 (6.0h) – 04:30</strong> + ngủ trưa 25–35p để tỉnh táo đúng khung thi 07:00.</li>
-                <li><strong style="color:var(--s-ink-primary);">V-ACT xem record hôm sau 45–50p:</strong> Tự bố trí ca thoáng ban ngày, không chiếm khung ngủ đêm.</li>
-                <li><strong style="color:var(--s-ink-primary);">Khi mệt đột xuất:</strong> Ngủ bù 25–45p và đẩy ca chưa làm vào khay Chờ học bù, sau đó dùng nút Xếp tự động để bù vào khung Buffer.</li>
+                <li><strong style="color:var(--s-ink-primary);">Học sâu theo khối 1 môn:</strong> Mỗi buổi chỉ học liền mạch 1 môn (Vật lí → Hóa → Địa) từ bài nền đến đề mẫu, không nhảy môn giữa chừng.</li>
+                <li><strong style="color:var(--s-ink-primary);">Pha 1 (02/01 – 03/01):</strong> Ngủ đủ <strong>5.4–5.8h</strong> + ngủ trưa 35p để nạp trọn khối Lý, Hóa và Địa mà không bị đứt mạch.</li>
+                <li><strong style="color:var(--s-ink-primary);">Pha 2 (04/01) & Pha 3 (05–08/01):</strong> Ngủ sớm <strong>22:00 (04/01 & 07/01: 6.5h)</strong> hoặc <strong>22:30 (6.0h) – 04:30</strong> để tỉnh táo đúng khung thi 07:00.</li>
+                <li><strong style="color:var(--s-ink-primary);">Kiểm tra logic tự động:</strong> Khi dời ca hoặc xếp học bù, hệ thống tự đọc tên Bài / CĐ / Phần / Đề để luôn xếp <strong>Học mới → Ôn tập → Làm đề → Tổng kết</strong>.</li>
               </ul>
             </article>
           </div>
@@ -3524,7 +3849,7 @@
 
         <div class="form-grid-2">
           <div>
-            <label for="mClock" class="field-lbl">Khung giờ (VD: 21:30–22:30)</label>
+            <label for="mClock" class="field-lbl">Khung giờ (gõ hoặc bấm ±5p)</label>
             <input id="mClock" type="text" class="desk-input tabular" style="width:100%;" placeholder="21:30–22:30" />
           </div>
           <div>
@@ -3541,6 +3866,35 @@
               <option value="ielts">IELTS</option>
               <option value="fixed">Buffer / Nghỉ / Khác</option>
             </select>
+          </div>
+        </div>
+
+        <div class="time-stepper-box" aria-label="Chỉnh giờ nhanh bước 5 phút">
+          <div class="time-step-grid">
+            <div class="time-step-col">
+              <span class="time-step-lbl">Bắt đầu</span>
+              <div class="time-step-ctrl">
+                <button type="button" class="step5-btn" data-time-nudge="start" data-delta="-5" aria-label="Giảm giờ bắt đầu 5 phút">−5p</button>
+                <span id="mStartDisp" class="time-step-val">21:30</span>
+                <button type="button" class="step5-btn" data-time-nudge="start" data-delta="5" aria-label="Tăng giờ bắt đầu 5 phút">+5p</button>
+              </div>
+            </div>
+            <div class="time-step-col">
+              <span class="time-step-lbl">Kết thúc</span>
+              <div class="time-step-ctrl">
+                <button type="button" class="step5-btn" data-time-nudge="end" data-delta="-5" aria-label="Giảm giờ kết thúc 5 phút">−5p</button>
+                <span id="mEndDisp" class="time-step-val">22:30</span>
+                <button type="button" class="step5-btn" data-time-nudge="end" data-delta="5" aria-label="Tăng giờ kết thúc 5 phút">+5p</button>
+              </div>
+            </div>
+          </div>
+          <div class="time-step-foot">
+            <span>Thời lượng: <strong id="mDurDisp" class="tabular" style="color:var(--s-ink-primary);">60p</strong></span>
+            <div style="display:inline-flex; align-items:center; gap:5px;">
+              <span style="font-size:11px;">Dịch cả ca:</span>
+              <button type="button" class="step5-btn" data-time-nudge="both" data-delta="-5" style="height:24px; min-width:34px; font-size:11px;">−5p</button>
+              <button type="button" class="step5-btn" data-time-nudge="both" data-delta="5" style="height:24px; min-width:34px; font-size:11px;">+5p</button>
+            </div>
           </div>
         </div>
 
@@ -3650,15 +4004,15 @@
       }
 
       var SUBJ = {
-        ly:    { label: "Vật lí",         cls: "sub-ly",    target: 24, unit: "đề",   deadlineIdx: 6  },
-        hoa:   { label: "Hóa học",        cls: "sub-hoa",   target: 12, unit: "đề",   deadlineIdx: 8  },
-        dia:   { label: "Địa lí",         cls: "sub-dia",   target: 12, unit: "đề",   deadlineIdx: 8  },
-        toan:  { label: "Toán",           cls: "sub-toan",  target: 5,  unit: "đề",   deadlineIdx: 10 },
-        anh:   { label: "Tiếng Anh",      cls: "sub-anh",   target: 10, unit: "đề",   deadlineIdx: 9  },
-        su:    { label: "Lịch sử",        cls: "sub-su",    target: 2,  unit: "đề",   deadlineIdx: 10 },
+        ly:    { label: "Vật lí",         cls: "sub-ly",    target: 6,  unit: "đề",   deadlineIdx: 6  },
+        hoa:   { label: "Hóa học",        cls: "sub-hoa",   target: 4,  unit: "đề",   deadlineIdx: 8  },
+        dia:   { label: "Địa lí",         cls: "sub-dia",   target: 4,  unit: "đề",   deadlineIdx: 8  },
+        toan:  { label: "Toán",           cls: "sub-toan",  target: 2,  unit: "đề",   deadlineIdx: 10 },
+        anh:   { label: "Tiếng Anh",      cls: "sub-anh",   target: 2,  unit: "đề",   deadlineIdx: 9  },
+        su:    { label: "Lịch sử",        cls: "sub-su",    target: 1,  unit: "đề",   deadlineIdx: 10 },
         van:   { label: "Ngữ văn",        cls: "sub-van",   target: 2,  unit: "phần", deadlineIdx: 9  },
         vact:  { label: "V-ACT",          cls: "sub-vact",  target: 11, unit: "buổi", deadlineIdx: 11 },
-        ielts: { label: "IELTS",          cls: "sub-ielts", target: 14, unit: "ca",   deadlineIdx: 11 },
+        ielts: { label: "IELTS",          cls: "sub-ielts", target: 12, unit: "ca",   deadlineIdx: 11 },
         fixed: { label: "Dự phòng",       cls: "sub-fixed", target: 0,  unit: "",     deadlineIdx: 11 },
         exam:  { label: "Thi chính thức", cls: "sub-exam",  target: 0,  unit: "",     deadlineIdx: 11 }
       };
@@ -3696,198 +4050,172 @@
       var DEFAULT_DAYS = [
         {
           id: "d01", iso: "2026-12-29", dow: "Thứ 3", num: "29", fullDate: "Thứ Ba, 29/12/2026", phase: "p1", examDay: false,
-          focusLine: "Đã xong Địa Chủ đề 1–2, Hóa dời sang giai đoạn từ 31/12",
-          sleepNote: "Ngủ 01:15–04:15",
+          focusLine: "Đã hoàn thành Địa lí Chủ đề 1 (Dân cư Việt Nam) & tự học IELTS",
+          sleepNote: "Đã qua",
           tasks: [
-            { id: "v4_01_1", slot: "eve",  clock: "21:45–22:15", subj: "ielts", papers: 1, title: "Tự học IELTS (30p)" },
-            { id: "v4_01_2", slot: "late", clock: "22:30–00:55", subj: "dia",   papers: 0, title: "Địa lí: Chủ đề 1 & 2", topic: "Dân cư, Lao động – việc làm" },
-            { id: "v4_01_3", slot: "late", clock: "01:15–04:15", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ 3h (đã qua)" }
+            { id: "v7_01_1", slot: "eve",  clock: "21:45–22:15", subj: "ielts", papers: 1, title: "Tự học IELTS (30p)" },
+            { id: "v7_01_2", slot: "late", clock: "22:30–00:30", subj: "dia",   papers: 0, title: "Địa lí: Chủ đề 1 — Dân cư Việt Nam", topic: "Quy mô, cơ cấu & phân bố dân cư" },
+            { id: "v7_01_3", slot: "late", clock: "01:15–04:15", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ đêm (đã qua)" }
           ]
         },
         {
           id: "d02", iso: "2026-12-30", dow: "Thứ 4", num: "30", fullDate: "Thứ Tư, 30/12/2026", phase: "p1", examDay: false,
-          focusLine: "Học online, học bù chiều, Lý học thêm & chốt ma trận Lý – Hóa trước khi bước vào 10 ngày chính",
-          sleepNote: "Ngủ 00:30–05:00 (4.5h)",
+          focusLine: "Đã qua: Học online, học bù chiều & Lý học thêm",
+          sleepNote: "Đã qua",
           tasks: [
-            { id: "v5_02_1", slot: "early", clock: "04:15–05:05", subj: "ielts", papers: 1, title: "Tự học IELTS (50p)" },
-            { id: "v5_02_2", slot: "morn",  clock: "07:00–10:35", subj: "fixed", papers: 0, isMandatory: true, labelOverride: "Trường", title: "Học online: Văn, HĐTN, Anh" },
-            { id: "v5_02_3", slot: "morn",  clock: "10:45–11:35", subj: "vact",  papers: 1, title: "V-ACT #1 (bài 29/12)" },
-            { id: "v5_02_4", slot: "aft",   clock: "13:45–17:00", subj: "fixed", papers: 0, isMandatory: true, labelOverride: "Trường", title: "Học bù chiều" },
-            { id: "v5_02_5", slot: "eve",   clock: "19:30–21:15", subj: "fixed", papers: 0, isMandatory: true, subCls: "sub-lythem", labelOverride: "Học thêm", title: "Lý học thêm" },
-            { id: "v5_02_6", slot: "late",  clock: "21:30–23:45", subj: "ly",    papers: 0, title: "Rà khung Ma trận Lý & Hóa 12 CB", topic: "40 lệnh hỏi Lý (Bài 1–13) & 35% Pin điện Hóa" },
-            { id: "v5_02_7", slot: "late",  clock: "00:30–05:00", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ 4.5h (3 chu kỳ REM)" }
+            { id: "v7_02_1", slot: "early", clock: "04:15–05:05", subj: "ielts", papers: 1, title: "Tự học IELTS (50p)" },
+            { id: "v7_02_2", slot: "morn",  clock: "07:00–10:35", subj: "fixed", papers: 0, isMandatory: true, labelOverride: "Trường", title: "Học online: Văn, HĐTN, Anh" },
+            { id: "v7_02_3", slot: "morn",  clock: "10:45–11:35", subj: "vact",  papers: 1, title: "V-ACT #1 (bài 29/12)" },
+            { id: "v7_02_4", slot: "aft",   clock: "13:45–17:00", subj: "fixed", papers: 0, isMandatory: true, labelOverride: "Trường", title: "Học bù chiều" },
+            { id: "v7_02_5", slot: "eve",   clock: "19:30–21:15", subj: "fixed", papers: 0, isMandatory: true, subCls: "sub-lythem", labelOverride: "Học thêm", title: "Lý học thêm" }
           ]
         },
         {
           id: "d03", iso: "2026-12-31", dow: "Thứ 5", num: "31", fullDate: "Thứ Năm, 31/12/2026", phase: "p1", examDay: false,
-          focusLine: "5 đề Lý (#1–5), Cà phê chiều (Địa #1, Hóa #1), tối Toán thầy Dũng — Đêm thức tới 01:00 vì mai nghỉ lễ",
-          sleepNote: "Ngủ 01:00–05:30 (4.5h + trưa 25p)",
+          focusLine: "Đã qua: Học online, Toán thầy Dũng & chuẩn bị tài liệu Web/PDF Hóa 12",
+          sleepNote: "Đã qua",
           tasks: [
-            { id: "v5_03_1",  slot: "early", clock: "05:00–05:50", subj: "ielts", papers: 1, title: "Tự học IELTS (50p)" },
-            { id: "v5_03_2",  slot: "early", clock: "05:55–06:55", subj: "ly",    papers: 1, title: "Vật lí: Đề #1 + chữa Đúng/Sai", topic: "Bài 1–3: Cấu trúc chất, dấu ΔU = A + Q, đổi °C/K" },
-            { id: "v5_03_3",  slot: "morn",  clock: "07:00–10:35", subj: "fixed", papers: 0, isMandatory: true, labelOverride: "Trường", title: "Học online: Toán, Lịch sử" },
-            { id: "v5_03_4",  slot: "morn",  clock: "10:45–11:35", subj: "vact",  papers: 1, title: "V-ACT #2 (bài 30/12)", cue: "Ăn trưa, ngủ 25p (11:55–12:20)" },
-            { id: "v5_03_5",  slot: "aft",   clock: "12:30–15:00", subj: "ly",    papers: 3, title: "Cà phê: Vật lí Đề #2, #3, #4 + soi Đ/S", topic: "Chữa sâu 32–48 ý Đúng/Sai Bài 1–6", meta: "35p/đề" },
-            { id: "v5_03_6",  slot: "aft",   clock: "15:05–16:05", subj: "dia",   papers: 1, title: "Cà phê: Địa lí Đề #1", topic: "Chủ đề 3–4: Đô thị hóa & Cơ cấu kinh tế" },
-            { id: "v5_03_7",  slot: "aft",   clock: "16:10–17:15", subj: "hoa",   papers: 1, title: "Cà phê: Hóa học Đề #1", topic: "Pin điện & Điện phân (35% đề)" },
-            { id: "v5_03_8",  slot: "eve",   clock: "17:45–19:15", subj: "fixed", papers: 0, isMandatory: true, subCls: "sub-dung", labelOverride: "Học thêm", title: "Toán thầy Dũng" },
-            { id: "v5_03_9",  slot: "eve",   clock: "19:45–21:15", subj: "ly",    papers: 1, title: "Vật lí: Đề #5 + chữa sâu Đúng/Sai", topic: "Ghi Sổ bẫy lỗi Đề #1–5" },
-            { id: "v5_03_10", slot: "late",  clock: "21:25–22:10", subj: "anh",   papers: 1, title: "Tiếng Anh: Đề #1", topic: "Cloze Ads/Leaflet & Reading" },
-            { id: "v5_03_11", slot: "late",  clock: "22:15–23:00", subj: "hoa",   papers: 0, title: "Chữa Hóa #1 + Sổ bẫy", topic: "Thế điện cực chuẩn & sức điện động E° pin" },
-            { id: "v5_03_12", slot: "late",  clock: "23:05–00:50", subj: "fixed", papers: 0, isBuffer: true, labelOverride: "Buffer", title: "Buffer / học bù linh hoạt" },
-            { id: "v5_03_13", slot: "late",  clock: "01:00–05:30", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ 4.5h (dậy 05:30 vì mai nghỉ lễ)" }
+            { id: "v7_03_1", slot: "early", clock: "05:00–05:50", subj: "ielts", papers: 1, title: "Tự học IELTS (50p)" },
+            { id: "v7_03_2", slot: "morn",  clock: "07:00–10:35", subj: "fixed", papers: 0, isMandatory: true, labelOverride: "Trường", title: "Học online: Toán, Lịch sử" },
+            { id: "v7_03_3", slot: "morn",  clock: "10:45–11:35", subj: "vact",  papers: 1, title: "V-ACT #2 (bài 30/12)" },
+            { id: "v7_03_4", slot: "eve",   clock: "17:45–19:15", subj: "fixed", papers: 0, isMandatory: true, subCls: "sub-dung", labelOverride: "Học thêm", title: "Toán thầy Dũng" }
           ]
         },
         {
           id: "d04", iso: "2027-01-01", dow: "Thứ 6", num: "01", fullDate: "Thứ Sáu, 01/01/2027", phase: "p1", examDay: false,
-          focusLine: "Nghỉ lễ trên trường: 5 đề Lý (#6–10), Hóa #2–3, Địa #2–3, Anh #2–3, tối Lý học thêm",
-          sleepNote: "Ngủ 00:30–05:00 (4.5h + trưa 25p)",
+          focusLine: "Đã qua: Tự học IELTS sáng & Lý học thêm tối",
+          sleepNote: "Đã qua",
           tasks: [
-            { id: "v5_04_1",  slot: "early", clock: "05:30–06:30", subj: "ielts", papers: 1, title: "Tự học IELTS (60p)" },
-            { id: "v5_04_2",  slot: "early", clock: "06:40–07:30", subj: "vact",  papers: 1, title: "V-ACT #3 (bài 31/12)" },
-            { id: "v5_04_3",  slot: "morn",  clock: "07:40–09:20", subj: "hoa",   papers: 2, title: "Hóa học: Đề #2, #3", topic: "Thủy phân ester, tráng gương/lên men & độ alcohol" },
-            { id: "v5_04_4",  slot: "morn",  clock: "09:30–11:35", subj: "ly",    papers: 2, title: "Vật lí: Đề #6, #7 + chữa Đúng/Sai", topic: "Bài 4–7: mcΔt, λm, Lm & STEM sôi nước (ĐS 2, TLN 2–4)", cue: "Ăn trưa, ngủ 25p (12:15–12:40)" },
-            { id: "v5_04_5",  slot: "aft",   clock: "13:15–15:00", subj: "dia",   papers: 2, title: "Địa lí: Đề #2, #3", topic: "Chủ đề 5: Phát triển nông nghiệp (đủ 5 chủ đề)" },
-            { id: "v5_04_6",  slot: "aft",   clock: "15:10–16:40", subj: "anh",   papers: 2, title: "Tiếng Anh: Đề #2, #3", topic: "Word form, collocations & Reading" },
-            { id: "v5_04_7",  slot: "aft",   clock: "16:50–17:40", subj: "ly",    papers: 1, title: "Vật lí: Đề #8 (35p + chấm nhanh)" },
-            { id: "v5_04_8",  slot: "aft",   clock: "17:45–18:20", subj: "fixed", papers: 0, isBuffer: true, labelOverride: "Buffer", title: "Buffer / dự phòng học bù" },
-            { id: "v5_04_9",  slot: "eve",   clock: "19:30–21:15", subj: "fixed", papers: 0, isMandatory: true, subCls: "sub-lythem", labelOverride: "Học thêm", title: "Lý học thêm" },
-            { id: "v5_04_10", slot: "late",  clock: "21:30–23:30", subj: "ly",    papers: 2, title: "Vật lí: Đề #9, #10 + làm lại câu sai", topic: "Khóa sạch lỗi Vật lí nhiệt Bài 1–7" },
-            { id: "v5_04_11", slot: "late",  clock: "23:35–00:20", subj: "hoa",   papers: 0, title: "Chữa Hóa #2–3 + Sổ bẫy", topic: "Thí nghiệm Carbohydrate & hiệu suất" },
-            { id: "v5_04_12", slot: "late",  clock: "00:30–05:00", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ 4.5h (3 chu kỳ REM)" }
+            { id: "v7_04_1", slot: "early", clock: "05:30–06:30", subj: "ielts", papers: 1, title: "Tự học IELTS (60p)" },
+            { id: "v7_04_2", slot: "aft",   clock: "14:15–15:00", subj: "vact",  papers: 1, title: "V-ACT #3 (bài 31/12)" },
+            { id: "v7_04_3", slot: "eve",   clock: "19:30–21:15", subj: "fixed", papers: 0, isMandatory: true, subCls: "sub-lythem", labelOverride: "Học thêm", title: "Lý học thêm" }
           ]
         },
         {
           id: "d05", iso: "2027-01-02", dow: "Thứ 7", num: "02", fullDate: "Thứ Bảy, 02/01/2027", phase: "p1", examDay: false,
-          focusLine: "Online sáng, chiều Lý #12–13 + Hóa #4–5 + Địa #4–5, tối Toán #1 & Lý #14–15 — Đêm thức tới 01:30 vì CN thoáng",
-          sleepNote: "Ngủ 01:30–06:00 (4.5h + trưa 25p)",
+          focusLine: "Khởi động 18:15 — Khối sâu Vật lí (Nhiệt học Bài 1–7 + Đề #1–2): học trọn mạch 1 môn không nhảy ca",
+          sleepNote: "Ngủ 00:10–06:00 (5.8h)",
           tasks: [
-            { id: "v5_05_1",  slot: "early", clock: "05:00–05:50", subj: "ielts", papers: 1, title: "Tự học IELTS (50p)" },
-            { id: "v5_05_2",  slot: "early", clock: "05:55–06:55", subj: "ly",    papers: 1, title: "Vật lí: Đề #11 + chữa Đúng/Sai", topic: "18 câu MCQ dưới 11p" },
-            { id: "v5_05_3",  slot: "morn",  clock: "07:00–10:35", subj: "fixed", papers: 0, isMandatory: true, labelOverride: "Trường", title: "Học online: Toán chuyên, Anh, SH" },
-            { id: "v5_05_4",  slot: "morn",  clock: "10:45–11:35", subj: "vact",  papers: 1, title: "V-ACT #4 (bài 01/01)", cue: "Ăn trưa, ngủ 25p (12:20–12:45)" },
-            { id: "v5_05_5",  slot: "aft",   clock: "13:15–15:15", subj: "ly",    papers: 2, title: "Vật lí: Đề #12, #13", topic: "Bài 8–11: Brown, STEM Boyle, Charles & đồ thị p-V-T" },
-            { id: "v5_05_6",  slot: "aft",   clock: "15:25–17:15", subj: "hoa",   papers: 2, title: "Hóa học: Đề #4, #5", topic: "Amine, Amino acid, thí nghiệm Peptide & hiệu suất Polymer" },
-            { id: "v5_05_7",  slot: "aft",   clock: "17:25–18:55", subj: "dia",   papers: 2, title: "Địa lí: Đề #4, #5", topic: "Phân biệt tỉ trọng (%) với quy mô tuyệt đối" },
-            { id: "v5_05_8",  slot: "eve",   clock: "19:30–21:15", subj: "toan",  papers: 1, title: "Toán: Đề #1 (22 câu)", topic: "Thống kê ghép nhóm & 3 câu Oxyz TLN" },
-            { id: "v5_05_9",  slot: "late",  clock: "21:25–23:15", subj: "ly",    papers: 2, title: "Vật lí: Đề #14, #15 + chữa Đúng/Sai", topic: "Đồ thị đẳng quá trình trục °C vs K" },
-            { id: "v5_05_10", slot: "late",  clock: "23:25–00:15", subj: "anh",   papers: 1, title: "Tiếng Anh: Đề #4", topic: "Part D sắp xếp câu & Listening Đ/S" },
-            { id: "v5_05_11", slot: "late",  clock: "00:20–01:20", subj: "fixed", papers: 0, isBuffer: true, labelOverride: "Buffer", title: "Buffer + cập nhật Sổ bẫy" },
-            { id: "v5_05_12", slot: "late",  clock: "01:30–06:00", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ 4.5h (dậy 06:00 sáng CN)" }
+            { id: "v7_05_1", slot: "morn", clock: "07:00–10:35", subj: "fixed", papers: 0, isMandatory: true, labelOverride: "Trường", title: "Học online: Toán chuyên, Anh, SH" },
+            { id: "v7_05_2", slot: "eve",  clock: "18:15–19:25", subj: "ly",    papers: 0, title: "Vật lí · Bài 1–3: Cấu trúc chất, ĐL I NĐLH, Thang nhiệt độ", topic: "Lý thuyết chuẩn + dấu ΔU = A + Q, đổi °C ↔ K" },
+            { id: "v7_05_3", slot: "eve",  clock: "19:35–20:50", subj: "ly",    papers: 0, title: "Vật lí · Bài 4–7: Nhiệt dung, chuyển thể & cân bằng nhiệt", topic: "Q = mcΔt, λm, Lm, thí nghiệm STEM sôi nước" },
+            { id: "v7_05_4", slot: "eve",  clock: "21:00–22:00", subj: "ly",    papers: 1, title: "Vật lí: Đề #1 (Vật lí nhiệt Bài 1–7) + chữa Đúng/Sai", topic: "40p làm + 20p chữa ngay lỗi vừa học" },
+            { id: "v7_05_5", slot: "late", clock: "22:10–22:55", subj: "vact",  papers: 1, title: "V-ACT #4 (bài 01/01)" },
+            { id: "v7_05_6", slot: "late", clock: "23:05–23:55", subj: "ly",    papers: 1, title: "Vật lí: Đề #2 (củng cố Bài 1–7) + Sổ bẫy", topic: "Khóa chắc Đ/S 1–2 & TLN 1–4" },
+            { id: "v7_05_7", slot: "late", clock: "00:10–06:00", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ 5.8h (mai Chủ Nhật nghỉ trường)" }
           ]
         },
         {
           id: "d06", iso: "2027-01-03", dow: "CN", num: "03", fullDate: "Chủ Nhật, 03/01/2027", phase: "p1", examDay: false,
-          focusLine: "Cà phê 09:00–15:00 (Lý #16–18, Hóa #6, Địa #6), chiều Anh #5–6 & Toán #2, tối lên 21/24 đề Lý",
-          sleepNote: "Ngủ 01:00–05:30 (4.5h + trưa 25p)",
+          focusLine: "3 khối sâu liền mạch: Sáng Vật lí (Khí lí tưởng + Đề #3–4) → Chiều Hóa (CĐ1, CĐ2, CĐ4) → Tối Địa (CĐ2–4)",
+          sleepNote: "Ngủ 00:05–05:30 (5.4h + trưa 35p)",
           tasks: [
-            { id: "v5_06_1",  slot: "early", clock: "06:00–07:20", subj: "ielts", papers: 1, title: "Tự học IELTS (80p)" },
-            { id: "v5_06_2",  slot: "morn",  clock: "07:30–08:20", subj: "vact",  papers: 1, title: "V-ACT #5 (bài 02/01)" },
-            { id: "v5_06_3",  slot: "morn",  clock: "09:00–11:30", subj: "ly",    papers: 3, title: "Cà phê: Vật lí Đề #16, #17, #18", topic: "Bài 12 (v_rms, Wđ) & 4 câu VDC: TLN 2, TLN 4, ĐS 4d, TLN 6" },
-            { id: "v5_06_4",  slot: "noon",  clock: "11:35–12:40", subj: "hoa",   papers: 1, title: "Cà phê: Hóa học Đề #6", topic: "Tổng hợp 5 chủ đề & tính điện phân", cue: "Ăn trưa, ngủ 25p (12:55–13:20)" },
-            { id: "v5_06_5",  slot: "aft",   clock: "13:40–14:55", subj: "dia",   papers: 1, title: "Cà phê: Địa lí Đề #6", topic: "Active Recall từ khóa 5 chủ đề" },
-            { id: "v5_06_6",  slot: "aft",   clock: "15:15–16:45", subj: "anh",   papers: 2, title: "Tiếng Anh: Đề #5, #6", topic: "Collocations & Phrasal verbs Units 1–5" },
-            { id: "v5_06_7",  slot: "aft",   clock: "16:55–18:35", subj: "toan",  papers: 1, title: "Toán: Đề #2 (22 câu)", topic: "Ứng dụng đạo hàm & 2 câu TLN thực tiễn" },
-            { id: "v5_06_8",  slot: "eve",   clock: "19:15–21:45", subj: "ly",    papers: 3, title: "Vật lí: Đề #19, #20, #21 + rà lỗi", topic: "Chuẩn hóa 4 câu Đ/S & thứ tự giải 6 TLN (1,3,5 trước)" },
-            { id: "v5_06_9",  slot: "late",  clock: "21:55–23:00", subj: "toan",  papers: 0, title: "Chữa Toán #2 + Sổ bẫy", topic: "ĐKXĐ tiệm cận & kiểm căn phương sai" },
-            { id: "v5_06_10", slot: "late",  clock: "23:05–00:50", subj: "fixed", papers: 0, isBuffer: true, labelOverride: "Buffer", title: "Buffer 1h / bù ca chưa xong" },
-            { id: "v5_06_11", slot: "late",  clock: "01:00–05:30", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ 4.5h (mai nghỉ trường)" }
+            { id: "v7_06_1",  slot: "early", clock: "06:00–06:35", subj: "ielts", papers: 1, title: "Tự học IELTS (35p)" },
+            { id: "v7_06_2",  slot: "early", clock: "06:45–07:30", subj: "vact",  papers: 1, title: "V-ACT #5 (bài 02/01)" },
+            { id: "v7_06_3",  slot: "morn",  clock: "07:45–08:55", subj: "ly",    papers: 0, title: "Vật lí · Bài 8–11: Brown, STEM Boyle, Charles & PT trạng thái", topic: "Đồ thị đẳng quá trình p-V-T & pV = nRT" },
+            { id: "v7_06_4",  slot: "morn",  clock: "09:05–10:15", subj: "ly",    papers: 0, title: "Vật lí · Bài 12–13: Áp suất ĐHPT, v_rms, Wđ & Bơm khí", topic: "Xong 100% lý thuyết Bài 1–13" },
+            { id: "v7_06_5",  slot: "morn",  clock: "10:25–11:30", subj: "ly",    papers: 1, title: "Vật lí: Đề #3 (Full 40 lệnh Bài 1–13) + chữa Đ/S", topic: "Chữa sâu 4 câu Đúng/Sai & kiểm đơn vị SI", cue: "Ăn trưa & ngủ trưa 35p (11:45–12:20)" },
+            { id: "v7_06_6",  slot: "aft",   clock: "13:15–14:25", subj: "hoa",   papers: 0, title: "Hóa CĐ1: Ester – Lipid (Web Hoa12)", topic: "Đồng phân C ≤ 5, danh pháp, thủy phân ester & chất béo (1,25đ)" },
+            { id: "v7_06_7",  slot: "aft",   clock: "14:35–15:50", subj: "hoa",   papers: 0, title: "Hóa CĐ2: Carbohydrate (Web Hoa12)", topic: "Phân loại 6 chất, tráng bạc, 4 thí nghiệm & độ alcohol (1,75đ)" },
+            { id: "v7_06_8",  slot: "aft",   clock: "16:00–17:05", subj: "hoa",   papers: 0, title: "Hóa CĐ4: Polymer (Web Hoa12)", topic: "Trùng hợp/trùng ngưng, chất dẻo – tơ – cao su & hiệu suất (1,75đ)", cue: "Ăn tối & nghỉ ngơi (17:10–18:30)" },
+            { id: "v7_06_9",  slot: "eve",   clock: "18:30–19:30", subj: "dia",   papers: 0, title: "Địa lí: Chủ đề 2 — Lao động & việc làm", topic: "Học chắc lý thuyết + làm 15 câu Đúng/Sai" },
+            { id: "v7_06_10", slot: "eve",   clock: "19:40–20:40", subj: "dia",   papers: 0, title: "Địa lí: Chủ đề 3 — Đô thị hóa", topic: "Lý thuyết trọng tâm & phân biệt tỉ lệ (%) vs số lượng" },
+            { id: "v7_06_11", slot: "eve",   clock: "20:50–21:55", subj: "dia",   papers: 0, title: "Địa lí: Chủ đề 4 — Chuyển dịch cơ cấu kinh tế", topic: "Lý thuyết trọng tâm & nhận dạng biểu đồ" },
+            { id: "v7_06_12", slot: "late",  clock: "22:05–23:05", subj: "ly",    papers: 1, title: "Vật lí: Đề #4 (Full 40 lệnh) + chữa 4 câu VDC", topic: "TLN 2 (STEM), TLN 4, ĐS 4d (bơm khí) & TLN 6" },
+            { id: "v7_06_13", slot: "late",  clock: "23:15–23:55", subj: "fixed", papers: 0, isBuffer: true, labelOverride: "Buffer", title: "Buffer 40p / rà Sổ bẫy" },
+            { id: "v7_06_14", slot: "late",  clock: "00:05–05:30", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ 5.4h (mai Thứ Hai nghỉ trường)" }
           ]
         },
         {
           id: "d07", iso: "2027-01-04", dow: "Thứ 2", num: "04", fullDate: "Thứ Hai, 04/01/2027", phase: "p1", examDay: false,
-          focusLine: "Đủ 24/24 đề Lý, Hóa #7, Địa #7, Anh #7 — Giảm tải tối, ngủ sớm 22:00 (6.5h) trước sáng thi Lý",
-          sleepNote: "Ngủ sớm 22:00–04:30 (6.5h + trưa 35p)",
+          focusLine: "Sáng hoàn tất 100% 5/5 CĐ Hóa → Chiều & Tối khối chốt Vật lí (Đề #5, #6 + A4) → Ngủ sớm 22:00 (6.5h)",
+          sleepNote: "Ngủ sớm 22:00–04:30 (6.5h + trưa 40p)",
           tasks: [
-            { id: "v5_07_1",  slot: "early", clock: "05:30–06:30", subj: "ielts", papers: 1, title: "Tự học IELTS (60p)" },
-            { id: "v5_07_2",  slot: "morn",  clock: "06:40–08:05", subj: "ly",    papers: 1, title: "Vật lí: Đề #22 (07:20–08:05 đúng giờ thi)", topic: "Giả lập chuẩn 11p MCQ, 17p Đ/S, 12p TLN, 5p soát" },
-            { id: "v5_07_3",  slot: "morn",  clock: "08:15–09:05", subj: "vact",  papers: 1, title: "V-ACT #6 (bài 03/01)" },
-            { id: "v5_07_4",  slot: "morn",  clock: "09:15–10:45", subj: "ly",    papers: 1, title: "Vật lí: Đề #23 + chữa Đúng/Sai 45p", topic: "Bơm khí, khí cầu & đơn vị SI (kg, m³, Pa, K)" },
-            { id: "v5_07_5",  slot: "noon",  clock: "10:55–11:35", subj: "hoa",   papers: 1, title: "Hóa học: Đề #7 (40p)", topic: "Rà 13 dạng bài đề cương Hóa" },
-            { id: "v5_07_6",  slot: "noon",  clock: "11:40–12:20", subj: "dia",   papers: 1, title: "Địa lí: Đề #7 (40p)", cue: "Ăn trưa, ngủ 35p (12:45–13:20)" },
-            { id: "v5_07_7",  slot: "aft",   clock: "13:45–15:30", subj: "ly",    papers: 1, title: "Vật lí: Đề #24 (đủ 24/24) + rà Sổ bẫy", topic: "Chốt toàn bộ lỗi sai 24 đề Lý" },
-            { id: "v5_07_8",  slot: "aft",   clock: "15:40–16:35", subj: "anh",   papers: 1, title: "Tiếng Anh: Đề #7 (có Listening)" },
-            { id: "v5_07_9",  slot: "aft",   clock: "16:45–17:45", subj: "fixed", papers: 0, isBuffer: true, labelOverride: "Buffer", title: "Buffer / dự phòng học bù" },
-            { id: "v5_07_10", slot: "eve",   clock: "19:00–21:30", subj: "ly",    papers: 0, title: "Nhẩm tờ A4 Lý & soạn đồ thi", topic: "Đổi °C/K, dấu ΔU = A + Q, STEM sôi nước & Boyle", cue: "Casio, bút chì, thẻ học sinh" },
-            { id: "v5_07_11", slot: "late",  clock: "22:00–04:30", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ sớm 6.5h trước sáng thi Vật lí" }
+            { id: "v7_07_1",  slot: "early", clock: "05:30–06:05", subj: "ielts", papers: 1, title: "Tự học IELTS (35p)" },
+            { id: "v7_07_2",  slot: "early", clock: "06:15–07:00", subj: "vact",  papers: 1, title: "V-ACT #6 (bài 03/01)" },
+            { id: "v7_07_3",  slot: "morn",  clock: "07:15–08:30", subj: "hoa",   papers: 0, title: "Hóa CĐ5 (Phần 1): Thế điện cực E° & Pin Galvani", topic: "Trục E° 11 cặp, quy tắc α & tính E°pin (Web Hoa12)" },
+            { id: "v7_07_4",  slot: "morn",  clock: "08:40–09:55", subj: "hoa",   papers: 0, title: "Hóa CĐ5 (Phần 2): Điện phân & định luật Faraday", topic: "Al₂O₃ (cryolite), CuSO₄, NaCl & mạ điện (xong 35% CĐ5)" },
+            { id: "v7_07_5",  slot: "morn",  clock: "10:05–11:15", subj: "hoa",   papers: 0, title: "Hóa CĐ3: Hợp chất chứa Nitrogen (Web Hoa12)", topic: "Amine, aniline, 5 amino acid, điện di & biuret (đủ 5/5 CĐ)", cue: "Ăn trưa & ngủ hồi sức 40p (11:40–12:20)" },
+            { id: "v7_07_6",  slot: "aft",   clock: "13:15–14:25", subj: "ly",    papers: 1, title: "Vật lí: Đề #5 (giả lập 45p chuẩn + chữa Đ/S)", topic: "11p MCQ, 17p Đ/S, 12p TLN, 5p soát phiếu" },
+            { id: "v7_07_7",  slot: "aft",   clock: "14:35–15:45", subj: "ly",    papers: 1, title: "Vật lí: Đề #6 (đủ 6/6 đề) + làm lại câu sai", topic: "Khóa sạch lỗi sai Bài 1–13 trước ngày thi" },
+            { id: "v7_07_8",  slot: "aft",   clock: "16:00–17:00", subj: "fixed", papers: 0, isBuffer: true, labelOverride: "Buffer", title: "Buffer 1h / rà lại phần yếu của Vật lí", cue: "Ăn tối & nghỉ ngơi (17:00–18:50)" },
+            { id: "v7_07_9",  slot: "eve",   clock: "19:00–21:15", subj: "ly",    papers: 0, title: "Tổng kết tờ A4 Vật lí & soạn đồ thi", topic: "Đổi °C/K, dấu ΔU = A + Q, STEM sôi nước & Boyle", cue: "Casio, bút chì, thẻ học sinh" },
+            { id: "v7_07_10", slot: "late",  clock: "22:00–04:30", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ sớm 6.5h trước sáng thi Vật lí" }
           ]
         },
         {
           id: "d08", iso: "2027-01-05", dow: "Thứ 3", num: "05", fullDate: "Thứ Ba, 05/01/2027", phase: "p2", examDay: true,
-          focusLine: "Sáng THI VẬT LÍ — Chiều IELTS CK, Hóa #8–9, Địa #8–9 — Tối Toán thầy Dũng, ngủ 22:30",
-          sleepNote: "Ngủ sớm 22:30–04:30 (6.0h + trưa 30p)",
+          focusLine: "Sáng THI VẬT LÍ → Trưa khối Địa (xong 5/5 CĐ + Đề #1) → Chiều/Tối khối Hóa (Đề mẫu 101 & 102)",
+          sleepNote: "Ngủ sớm 22:30–04:30 (6.0h + trưa 35p)",
           tasks: [
-            { id: "v5_08_1",  slot: "early", clock: "04:30–05:00", subj: "ielts", papers: 1, title: "Tự học IELTS (30p)" },
-            { id: "v5_08_2",  slot: "early", clock: "05:05–06:25", subj: "ly",    papers: 0, title: "Ăn sáng + đọc tờ A4 Vật lí", cue: "Có mặt ở trường lúc 07:00" },
-            { id: "v5_08_3",  slot: "morn",  clock: "07:00–08:05", subj: "exam",  papers: 0, isExam: true, isMandatory: true, title: "THI VẬT LÍ CB (45 phút)", topic: "Mục tiêu ≥ 9.50", cue: "Phát đề 07:15 | Làm bài 07:20–08:05" },
-            { id: "v5_08_4",  slot: "morn",  clock: "08:45–09:35", subj: "vact",  papers: 1, title: "V-ACT #7 (bài 04/01)" },
-            { id: "v5_08_5",  slot: "morn",  clock: "09:45–10:55", subj: "hoa",   papers: 1, title: "Hóa học: Đề #8", topic: "Pin điện, lắp pin đơn giản & điện phân (3.5đ)" },
-            { id: "v5_08_6",  slot: "noon",  clock: "11:05–12:15", subj: "dia",   papers: 1, title: "Địa lí: Đề #8", topic: "Dân cư, Lao động, Đô thị hóa", cue: "Ăn trưa, ngủ 30p (12:45–13:15)" },
-            { id: "v5_08_7",  slot: "aft",   clock: "14:00–15:15", subj: "ielts", papers: 1, isMandatory: true, subCls: "sub-ieltsck", labelOverride: "Chính khóa", title: "Lớp IELTS chính khóa" },
-            { id: "v5_08_8",  slot: "aft",   clock: "15:25–16:20", subj: "hoa",   papers: 1, title: "Hóa học: Đề #9 (40p + chấm)" },
-            { id: "v5_08_9",  slot: "aft",   clock: "16:25–17:20", subj: "dia",   papers: 1, title: "Địa lí: Đề #9", topic: "Cơ cấu kinh tế & Nông nghiệp" },
-            { id: "v5_08_10", slot: "eve",   clock: "17:45–19:15", subj: "fixed", papers: 0, isMandatory: true, subCls: "sub-dung", labelOverride: "Học thêm", title: "Toán thầy Dũng" },
-            { id: "v5_08_11", slot: "eve",   clock: "19:45–21:15", subj: "hoa",   papers: 0, title: "Chữa sâu Hóa #8–9 & Địa #8–9", topic: "Soi 32 ý Đúng/Sai & công thức độ alcohol" },
-            { id: "v5_08_12", slot: "late",  clock: "21:20–22:15", subj: "fixed", papers: 0, isBuffer: true, labelOverride: "Buffer", title: "Buffer + cập nhật Sổ bẫy" },
-            { id: "v5_08_13", slot: "late",  clock: "22:30–04:30", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ sớm 6.0h (4 chu kỳ REM)" }
+            { id: "v7_08_1",  slot: "early", clock: "04:30–05:00", subj: "ielts", papers: 1, title: "Tự học IELTS (30p)" },
+            { id: "v7_08_2",  slot: "early", clock: "05:05–06:25", subj: "ly",    papers: 0, title: "Ăn sáng + đọc lướt tờ A4 Vật lí", cue: "Có mặt ở trường lúc 07:00" },
+            { id: "v7_08_3",  slot: "morn",  clock: "07:00–08:05", subj: "exam",  papers: 0, isExam: true, isMandatory: true, title: "THI VẬT LÍ CB (45 phút)", topic: "Mục tiêu ≥ 9.50", cue: "Phát đề 07:15 | Làm bài 07:20–08:05" },
+            { id: "v7_08_4",  slot: "morn",  clock: "08:45–09:30", subj: "vact",  papers: 1, title: "V-ACT #7 (bài 04/01)" },
+            { id: "v7_08_5",  slot: "morn",  clock: "09:45–10:50", subj: "dia",   papers: 0, title: "Địa lí: Chủ đề 5 — Phát triển nông nghiệp", topic: "Hoàn tất 100% 5/5 chủ đề Địa lí" },
+            { id: "v7_08_6",  slot: "noon",  clock: "11:00–12:00", subj: "dia",   papers: 1, title: "Địa lí: Đề #1 (45p + chữa Đúng/Sai)", topic: "Tổng kiểm 5 chủ đề & bẫy từ tuyệt đối", cue: "Ăn trưa & ngủ 35p (12:20–12:55)" },
+            { id: "v7_08_7",  slot: "aft",   clock: "14:00–15:15", subj: "ielts", papers: 1, isMandatory: true, subCls: "sub-ieltsck", labelOverride: "Chính khóa", title: "Lớp IELTS chính khóa" },
+            { id: "v7_08_8",  slot: "aft",   clock: "15:30–16:40", subj: "hoa",   papers: 1, title: "Hóa học: Đề mẫu #1 (Mã đề 101 Web + Barem)", topic: "50p bấm giờ 40 lệnh + đối chiếu Barem LaTeX", cue: "Ăn nhẹ & di chuyển (16:45–17:45)" },
+            { id: "v7_08_9",  slot: "eve",   clock: "17:45–19:15", subj: "fixed", papers: 0, isMandatory: true, subCls: "sub-dung", labelOverride: "Học thêm", title: "Toán thầy Dũng" },
+            { id: "v7_08_10", slot: "eve",   clock: "19:45–20:55", subj: "hoa",   papers: 1, title: "Hóa học: Đề mẫu #2 (Mã đề 102 Web + Barem)", topic: "50p bấm giờ + rà lỗi theo từng chuyên đề" },
+            { id: "v7_08_11", slot: "late",  clock: "21:05–22:00", subj: "fixed", papers: 0, isBuffer: true, labelOverride: "Buffer", title: "Buffer / ghi Sổ bẫy Hóa & Địa" },
+            { id: "v7_08_12", slot: "late",  clock: "22:30–04:30", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ sớm 6.0h (4 chu kỳ REM)" }
           ]
         },
         {
           id: "d09", iso: "2027-01-06", dow: "Thứ 4", num: "06", fullDate: "Thứ Tư, 06/01/2027", phase: "p2", examDay: false,
-          focusLine: "Chốt đủ 12/12 Hóa & 12/12 Địa, Văn Phần 1, Anh #8 — Tối combo IELTS CK + Lý thêm, ngủ 22:30",
-          sleepNote: "Ngủ sớm 22:30–04:30 (6.0h + trưa 35p)",
+          focusLine: "Sáng khối Hóa chốt ≥ 9.25 (Đề #3–4 + A4) → Trưa/Chiều khối Địa chốt ≥ 9.50 (Đề #2–4 + A4) → Tối IELTS CK & Lý thêm",
+          sleepNote: "Ngủ sớm 22:30–04:30 (6.0h + trưa 40p)",
           tasks: [
-            { id: "v5_09_1",  slot: "early", clock: "04:30–05:10", subj: "ielts", papers: 1, title: "Tự học IELTS (40p)" },
-            { id: "v5_09_2",  slot: "early", clock: "05:15–07:30", subj: "hoa",   papers: 2, title: "Hóa học: Đề #10, #11", topic: "Rà đủ 13 dạng bài đề cương & 6 câu TLN" },
-            { id: "v5_09_3",  slot: "morn",  clock: "07:45–10:00", subj: "dia",   papers: 2, title: "Địa lí: Đề #10, #11", topic: "Tập nối ca Hóa → Địa sát giờ thi" },
-            { id: "v5_09_4",  slot: "morn",  clock: "10:15–11:05", subj: "vact",  papers: 1, title: "V-ACT #8 (bài 05/01)" },
-            { id: "v5_09_5",  slot: "noon",  clock: "11:15–12:00", subj: "hoa",   papers: 1, title: "Hóa học: Đề #12 (đủ 12/12 đề)", cue: "Ăn trưa, ngủ 35p (12:25–13:00)" },
-            { id: "v5_09_6",  slot: "aft",   clock: "13:30–14:20", subj: "dia",   papers: 1, title: "Địa lí: Đề #12 (đủ 12/12 đề)" },
-            { id: "v5_09_7",  slot: "aft",   clock: "14:25–15:20", subj: "hoa",   papers: 0, title: "Chữa sạch lỗi 12 Hóa & 12 Địa", topic: "Khóa 2 suất 5/6 (Hóa ≥ 9.25) & 6/6 (Địa ≥ 9.50)" },
-            { id: "v5_09_8",  slot: "aft",   clock: "15:25–16:25", subj: "van",   papers: 1, title: "Ngữ văn: Phần 1 Đọc hiểu (5.0đ)", topic: "Nói mỉa, nghịch ngữ, BPTT, câu mơ hồ, điển cố" },
-            { id: "v5_09_9",  slot: "aft",   clock: "16:30–17:15", subj: "anh",   papers: 1, title: "Tiếng Anh: Đề #8" },
-            { id: "v5_09_10", slot: "eve",   clock: "17:30–19:30", subj: "ielts", papers: 1, isMandatory: true, subCls: "sub-ieltsck", labelOverride: "Chính khóa", title: "Lớp IELTS chính khóa" },
-            { id: "v5_09_11", slot: "eve",   clock: "19:30–21:15", subj: "fixed", papers: 0, isMandatory: true, subCls: "sub-lythem", labelOverride: "Học thêm", title: "Lý học thêm" },
-            { id: "v5_09_12", slot: "late",  clock: "21:30–22:15", subj: "dia",   papers: 0, title: "Nhẩm tờ A4 Hóa & Địa + soạn đồ thi", topic: "13 dạng Hóa & từ khóa 5 chủ đề Địa" },
-            { id: "v5_09_13", slot: "late",  clock: "22:30–04:30", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ sớm 6.0h trước sáng thi kép Hóa – Địa" }
+            { id: "v7_09_1",  slot: "early", clock: "04:30–05:05", subj: "ielts", papers: 1, title: "Tự học IELTS (35p)" },
+            { id: "v7_09_2",  slot: "early", clock: "05:15–06:25", subj: "hoa",   papers: 1, title: "Hóa học: Đề #3 (Web tự sinh 20 câu Hiểu–VD CĐ5)", topic: "Khóa chắc 3,5đ Pin điện & Điện phân" },
+            { id: "v7_09_3",  slot: "early", clock: "06:40–07:50", subj: "hoa",   papers: 1, title: "Hóa học: Đề #4 (tổng hợp 5 CĐ — đủ 4/4 đề)", topic: "Rà đủ 13 dạng bài đề cương & 6 câu TLN" },
+            { id: "v7_09_4",  slot: "morn",  clock: "08:05–08:50", subj: "vact",  papers: 1, title: "V-ACT #8 (bài 05/01)" },
+            { id: "v7_09_5",  slot: "morn",  clock: "09:00–10:00", subj: "hoa",   papers: 0, title: "Tổng kết tờ A4 Hóa & ôn câu đánh dấu", topic: "Khóa suất 5/6 (Hóa ≥ 9.25)" },
+            { id: "v7_09_6",  slot: "morn",  clock: "10:15–11:15", subj: "dia",   papers: 1, title: "Địa lí: Đề #2 (45p + soi bẫy Đ/S)", topic: "Dân cư, Lao động & Đô thị hóa", cue: "Ăn trưa & ngủ 40p (11:35–12:15)" },
+            { id: "v7_09_7",  slot: "aft",   clock: "13:15–14:20", subj: "dia",   papers: 1, title: "Địa lí: Đề #3 (45p + chữa Đ/S)", topic: "Chuyển dịch cơ cấu kinh tế & Nông nghiệp" },
+            { id: "v7_09_8",  slot: "aft",   clock: "14:30–15:35", subj: "dia",   papers: 1, title: "Địa lí: Đề #4 (đủ 4/4 đề — tập nối ca)", topic: "Khóa suất 6/6 (Địa ≥ 9.50)" },
+            { id: "v7_09_9",  slot: "aft",   clock: "15:45–16:45", subj: "dia",   papers: 0, title: "Tổng kết tờ A4 Địa lí (5 chủ đề)", topic: "Bỏ cặp đọc giờ giải lao giữa ca Hóa & Địa" },
+            { id: "v7_09_10", slot: "eve",   clock: "17:30–19:30", subj: "ielts", papers: 1, isMandatory: true, subCls: "sub-ieltsck", labelOverride: "Chính khóa", title: "Lớp IELTS chính khóa" },
+            { id: "v7_09_11", slot: "eve",   clock: "19:30–21:15", subj: "fixed", papers: 0, isMandatory: true, subCls: "sub-lythem", labelOverride: "Học thêm", title: "Lý học thêm" },
+            { id: "v7_09_12", slot: "late",  clock: "21:25–22:10", subj: "hoa",   papers: 0, title: "Đọc lướt 2 tờ A4 Hóa & Địa + soạn đồ thi" },
+            { id: "v7_09_13", slot: "late",  clock: "22:30–04:30", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ sớm 6.0h trước sáng thi kép Hóa – Địa" }
           ]
         },
         {
           id: "d10", iso: "2027-01-07", dow: "Thứ 5", num: "07", fullDate: "Thứ Năm, 07/01/2027", phase: "p2", examDay: true,
-          focusLine: "Sáng THI HÓA + ĐỊA — Chiều Toán #3, Văn Phần 2, Anh #9–10 — Tối Toán Dũng, Toán #4, Sử #1 → ngủ sớm 22:00",
-          sleepNote: "Ngủ sớm 22:00–04:30 (6.5h + trưa 35p)",
+          focusLine: "Sáng THI HÓA + ĐỊA → Chiều khối Văn (Đọc hiểu + Viết) & Anh #1 → Tối Toán Dũng + Toán #1 → ngủ 22:00",
+          sleepNote: "Ngủ sớm 22:00–04:30 (6.5h + trưa 40p)",
           tasks: [
-            { id: "v5_10_1",  slot: "early", clock: "04:30–06:20", subj: "hoa",   papers: 0, title: "Ăn sáng + đọc A4 Hóa & Địa", cue: "Đem tờ A4 Địa đọc giờ giải lao" },
-            { id: "v5_10_2",  slot: "morn",  clock: "07:00–08:05", subj: "exam",  papers: 0, isExam: true, isMandatory: true, title: "THI CA 1: HÓA HỌC (45 phút)", topic: "Cần ≥ 9.25 (suất 5/6)", meta: "xong không dò đáp án", cue: "Phát đề 07:15 | Làm bài 07:20–08:05" },
-            { id: "v5_10_3",  slot: "morn",  clock: "08:50–09:40", subj: "exam",  papers: 0, isExam: true, isMandatory: true, title: "THI CA 2: ĐỊA LÍ (45 phút)", topic: "Cần ≥ 9.50 (suất 6/6)", cue: "Phát đề 08:50 | Làm bài 08:55–09:40" },
-            { id: "v5_10_4",  slot: "morn",  clock: "10:15–11:05", subj: "vact",  papers: 1, title: "V-ACT #9 (bài 06/01)" },
-            { id: "v5_10_5",  slot: "noon",  clock: "11:10–11:55", subj: "ielts", papers: 1, title: "Tự học IELTS (45p)", cue: "Ăn trưa, ngủ 35p (12:20–12:55)" },
-            { id: "v5_10_6",  slot: "aft",   clock: "13:15–14:45", subj: "toan",  papers: 1, title: "Toán: Đề #3 (90p chuẩn)", topic: "Giữ biến nhớ STO A, B, C & kiểm tra TLN" },
-            { id: "v5_10_7",  slot: "aft",   clock: "14:55–16:15", subj: "van",   papers: 1, title: "Ngữ văn: Phần 2 Viết (5.0đ)", topic: "So sánh 2 tác phẩm, Tuổi trẻ, Vay mượn – cải biến" },
-            { id: "v5_10_8",  slot: "aft",   clock: "16:20–17:20", subj: "anh",   papers: 2, title: "Tiếng Anh: Đề #9, #10 (đủ 10/10 đề)" },
-            { id: "v5_10_9",  slot: "eve",   clock: "17:45–19:15", subj: "fixed", papers: 0, isMandatory: true, subCls: "sub-dung", labelOverride: "Học thêm", title: "Toán thầy Dũng" },
-            { id: "v5_10_10", slot: "eve",   clock: "19:40–20:45", subj: "toan",  papers: 1, title: "Toán: Đề #4 (ép tốc + soát Đ/S)" },
-            { id: "v5_10_11", slot: "eve",   clock: "20:50–21:25", subj: "su",    papers: 1, title: "Lịch sử: Đề #1", topic: "Bài 6 (CMT8 1945) & Bài 7 (Chống Pháp)" },
-            { id: "v5_10_12", slot: "late",  clock: "21:30–21:55", subj: "van",   papers: 0, title: "Nhẩm mở/kết Văn + chuẩn bị 3 bút cùng màu" },
-            { id: "v5_10_13", slot: "late",  clock: "22:00–04:30", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ sớm 6.5h (ngày mai nặng nhất đợt)" }
+            { id: "v7_10_1",  slot: "early", clock: "04:30–06:20", subj: "hoa",   papers: 0, title: "Ăn sáng + đọc lướt tờ A4 Hóa & Địa", cue: "Đem tờ A4 Địa đọc giờ giải lao" },
+            { id: "v7_10_2",  slot: "morn",  clock: "07:00–08:05", subj: "exam",  papers: 0, isExam: true, isMandatory: true, title: "THI CA 1: HÓA HỌC (45 phút)", topic: "Cần ≥ 9.25 (suất 5/6)", meta: "xong không dò đáp án", cue: "Phát đề 07:15 | Làm bài 07:20–08:05" },
+            { id: "v7_10_3",  slot: "morn",  clock: "08:50–09:40", subj: "exam",  papers: 0, isExam: true, isMandatory: true, title: "THI CA 2: ĐỊA LÍ (45 phút)", topic: "Cần ≥ 9.50 (suất 6/6)", cue: "Phát đề 08:50 | Làm bài 08:55–09:40" },
+            { id: "v7_10_4",  slot: "morn",  clock: "10:20–11:05", subj: "vact",  papers: 1, title: "V-ACT #9 (bài 06/01)", cue: "Ăn trưa & ngủ hồi sức 40p (11:45–12:25)" },
+            { id: "v7_10_5",  slot: "aft",   clock: "13:15–14:25", subj: "van",   papers: 1, title: "Ngữ văn: Phần 1 Đọc hiểu (5.0đ)", topic: "5 điểm Tiếng Việt: nói mỉa, nghịch ngữ, BPTT, điển cố, lỗi logic" },
+            { id: "v7_10_6",  slot: "aft",   clock: "14:35–15:55", subj: "van",   papers: 1, title: "Ngữ văn: Phần 2 Viết (5.0đ)", topic: "3 khung dàn ý: So sánh, Tuổi trẻ, Vay mượn – cải biến" },
+            { id: "v7_10_7",  slot: "aft",   clock: "16:10–17:15", subj: "anh",   papers: 1, title: "Tiếng Anh: Units 1–5 & Đề #1", topic: "Từ vựng, collocations, Cloze Ads/Leaflet & Reading" },
+            { id: "v7_10_8",  slot: "eve",   clock: "17:45–19:15", subj: "fixed", papers: 0, isMandatory: true, subCls: "sub-dung", labelOverride: "Học thêm", title: "Toán thầy Dũng" },
+            { id: "v7_10_9",  slot: "eve",   clock: "19:45–20:55", subj: "toan",  papers: 1, title: "Toán: Đề #1 (ép tốc 70p + soát TLN)", topic: "Ứng dụng đạo hàm, Thống kê ghép nhóm & Oxyz" },
+            { id: "v7_10_10", slot: "late",  clock: "21:05–21:45", subj: "van",   papers: 0, title: "Nhẩm mở/kết bài Văn + chuẩn bị 3 bút cùng màu" },
+            { id: "v7_10_11", slot: "late",  clock: "22:00–04:30", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ sớm 6.5h trước sáng thi kép Văn – Anh" }
           ]
         },
         {
           id: "d11", iso: "2027-01-08", dow: "Thứ 6", num: "08", fullDate: "Thứ Sáu, 08/01/2027", phase: "p3", examDay: true,
-          focusLine: "Sáng THI VĂN + Toán #5 + Sử #2 — Chiều THI ANH — Tối IELTS CK & Lý thêm, ngủ 22:30",
+          focusLine: "Sáng THI VĂN → Anh #2 + Toán #2 → Chiều THI ANH → Khối Sử (Bài 6–8 + Đề #1) & IELTS CK, Lý thêm",
           sleepNote: "Ngủ sớm 22:30–04:30 (6.0h + trưa 25p)",
           tasks: [
-            { id: "v5_11_1",  slot: "early", clock: "04:30–06:20", subj: "van",   papers: 0, title: "Ăn sáng + xem 3 dàn ý Văn & lỗi Anh" },
-            { id: "v5_11_2",  slot: "morn",  clock: "07:00–09:05", subj: "exam",  papers: 0, isExam: true, isMandatory: true, title: "THI SÁNG: NGỮ VĂN (90 phút)", topic: "Mục tiêu ≥ 8.5 (33p Đọc hiểu, 57p Viết)", cue: "Phát đề 07:30 | Làm bài 07:35–09:05" },
-            { id: "v5_11_3",  slot: "morn",  clock: "09:30–11:05", subj: "toan",  papers: 1, title: "Toán: Đề #5 (đủ 5/5 đề)" },
-            { id: "v5_11_4",  slot: "noon",  clock: "11:15–12:00", subj: "su",    papers: 1, title: "Lịch sử: Đề #2 (đủ 2/2 đề)", topic: "Bài 8 (Chống Mỹ), Giơ-ne-vơ 1954 & Paris 1973", cue: "Ăn trưa, lướt Notebook Anh 15p, ngủ 25p (12:45–13:10)" },
-            { id: "v5_11_5",  slot: "aft",   clock: "13:45–15:05", subj: "exam",  papers: 0, isExam: true, isMandatory: true, title: "THI CHIỀU: TIẾNG ANH (60 phút)", topic: "Suất 4/6 (mục tiêu 9.5–9.75)", cue: "Phát đề 14:00 | Làm bài 14:05–15:05" },
-            { id: "v5_11_6",  slot: "aft",   clock: "15:25–16:15", subj: "vact",  papers: 1, title: "V-ACT #10 (bài 07/01)" },
-            { id: "v5_11_7",  slot: "aft",   clock: "16:20–17:10", subj: "fixed", papers: 0, isBuffer: true, labelOverride: "Buffer", title: "Buffer + chữa Toán #5 & Sổ bẫy" },
-            { id: "v5_11_8",  slot: "eve",   clock: "17:30–19:30", subj: "ielts", papers: 1, isMandatory: true, subCls: "sub-ieltsck", labelOverride: "Chính khóa", title: "Lớp IELTS chính khóa" },
-            { id: "v5_11_9",  slot: "eve",   clock: "19:30–21:15", subj: "fixed", papers: 0, isMandatory: true, subCls: "sub-lythem", labelOverride: "Học thêm", title: "Lý học thêm" },
-            { id: "v5_11_10", slot: "late",  clock: "21:25–22:15", subj: "toan",  papers: 0, title: "Rà A4 Sử + bấm nháp 2 câu Toán", topic: "Biến nhớ STO A, B, C & bảng đối chiếu Sử" },
-            { id: "v5_11_11", slot: "late",  clock: "22:30–04:30", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ sớm 6.0h trước sáng thi Toán – Sử" }
+            { id: "v7_11_1",  slot: "early", clock: "04:30–06:20", subj: "van",   papers: 0, title: "Ăn sáng + xem 3 dàn ý Văn & lỗi Anh" },
+            { id: "v7_11_2",  slot: "morn",  clock: "07:00–09:05", subj: "exam",  papers: 0, isExam: true, isMandatory: true, title: "THI SÁNG: NGỮ VĂN (90 phút)", topic: "Mục tiêu ≥ 8.5 (33p Đọc hiểu, 57p Viết)", cue: "Phát đề 07:30 | Làm bài 07:35–09:05" },
+            { id: "v7_11_3",  slot: "morn",  clock: "09:35–10:35", subj: "anh",   papers: 1, title: "Tiếng Anh: Đề #2 (có Listening) + rà Notebook", topic: "Part A Listening & Part D sắp xếp câu (đủ 2/2 đề)" },
+            { id: "v7_11_4",  slot: "morn",  clock: "10:45–12:15", subj: "toan",  papers: 1, title: "Toán: Đề #2 (90p chuẩn — đủ 2/2 đề)", topic: "Giữ biến nhớ STO A, B, C & kiểm tra 6 câu TLN", cue: "Ăn trưa & ngủ 25p (12:35–13:00)" },
+            { id: "v7_11_5",  slot: "aft",   clock: "13:45–15:05", subj: "exam",  papers: 0, isExam: true, isMandatory: true, title: "THI CHIỀU: TIẾNG ANH (60 phút)", topic: "Suất 4/6 (mục tiêu ≥ 9.25)", cue: "Phát đề 14:00 | Làm bài 14:05–15:05" },
+            { id: "v7_11_6",  slot: "aft",   clock: "15:30–16:15", subj: "vact",  papers: 1, title: "V-ACT #10 (bài 07/01)" },
+            { id: "v7_11_7",  slot: "aft",   clock: "16:25–17:20", subj: "su",    papers: 0, title: "Lịch sử: Bài 6 (CMT8 1945) & Bài 7 (Chống Pháp)", topic: "Sơ đồ mốc sự kiện & từ khóa trọng tâm" },
+            { id: "v7_11_8",  slot: "eve",   clock: "17:30–19:30", subj: "ielts", papers: 1, isMandatory: true, subCls: "sub-ieltsck", labelOverride: "Chính khóa", title: "Lớp IELTS chính khóa" },
+            { id: "v7_11_9",  slot: "eve",   clock: "19:30–21:15", subj: "fixed", papers: 0, isMandatory: true, subCls: "sub-lythem", labelOverride: "Học thêm", title: "Lý học thêm" },
+            { id: "v7_11_10", slot: "late",  clock: "21:25–22:20", subj: "su",    papers: 1, title: "Lịch sử: Bài 8 (Chống Mỹ) + Đề #1", topic: "Mốc 1954–1975, Giơ-ne-vơ 1954 & Paris 1973" },
+            { id: "v7_11_11", slot: "late",  clock: "22:30–04:30", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ sớm 6.0h trước sáng thi Toán – Sử" }
           ]
         },
         {
@@ -3895,15 +4223,23 @@
           focusLine: "Sáng THI TOÁN + LỊCH SỬ — Chiều xong V-ACT #11 & IELTS → nghỉ bù tự do",
           sleepNote: "Tối ngủ bù tự do",
           tasks: [
-            { id: "v5_12_1", slot: "early", clock: "04:30–06:20", subj: "toan",  papers: 0, title: "Ăn sáng + rà công thức Toán & A4 Sử", topic: "Đạo hàm, Oxyz, Thống kê & tờ Sử Bài 6–8" },
-            { id: "v5_12_2", slot: "morn",  clock: "07:00–09:05", subj: "exam",  papers: 0, isExam: true, isMandatory: true, title: "THI CA 1: TOÁN HỌC (90 phút)", topic: "Suất 3/6 ≥ 9.0 (mục tiêu 9.2)", cue: "Phát đề 07:30 | Làm bài 07:35–09:05" },
-            { id: "v5_12_3", slot: "morn",  clock: "09:30–10:20", subj: "exam",  papers: 0, isExam: true, isMandatory: true, title: "THI CA 2: LỊCH SỬ (45 phút)", topic: "Mục tiêu ≥ 8.0", cue: "Phát đề 09:30 | Làm bài 09:35–10:20" },
-            { id: "v5_12_4", slot: "aft",   clock: "14:00–14:50", subj: "vact",  papers: 1, title: "V-ACT #11 (bài 08/01)" },
-            { id: "v5_12_5", slot: "aft",   clock: "15:00–16:00", subj: "ielts", papers: 1, title: "Tự học IELTS (60p)" },
-            { id: "v5_12_6", slot: "eve",   clock: "16:30+",      subj: "fixed", papers: 0, isSleep: true, title: "Thi xong — nghỉ ngơi & ngủ bù" }
+            { id: "v7_12_1", slot: "early", clock: "04:30–06:20", subj: "toan",  papers: 0, title: "Ăn sáng + rà công thức Toán & tờ A4 Sử", topic: "Đạo hàm, Oxyz, Thống kê & mốc Bài 6–8 Sử" },
+            { id: "v7_12_2", slot: "morn",  clock: "07:00–09:05", subj: "exam",  papers: 0, isExam: true, isMandatory: true, title: "THI CA 1: TOÁN HỌC (90 phút)", topic: "Suất 3/6 ≥ 9.0 (mục tiêu 9.2)", cue: "Phát đề 07:30 | Làm bài 07:35–09:05" },
+            { id: "v7_12_3", slot: "morn",  clock: "09:30–10:20", subj: "exam",  papers: 0, isExam: true, isMandatory: true, title: "THI CA 2: LỊCH SỬ (45 phút)", topic: "Mục tiêu ≥ 8.0", cue: "Phát đề 09:30 | Làm bài 09:35–10:20" },
+            { id: "v7_12_4", slot: "aft",   clock: "14:00–14:45", subj: "vact",  papers: 1, title: "V-ACT #11 (bài 08/01)" },
+            { id: "v7_12_5", slot: "aft",   clock: "15:00–16:00", subj: "ielts", papers: 1, title: "Tự học IELTS (60p)" },
+            { id: "v7_12_6", slot: "eve",   clock: "16:30+",      subj: "fixed", papers: 0, isSleep: true, title: "Thi xong — nghỉ ngơi & ngủ bù" }
           ]
         }
       ];
+
+      var DEFAULT_CHECKED = {
+        v7_01_1: true, v7_01_2: true, v7_01_3: true,
+        v7_02_1: true, v7_02_2: true, v7_02_3: true, v7_02_4: true, v7_02_5: true,
+        v7_03_1: true, v7_03_2: true, v7_03_3: true, v7_03_4: true,
+        v7_04_1: true, v7_04_2: true, v7_04_3: true,
+        v7_05_1: true
+      };
 
       var DEFAULT_TRAPS = [
         { id: "tr_1", subj: "ly",   type: "calc",   text: "Quên đổi °C sang K (+273) ở khí lí tưởng và Wđ = 1.5kT; ngược dấu A, Q trong ΔU = A + Q.", done: false },
@@ -3912,26 +4248,48 @@
         { id: "tr_4", subj: "toan", type: "vdc",    text: "Làm tròn sớm ở bước trung gian 5 câu TLN (Đạo hàm, Oxyz) hoặc quên khai căn phương sai ra độ lệch chuẩn.", done: false }
       ];
 
-      var SUBJECT_SCORES = [
-        { id: "gdqp", name: "GDQP",      cls: "sub-fixed", tx: [9, 10],           gk: 9.0,  locked: true,  ck: 10.0, dmtCk: 10.0, tightCk: 10.0, reqText: "Đã chốt CK 10.0", note: "Suất 1/6" },
-        { id: "tin",  name: "Tin học",   cls: "sub-fixed", tx: [9.5, 10, 8.5],    gk: 9.5,  locked: true,  ck: 10.0, dmtCk: 10.0, tightCk: 10.0, reqText: "Đã chốt CK 10.0", note: "Suất 2/6" },
-        { id: "toan", name: "Toán học",  cls: "sub-toan",  tx: [8.8, 8.4, 10],    gk: 9.8,  locked: false, ck: 9.0,  dmtCk: 9.0,  tightCk: 8.5,  reqText: "CK ≥ 8.5 (ĐMT 9.0)", note: "Suất 3/6" },
-        { id: "anh",  name: "Tiếng Anh", cls: "sub-anh",   tx: [9, 9.5, 10, 10],  gk: 9.0,  locked: false, ck: 9.75, dmtCk: 9.75, tightCk: 8.25, reqText: "CK ≥ 8.25 (ĐMT 9.75)", note: "Suất 4/6" },
-        { id: "hoa",  name: "Hóa học",   cls: "sub-hoa",   tx: [6, 10],           gk: 9.5,  locked: false, ck: 9.25, dmtCk: 9.25, tightCk: 9.25, reqText: "Bắt buộc CK ≥ 9.25", note: "Suất 5/6 (Gắt)", critical: true },
-        { id: "dia",  name: "Địa lí",    cls: "sub-dia",   tx: [6, 9, 9],         gk: 9.8,  locked: false, ck: 9.5,  dmtCk: 9.5,  tightCk: 9.5,  reqText: "Bắt buộc CK ≥ 9.50", note: "Suất 6/6 (Rất gắt)", critical: true },
-        { id: "ly",   name: "Vật lí",    cls: "sub-ly",    tx: [5.5, 6, 9],       gk: 9.3,  locked: false, ck: 9.75, dmtCk: 9.75, tightCk: 9.5,  reqText: "Tối đa HK1: 8.6 (kéo HK2)", note: "Nền A01" },
-        { id: "van",  name: "Ngữ văn",   cls: "sub-van",   tx: [8.5, 7, 6.25, 9], gk: 7.75, locked: false, ck: 8.5,  dmtCk: 8.5,  tightCk: 4.0,  reqText: "An toàn ≥ 4.0 | ĐMT 8.5", note: "An toàn" },
-        { id: "su",   name: "Lịch sử",   cls: "sub-su",    tx: [8.5, 8.8, 9.8],   gk: 6.5,  locked: false, ck: 8.0,  dmtCk: 8.0,  tightCk: 4.0,  reqText: "An toàn ≥ 4.0 | ĐMT 8.0", note: "An toàn" }
+      var DEFAULT_SUBJECT_SCORES = [
+        { id: "gdqp", name: "GDQP",      cls: "sub-fixed", tx: [9, 10],           gk: 9.0,  ck: 10.0, dmtCk: 10.0, note: "Suất 1/6" },
+        { id: "tin",  name: "Tin học",   cls: "sub-fixed", tx: [9.5, 10, 8.5],    gk: 9.5,  ck: 10.0, dmtCk: 10.0, note: "Suất 2/6" },
+        { id: "toan", name: "Toán học",  cls: "sub-toan",  tx: [8.8, 8.4, 10],    gk: 9.8,  ck: 9.0,  dmtCk: 9.0,  note: "Suất 3/6" },
+        { id: "anh",  name: "Tiếng Anh", cls: "sub-anh",   tx: [9, 9.5, 10, 10],  gk: 9.0,  ck: 9.75, dmtCk: 9.75, note: "Suất 4/6" },
+        { id: "hoa",  name: "Hóa học",   cls: "sub-hoa",   tx: [6, 10],           gk: 9.5,  ck: 9.25, dmtCk: 9.25, note: "Suất 5/6 (Gắt)", critical: true },
+        { id: "dia",  name: "Địa lí",    cls: "sub-dia",   tx: [6, 9, 9],         gk: 9.8,  ck: 9.5,  dmtCk: 9.5,  note: "Suất 6/6 (Rất gắt)", critical: true },
+        { id: "ly",   name: "Vật lí",    cls: "sub-ly",    tx: [5.5, 6, 9],       gk: 9.3,  ck: 9.75, dmtCk: 9.75, note: "Nền A01" },
+        { id: "van",  name: "Ngữ văn",   cls: "sub-van",   tx: [8.5, 7, 6.25, 9], gk: 7.75, ck: 8.5,  dmtCk: 8.5,  note: "An toàn" },
+        { id: "su",   name: "Lịch sử",   cls: "sub-su",    tx: [8.5, 8.8, 9.8],   gk: 6.5,  ck: 8.0,  dmtCk: 8.0,  note: "An toàn" }
       ];
+      var SUBJECT_SCORES = deepClone(DEFAULT_SUBJECT_SCORES);
+      var openGradeEditors = {};
 
-      // ==================== STATE MIGRATION (LEGACY v4/v6/v12/v13 -> v2_state) ====================
+      // ==================== STATE MIGRATION (LEGACY / v2 / v3 -> v4_state) ====================
       var migratedFromLegacy = false;
+      var migratedToV4 = false;
       function loadOrMigrateState() {
         var existing = rawLoad(KEY_STATE, null);
-        if (existing && existing.version === 2 && Array.isArray(existing.days)) {
+        if (existing && existing.version === 4 && Array.isArray(existing.days)) {
           if (!Array.isArray(existing.backlog)) existing.backlog = [];
           if (!Array.isArray(existing.traps)) existing.traps = deepClone(DEFAULT_TRAPS);
           return existing;
+        }
+        // Seamless upgrade from v2 or v3: adopt 02/01 18:15 subject-block schedule while preserving scores, traps, specs, notes & theme!
+        if (existing && (existing.version === 2 || existing.version === 3)) {
+          migratedToV4 = true;
+          var upgraded = {
+            version: 4,
+            days: deepClone(DEFAULT_DAYS),
+            backlog: [],
+            checked: deepClone(DEFAULT_CHECKED),
+            bonus: existing.bonus || {},
+            scores: existing.scores || {},
+            notes: existing.notes || { ly: "", hoa: "" },
+            theme: existing.theme || "sage",
+            physSpec: existing.physSpec || {},
+            chemSpec: existing.chemSpec || {},
+            traps: Array.isArray(existing.traps) && existing.traps.length ? existing.traps : deepClone(DEFAULT_TRAPS)
+          };
+          rawSave(KEY_STATE, upgraded);
+          return upgraded;
         }
         var oldTasks    = rawLoad(LEGACY_KEYS.tasks, null);
         var oldBonus    = rawLoad(LEGACY_KEYS.bonus, null);
@@ -3944,10 +4302,10 @@
           migratedFromLegacy = true;
         }
         var state = {
-          version: 2,
+          version: 4,
           days: deepClone(DEFAULT_DAYS),
           backlog: [],
-          checked: oldTasks ? Object.assign({ v4_01_2: true }, oldTasks) : { v4_01_2: true },
+          checked: deepClone(DEFAULT_CHECKED),
           bonus: oldBonus || {},
           scores: oldScores || {},
           notes: oldNotes || { ly: "", hoa: "" },
@@ -4164,9 +4522,22 @@
         listEl.innerHTML = html;
       }
 
-      SUBJECT_SCORES.forEach(function (s) {
-        if (!s.locked && typeof scores[s.id] === "number") s.ck = scores[s.id];
-      });
+      function applySavedScoresToSubjects() {
+        SUBJECT_SCORES.forEach(function (s) {
+          var saved = scores[s.id];
+          if (typeof saved === "number" && !isNaN(saved)) {
+            s.ck = Math.max(0, Math.min(10, saved));
+          } else if (saved && typeof saved === "object") {
+            if (Array.isArray(saved.tx) && saved.tx.length > 0) {
+              var cleanTx = saved.tx.map(function (v) { return Math.max(0, Math.min(10, parseFloat(v))); }).filter(function (v) { return !isNaN(v); });
+              if (cleanTx.length > 0) s.tx = cleanTx;
+            }
+            if (typeof saved.gk === "number" && !isNaN(saved.gk)) s.gk = Math.max(0, Math.min(10, saved.gk));
+            if (typeof saved.ck === "number" && !isNaN(saved.ck)) s.ck = Math.max(0, Math.min(10, saved.ck));
+          }
+        });
+      }
+      applySavedScoresToSubjects();
 
       var nowInit = new Date();
       var pad2 = function (n) { return (n < 10 ? "0" : "") + n; };
@@ -4415,6 +4786,85 @@
         return movedTask.clock;
       }
 
+      // Reflow all flexible tasks in a day cleanly in visual order, preserving locked fixed classes/exams & sleep
+      function reflowDayClocks(day) {
+        if (!day || !Array.isArray(day.tasks)) return 0;
+        var pOrder = ["early", "morn", "noon", "aft", "eve", "late"];
+        var dayAnchors = [];
+        day.tasks.forEach(function (t) {
+          if (isTaskLocked(t)) {
+            var r = parseClockRange(t.clock, t.slot);
+            if (r) dayAnchors.push({ id: t.id, start: r.start, end: r.end });
+          }
+        });
+        dayAnchors.sort(function (a, b) { return a.start - b.start; });
+
+        // Snapshot flexible tasks grouped by original period BEFORE mutating slot/clock so each task runs once
+        var buckets = {};
+        pOrder.forEach(function (pKey) { buckets[pKey] = []; });
+        day.tasks.forEach(function (t) {
+          if (!isTaskLocked(t) && !t.isSleep) {
+            var k = buckets[t.slot] ? t.slot : "aft";
+            buckets[k].push(t);
+          }
+        });
+
+        var updatedCount = 0;
+        var runningCursor = 0;
+
+        pOrder.forEach(function (pKey) {
+          var flexInPeriod = buckets[pKey];
+          if (!flexInPeriod.length) return;
+
+          var bounds = PERIOD_BOUNDS[pKey] || PERIOD_BOUNDS.aft;
+          var validStarts = [];
+          flexInPeriod.forEach(function (t) {
+            var r = parseClockRange(t.clock, pKey);
+            if (r && r.start >= bounds.start - 45 && r.start <= bounds.end + 30) {
+              validStarts.push(r.start);
+            }
+          });
+          var pStart = validStarts.length ? Math.min.apply(null, validStarts) : bounds.start;
+          pStart = Math.round(pStart / 5) * 5;
+          var cursor = Math.max(runningCursor, pStart);
+
+          flexInPeriod.forEach(function (t) {
+            var dur = Math.max(5, Math.round(estimateTaskDuration(t) / 5) * 5);
+            var safe = false;
+            var guard = 0;
+            while (!safe && guard < 20) {
+              safe = true;
+              guard++;
+              for (var a = 0; a < dayAnchors.length; a++) {
+                var anc = dayAnchors[a];
+                if (cursor < anc.end && cursor + dur > anc.start) {
+                  cursor = Math.ceil((anc.end + 5) / 5) * 5;
+                  safe = false;
+                  break;
+                }
+              }
+            }
+            var newClock = formatMinutes(cursor) + "–" + formatMinutes(cursor + dur);
+            var newSlot = slotFromStartMin(cursor);
+            if (t.clock !== newClock || t.slot !== newSlot) updatedCount++;
+            t.clock = newClock;
+            t.slot = newSlot;
+            cursor = cursor + dur + 5;
+          });
+          runningCursor = cursor;
+        });
+
+        day.tasks.sort(function (a, b) {
+          var pa = pOrder.indexOf(a.slot), pb = pOrder.indexOf(b.slot);
+          if (pa !== pb) return pa - pb;
+          var ra = parseClockRange(a.clock, a.slot);
+          var rb = parseClockRange(b.clock, b.slot);
+          if (ra && rb) return ra.start - rb.start;
+          return 0;
+        });
+        return updatedCount;
+      }
+
       // ==================== TIME PARSER & OVERLAP DETECTOR ====================
       function parseClockRange(clockStr, slot) {
         if (!clockStr) return null;
@@ -4466,11 +4916,358 @@
       }
       function estimateTaskDuration(task) {
         var r = parseClockRange(task.clock, task.slot);
-        if (r && r.end - r.start >= 25 && r.end - r.start <= 180) return r.end - r.start;
+        if (r && r.end - r.start >= 5 && r.end - r.start <= 240) return r.end - r.start;
         if (task.subj === "toan") return 90;
         if (task.subj === "vact") return 50;
         if (task.papers >= 2) return 90;
         return 55;
+      }
+
+      // ==================== PREREQUISITE LOGIC & CURRICULUM PARSER ====================
+      // Parses Vietnamese lesson/topic/exam titles so smart rescheduling & sorting
+      // NEVER put Review before Learning, Part 2 before Part 1, or Exam #2 before Exam #1.
+      var STRICT_UNIT_SUBJ = { ly: true, dia: true, su: true, van: true, anh: true, toan: true };
+
+      function detectExamSubj(task) {
+        if (!task || (!task.isExam && task.subj !== "exam")) return task ? task.subj : "fixed";
+        var s = String(task.title || "").toLowerCase();
+        if (s.indexOf("vật lí") !== -1 || s.indexOf("vật lý") !== -1) return "ly";
+        if (s.indexOf("hóa") !== -1 || s.indexOf("hoá") !== -1) return "hoa";
+        if (s.indexOf("địa") !== -1) return "dia";
+        if (s.indexOf("toán") !== -1) return "toan";
+        if (s.indexOf("tiếng anh") !== -1 || /\banh\b/.test(s)) return "anh";
+        if (s.indexOf("văn") !== -1) return "van";
+        if (s.indexOf("sử") !== -1) return "su";
+        return "exam";
+      }
+
+      function extractUnitsFromText(text) {
+        var set = {};
+        var s = String(text || "").toLowerCase();
+        // Match ranges: "Bài 1–3", "Chủ đề 2-4", "Units 1–5", "CĐ 1-2"
+        var rangeRe = /(?:bài|chủ đề|cđ|chương|units?)\s*(\d+)\s*(?:[–\-—]|đến|tới)\s*(\d+)/g;
+        var m;
+        while ((m = rangeRe.exec(s)) !== null) {
+          var a = parseInt(m[1], 10), b = parseInt(m[2], 10);
+          if (a <= b && (b - a) <= 25) {
+            for (var k = a; k <= b; k++) set[k] = true;
+          }
+        }
+        // Match single or comma/and lists: "Bài 6 & Bài 7", "CĐ5", "Chủ đề 1, 2"
+        var singleRe = /(?:bài|chủ đề|cđ|chương|units?)\s*(\d+)(?:\s*[,&+]\s*(\d+))*/g;
+        while ((m = singleRe.exec(s)) !== null) {
+          var chunk = m[0];
+          var nums = chunk.match(/\d+/g) || [];
+          nums.forEach(function (n) { set[parseInt(n, 10)] = true; });
+        }
+        var arr = Object.keys(set).map(function (k) { return parseInt(k, 10); });
+        arr.sort(function (x, y) { return x - y; });
+        return arr;
+      }
+
+      function unitsOverlap(uA, uB) {
+        if (!uA.length || !uB.length) return false;
+        for (var i = 0; i < uA.length; i++) {
+          if (uB.indexOf(uA[i]) !== -1) return true;
+        }
+        return false;
+      }
+
+      function analyzeTaskLogic(task) {
+        var subj = (task.isExam || task.subj === "exam") ? detectExamSubj(task) : (task.subj || "fixed");
+        var rawTitle = String(task.title || "");
+        var tLow = rawTitle.toLowerCase();
+
+        if (task.isExam || task.subj === "exam") {
+          return { subj: subj, stage: 5, units: [], minUnit: null, maxUnit: null, part: null, examNum: null, isFullExam: false, scopedToUnits: false };
+        }
+        if (task.isSleep || task.isBuffer || task.isMandatory || subj === "fixed" || subj === "ielts") {
+          return { subj: subj, stage: -1, units: [], minUnit: null, maxUnit: null, part: null, examNum: null, isFullExam: false, scopedToUnits: false };
+        }
+        if (subj === "vact") {
+          var vm = tLow.match(/#(\d+)/);
+          return { subj: "vact", stage: 2, units: [], minUnit: null, maxUnit: null, part: null, examNum: vm ? parseInt(vm[1], 10) : null, isFullExam: false, scopedToUnits: false };
+        }
+
+        var units = extractUnitsFromText(rawTitle);
+        var minUnit = units.length ? units[0] : null;
+        var maxUnit = units.length ? units[units.length - 1] : null;
+        var partMatch = tLow.match(/phần\s*(\d+)/);
+        var part = partMatch ? parseInt(partMatch[1], 10) : null;
+
+        // Strip "chủ đề" before detecting "đề #n" so "Chủ đề 2" is NEVER misparsed as "Đề #2"
+        var tNoTopic = tLow.replace(/chủ\s+đề/g, "chuyen_muc");
+        var examMatch = tNoTopic.match(/(?:^|[\s:(\-·+&])đề(?:\s+mẫu)?\s*#?\s*(\d+)/);
+        var examNum = examMatch ? parseInt(examMatch[1], 10) : null;
+
+        var stage = 0;
+        var isFullExam = false;
+        var scopedToUnits = false;
+
+        var hasFinalSummary = /(tổng kết|tờ a4|đọc lướt|ăn sáng \+|soạn đồ thi|rà công thức|xem 3 dàn ý|nhẩm mở\/kết|nhẩm lại trước thi|chốt trước thi)/.test(tNoTopic);
+        var hasExamWord = (examNum !== null) || /(luyện đề|giải đề|mini-?test|đề\s+thử|đề\s+tổng\s+hợp|đề\s+mẫu)/.test(tNoTopic);
+        var hasStandaloneCure = /(^chữa\s|chữa đề|làm lại câu sai|tổng hợp lỗi|^sổ bẫy)/.test(tNoTopic) && !hasExamWord;
+        var hasReviewWord = /(ôn tập|ôn lại|active recall|recall|củng cố|nhẩm lại|rà lại|hệ thống hóa|kiểm tra lại|ôn nhanh)/.test(tNoTopic);
+
+        if (hasFinalSummary && !hasExamWord) {
+          stage = 4;
+        } else if (hasStandaloneCure) {
+          stage = 3;
+          var cureNum = tLow.match(/#\s*(\d+)/);
+          if (cureNum) examNum = parseInt(cureNum[1], 10);
+        } else if (hasExamWord) {
+          stage = 2;
+          var explicitlyFull = /(full|tổng hợp|5 cđ|5 chủ đề|1[–-]13|1[–-]5)/.test(tLow);
+          if (units.length > 0 && !explicitlyFull) {
+            scopedToUnits = true;
+            isFullExam = false;
+          } else {
+            isFullExam = true;
+          }
+        } else if (hasReviewWord) {
+          stage = 1;
+        } else {
+          stage = 0;
+        }
+
+        return {
+          subj: subj,
+          stage: stage,
+          units: units,
+          minUnit: minUnit,
+          maxUnit: maxUnit,
+          part: part,
+          examNum: examNum,
+          isFullExam: isFullExam,
+          scopedToUnits: scopedToUnits
+        };
+      }
+
+      function shortTaskLabel(t) {
+        var s = String(t.title || "").trim();
+        return s.length > 34 ? (s.slice(0, 32) + "…") : s;
+      }
+
+      // Returns a Vietnamese reason string if taskA MUST precede taskB, else null
+      function requiresBefore(taskA, taskB) {
+        if (!taskA || !taskB || taskA.id === taskB.id) return null;
+        var la = analyzeTaskLogic(taskA);
+        var lb = analyzeTaskLogic(taskB);
+        if (la.stage < 0 || lb.stage < 0) return null;
+        if (la.subj !== lb.subj) return null;
+
+        // Rule 8: All study/practice/review must happen before the official exam
+        if (lb.stage === 5 && la.stage < 5) {
+          return "Phải học trước giờ thi chính thức";
+        }
+        if (la.stage === 5) return null;
+
+        // Rule 1: Learning (stage 0) MUST come before Review/Recall (stage 1) of overlapping or general scope
+        if (la.stage === 0 && lb.stage === 1) {
+          if (!la.units.length || !lb.units.length || unitsOverlap(la.units, lb.units)) {
+            return "Phải học \"" + shortTaskLabel(taskA) + "\" trước khi ôn tập";
+          }
+        }
+
+        // Rule 2: Same stage & same unit (or both unitless) -> Phần 1 before Phần 2
+        if (la.stage === lb.stage && la.part !== null && lb.part !== null && la.part < lb.part) {
+          if ((!la.units.length && !lb.units.length) || unitsOverlap(la.units, lb.units)) {
+            return "Phải học Phần " + la.part + " trước Phần " + lb.part;
+          }
+        }
+
+        // Rule 3: Sequential unit order for linear subjects (Bài 1–3 < Bài 4–7 < Bài 8–11...)
+        if (STRICT_UNIT_SUBJ[la.subj] && la.stage === lb.stage && (la.stage === 0 || la.stage === 1)) {
+          if (la.maxUnit !== null && lb.minUnit !== null && la.maxUnit < lb.minUnit) {
+            return "Nên học phần trước (" + shortTaskLabel(taskA) + ") trước";
+          }
+        }
+
+        // Rule 4: Learning / Review (stage 0–1) MUST precede Practice Exams (stage 2)
+        if ((la.stage === 0 || la.stage === 1) && lb.stage === 2) {
+          if (lb.scopedToUnits) {
+            if (unitsOverlap(la.units, lb.units) || (la.maxUnit !== null && lb.maxUnit !== null && la.maxUnit <= lb.maxUnit)) {
+              return "Cần học xong \"" + shortTaskLabel(taskA) + "\" trước khi làm đề phần này";
+            }
+          } else {
+            return "Cần học xong lý thuyết \"" + shortTaskLabel(taskA) + "\" trước khi làm đề tổng hợp";
+          }
+        }
+
+        // Rule 5: Practice Exam / V-ACT numbering monotonicity (#1 < #2 < #3...)
+        if (la.stage === 2 && lb.stage === 2 && la.examNum !== null && lb.examNum !== null && la.examNum < lb.examNum) {
+          return "Nên làm #" + la.examNum + " trước #" + lb.examNum;
+        }
+
+        // Rule 6: Practice Exam (stage 2) MUST precede standalone Cure/Sổ bẫy (stage 3)
+        if (la.stage === 2 && lb.stage === 3) {
+          if (lb.examNum === null || la.examNum === lb.examNum) {
+            return "Cần làm \"" + shortTaskLabel(taskA) + "\" trước khi chữa";
+          }
+        }
+
+        // Rule 7: Learning / Review / Practice / Cure (stage 0–3) MUST precede Final Summary / Tờ A4 (stage 4)
+        if (la.stage <= 3 && lb.stage === 4) {
+          return "Hoàn thành bài/đề trước khi tổng kết tờ A4";
+        }
+
+        return null;
+      }
+
+      function taskTimeKey(dayIdx, task, fallbackPos) {
+        var r = parseClockRange(task.clock, task.slot);
+        var startM = r ? r.start : ((PERIOD_BOUNDS[task.slot] ? PERIOD_BOUNDS[task.slot].start : 600) + (fallbackPos || 0));
+        return dayIdx * 2000 + startM;
+      }
+
+      function taskEndKey(dayIdx, task, fallbackPos) {
+        var r = parseClockRange(task.clock, task.slot);
+        var endM = r ? r.end : ((PERIOD_BOUNDS[task.slot] ? PERIOD_BOUNDS[task.slot].start : 600) + estimateTaskDuration(task) + (fallbackPos || 0));
+        return dayIdx * 2000 + endM;
+      }
+
+      // Scan all 12 days and detect any pair (A, B) where A must precede B yet B is scheduled earlier
+      function findLogicViolations() {
+        var all = [];
+        DAYS.forEach(function (d, dIdx) {
+          d.tasks.forEach(function (t, tIdx) {
+            all.push({
+              task: t,
+              dayId: d.id,
+              dayIdx: dIdx,
+              done: !!checked[t.id],
+              startKey: taskTimeKey(dIdx, t, tIdx)
+            });
+          });
+        });
+        var violations = {};
+        for (var i = 0; i < all.length; i++) {
+          var a = all[i];
+          if (a.done) continue;
+          for (var j = 0; j < all.length; j++) {
+            if (i === j) continue;
+            var b = all[j];
+            if (b.done) continue;
+            var reason = requiresBefore(a.task, b.task);
+            if (reason && a.startKey > b.startKey) {
+              if (!violations[b.task.id]) {
+                violations[b.task.id] = {
+                  msg: reason,
+                  prereqId: a.task.id,
+                  prereqDayId: a.dayId
+                };
+              }
+            }
+          }
+        }
+        return violations;
+      }
+
+      // Comparator for topological / curriculum-logical sorting of tasks
+      function compareTasksLogic(a, b) {
+        if (requiresBefore(a, b)) return -1;
+        if (requiresBefore(b, a)) return 1;
+        var sa = SUBJ[a.subj] || SUBJ.fixed;
+        var sb = SUBJ[b.subj] || SUBJ.fixed;
+        var da = typeof sa.deadlineIdx === "number" ? sa.deadlineIdx : 99;
+        var db = typeof sb.deadlineIdx === "number" ? sb.deadlineIdx : 99;
+        if (da !== db) return da - db;
+        var la = analyzeTaskLogic(a);
+        var lb = analyzeTaskLogic(b);
+        if (la.stage !== lb.stage) return la.stage - lb.stage;
+        var ua = la.minUnit !== null ? la.minUnit : 999;
+        var ub = lb.minUnit !== null ? lb.minUnit : 999;
+        if (ua !== ub) return ua - ub;
+        var pa = la.part !== null ? la.part : 99;
+        var pb = lb.part !== null ? lb.part : 99;
+        if (pa !== pb) return pa - pb;
+        var ea = la.examNum !== null ? la.examNum : 999;
+        var eb = lb.examNum !== null ? lb.examNum : 999;
+        return ea - eb;
+      }
+
+      // Topological + Subject-Block sort inside a single day (automatically updates clocks!)
+      function sortDayByLogic(day) {
+        var flexPositions = [];
+        var flexTasks = [];
+        day.tasks.forEach(function (t, idx) {
+          if (!isTaskLocked(t) && !t.isSleep && !t.isBuffer && !checked[t.id]) {
+            flexPositions.push({ idx: idx, slot: t.slot });
+            flexTasks.push(t);
+          }
+        });
+        if (flexTasks.length < 2) return 0;
+
+        // Track earliest original appearance of each subject so we preserve day's intended subject sequence
+        var subjFirstIdx = {};
+        flexTasks.forEach(function (t, idx) {
+          if (subjFirstIdx[t.subj] === undefined) subjFirstIdx[t.subj] = idx;
+        });
+
+        // Build DAG from requiresBefore(a, b)
+        var n = flexTasks.length;
+        var indeg = new Array(n).fill(0);
+        var adj = [];
+        for (var i = 0; i < n; i++) adj.push([]);
+        for (var i = 0; i < n; i++) {
+          for (var j = 0; j < n; j++) {
+            if (i !== j && requiresBefore(flexTasks[i], flexTasks[j])) {
+              adj[i].push(j);
+              indeg[j]++;
+            }
+          }
+        }
+
+        var used = new Array(n).fill(false);
+        var ordered = [];
+        var lastSubj = null;
+
+        for (var step = 0; step < n; step++) {
+          var ready = [];
+          for (var k = 0; k < n; k++) {
+            if (!used[k] && indeg[k] === 0) ready.push(k);
+          }
+          if (!ready.length) {
+            for (var k2 = 0; k2 < n; k2++) { if (!used[k2]) ready.push(k2); }
+          }
+          ready.sort(function (ia, ib) {
+            var ta = flexTasks[ia], tb = flexTasks[ib];
+            // 1. Keep monotasking block continuity (same subject as just-placed task)
+            var sameA = (lastSubj && ta.subj === lastSubj) ? 0 : 1;
+            var sameB = (lastSubj && tb.subj === lastSubj) ? 0 : 1;
+            if (sameA !== sameB) return sameA - sameB;
+            // 2. Preserve earliest subject block order in this day
+            var sfa = subjFirstIdx[ta.subj], sfb = subjFirstIdx[tb.subj];
+            if (sfa !== sfb) return sfa - sfb;
+            // 3. Within same subject, sort strictly by curriculum stage -> unit -> part -> examNum
+            var la = analyzeTaskLogic(ta), lb = analyzeTaskLogic(tb);
+            if (la.stage !== lb.stage) return la.stage - lb.stage;
+            var ua = la.minUnit !== null ? la.minUnit : 999;
+            var ub = lb.minUnit !== null ? lb.minUnit : 999;
+            if (ua !== ub) return ua - ub;
+            var pa = la.part !== null ? la.part : 99;
+            var pb = lb.part !== null ? lb.part : 99;
+            if (pa !== pb) return pa - pb;
+            var ea = la.examNum !== null ? la.examNum : 999;
+            var eb = lb.examNum !== null ? lb.examNum : 999;
+            if (ea !== eb) return ea - eb;
+            return ia - ib;
+          });
+          var pick = ready[0];
+          used[pick] = true;
+          ordered.push(flexTasks[pick]);
+          lastSubj = flexTasks[pick].subj;
+          adj[pick].forEach(function (nxt) { indeg[nxt]--; });
+        }
+
+        var movedCount = 0;
+        for (var p = 0; p < flexPositions.length; p++) {
+          if (day.tasks[flexPositions[p].idx].id !== ordered[p].id) movedCount++;
+          ordered[p].slot = flexPositions[p].slot;
+          day.tasks[flexPositions[p].idx] = ordered[p];
+        }
+        reflowDayClocks(day);
+        return movedCount;
       }
 
       function findSmartSlot(task, fromDayId) {
@@ -4479,109 +5276,190 @@
         var todayIdx = Math.max(0, DAYS.findIndex(function (d) { return d.id === matchedToday; }));
         var fromIdx = fromDayId ? DAYS.findIndex(function (d) { return d.id === fromDayId; }) : todayIdx - 1;
         var dur = estimateTaskDuration(task);
-        var isHeavyCalc = (task.subj === "ly" || task.subj === "toan");
+        var isHeavyCalc = (task.subj === "ly" || task.subj === "toan" || task.subj === "hoa");
 
-        // Build candidate day order: prefer next day -> deadline, then same day if already at deadline
+        // Compute strict prerequisite time window [minAllowedKey, maxAllowedKey] across all 12 days!
+        var minAllowedKey = -Infinity;
+        var maxAllowedKey = Infinity;
+        var minPrereqLabel = "";
+        var maxNextLabel = "";
+
+        DAYS.forEach(function (d, dIdx) {
+          d.tasks.forEach(function (other, tIdx) {
+            if (other.id === task.id) return;
+            if (!checked[other.id] && requiresBefore(other, task)) {
+              var ek = taskEndKey(dIdx, other, tIdx) + 5;
+              if (ek > minAllowedKey) {
+                minAllowedKey = ek;
+                minPrereqLabel = shortTaskLabel(other) + " (" + fmtDayShort(d) + ")";
+              }
+            }
+            if (!checked[other.id] && requiresBefore(task, other)) {
+              var sk = taskTimeKey(dIdx, other, tIdx) - 5;
+              if (sk < maxAllowedKey) {
+                maxAllowedKey = sk;
+                maxNextLabel = shortTaskLabel(other) + " (" + fmtDayShort(d) + ")";
+              }
+            }
+          });
+        });
+
+        // Determine valid day indices respecting todayIdx, deadlineIdx, and prerequisite bounds
+        var minDayByPrereq = isFinite(minAllowedKey) ? Math.floor(minAllowedKey / 2000) : todayIdx;
+        var maxDayByNext   = isFinite(maxAllowedKey) ? Math.floor(maxAllowedKey / 2000) : deadlineIdx;
+        var scanLo = Math.max(todayIdx, minDayByPrereq);
+        var scanHi = Math.min(deadlineIdx, maxDayByNext);
+        if (scanHi < scanLo) scanHi = Math.max(scanLo, deadlineIdx);
+
         var candIndices = [];
-        var startScan = Math.max(todayIdx, fromIdx + 1);
-        for (var i = startScan; i <= deadlineIdx; i++) candIndices.push(i);
-        if (fromIdx >= todayIdx && fromIdx <= deadlineIdx && candIndices.indexOf(fromIdx) === -1) {
-          candIndices.push(fromIdx);
-        }
+        for (var i = scanLo; i <= scanHi; i++) candIndices.push(i);
         if (!candIndices.length) {
-          for (var k = todayIdx; k < DAYS.length; k++) candIndices.push(k);
+          for (var k = todayIdx; k <= deadlineIdx; k++) candIndices.push(k);
         }
 
-        // PASS 1: Look for an unused Buffer slot in candidate days before exam deadline
-        for (var b = 0; b < candIndices.length; b++) {
-          var dObj = DAYS[candIndices[b]];
-          for (var tIdx = 0; tIdx < dObj.tasks.length; tIdx++) {
-            var candTask = dObj.tasks[tIdx];
+        // Collect all valid candidate placements (unused Buffers + non-overlapping free windows) and score them
+        var candidates = [];
+
+        candIndices.forEach(function (dIdx) {
+          var day = DAYS[dIdx];
+          var sameSubjIntervals = [];
+          var loadCount = 0;
+          var busy = [];
+
+          day.tasks.forEach(function (x) {
+            if (x.id === task.id) return;
+            if (!checked[x.id] && !x.isSleep) loadCount++;
+            var rr = parseClockRange(x.clock, x.slot);
+            if (rr) {
+              busy.push(rr);
+              if (x.subj === task.subj && !checked[x.id]) sameSubjIntervals.push(rr);
+            }
+          });
+          busy.sort(function (x, y) { return x.start - y.start; });
+
+          // Helper to score a candidate window on this day
+          function scoreWindow(startM, endM, isBuf) {
+            var sKey = dIdx * 2000 + startM;
+            var eKey = dIdx * 2000 + endM;
+            if (sKey < minAllowedKey) return null;
+            if (eKey > maxAllowedKey) return null;
+
+            var score = 100 - (dIdx - scanLo) * 14 - loadCount * 8;
+            if (isBuf) score += 22;
+
+            // Subject-Block Affinity: strongly prefer sitting right next to the SAME subject!
+            var adjacentSame = false;
+            for (var s = 0; s < sameSubjIntervals.length; s++) {
+              var si = sameSubjIntervals[s];
+              if (Math.abs(startM - si.end) <= 35 || Math.abs(si.start - endM) <= 35) {
+                adjacentSame = true;
+                break;
+              }
+            }
+            if (adjacentSame) score += 42;
+            else if (sameSubjIntervals.length > 0) score += 18;
+
+            // Prefer next day over same day when rescheduling from an overloaded day
+            if (fromDayId && day.id === fromDayId && !adjacentSame) score -= 12;
+
+            // Cognitive time-of-day match
+            if (isHeavyCalc && startM >= 360 && startM <= 1050) score += 8;
+            if (!isHeavyCalc && startM >= 780) score += 6;
+
+            return { score: score, adjacentSame: adjacentSame };
+          }
+
+          // A. Check unused Buffer slots on this day
+          day.tasks.forEach(function (candTask) {
             if (candTask.isBuffer && !checked[candTask.id] && candTask.id !== task.id) {
               var br = parseClockRange(candTask.clock, candTask.slot);
               if (br) {
                 var endM = Math.min(br.end, br.start + dur);
                 if (endM - br.start < 30) endM = br.end;
-                var clk = formatMinutes(br.start) + "–" + formatMinutes(endM);
-                return {
-                  dayId: dObj.id,
-                  dayLabel: fmtDayShort(dObj),
-                  slot: candTask.slot,
-                  clock: clk,
-                  replaceBufferId: candTask.id,
-                  reason: "Thay vào khung Buffer rảnh ở " + fmtDayShort(dObj) + " (trước lịch thi " + sm.label + ")"
-                };
+                var sc = scoreWindow(br.start, endM, true);
+                if (sc) {
+                  var reasonParts = ["Thay khung Buffer ở " + fmtDayShort(day)];
+                  if (sc.adjacentSame) reasonParts.push("liền khối " + sm.label);
+                  if (minPrereqLabel) reasonParts.push("sau " + minPrereqLabel);
+                  candidates.push({
+                    score: sc.score,
+                    dayId: day.id,
+                    dayLabel: fmtDayShort(day),
+                    slot: candTask.slot,
+                    clock: formatMinutes(br.start) + "–" + formatMinutes(endM),
+                    replaceBufferId: candTask.id,
+                    reason: reasonParts.join(" · ")
+                  });
+                }
               }
             }
-          }
-        }
-
-        // PASS 2: Find lightest non-overlapping free window before sleep curfew
-        var sortedByLoad = candIndices.slice().sort(function (a, bIdx) {
-          var la = DAYS[a].tasks.filter(function (x) { return !checked[x.id] && !x.isSleep; }).length;
-          var lb = DAYS[bIdx].tasks.filter(function (x) { return !checked[x.id] && !x.isSleep; }).length;
-          return la - lb;
-        });
-
-        for (var sIdx = 0; sIdx < sortedByLoad.length; sIdx++) {
-          var day = DAYS[sortedByLoad[sIdx]];
-          var busy = [];
-          day.tasks.forEach(function (x) {
-            if (x.id === task.id) return;
-            var rr = parseClockRange(x.clock, x.slot);
-            if (rr) busy.push(rr);
           });
-          busy.sort(function (x, y) { return x.start - y.start; });
 
-          var dayStart = (sortedByLoad[sIdx] >= 6) ? 300 : 330; // 05:00 or 05:30
-          var curfew   = (sortedByLoad[sIdx] >= 6) ? 1315 : 1460; // 21:55 exam week vs 00:20 peak week
-          var windows = [];
+          // B. Check all non-overlapping free windows on this day
+          var dayStart = (dIdx === todayIdx && day.id === "d05") ? 1095 : ((dIdx >= 6) ? 300 : 340);
+          var curfew   = (dIdx >= 6) ? 1315 : 1455;
           var cursor = dayStart;
+          var freeWins = [];
           busy.forEach(function (iv) {
             if (iv.start - cursor >= dur + 10) {
-              windows.push({ start: cursor + 5, end: Math.min(iv.start - 5, cursor + 5 + dur) });
+              freeWins.push({ start: cursor + 5, end: Math.min(iv.start - 5, cursor + 5 + dur) });
             }
             if (iv.end > cursor) cursor = iv.end;
           });
           if (curfew - cursor >= dur + 10) {
-            windows.push({ start: cursor + 5, end: cursor + 5 + dur });
+            freeWins.push({ start: cursor + 5, end: cursor + 5 + dur });
           }
 
-          if (windows.length) {
-            // Prefer morning/afternoon for heavy calc, afternoon/evening for memory subjects
-            var picked = windows[0];
-            if (isHeavyCalc) {
-              var mornWin = windows.find(function (w) { return w.start >= 330 && w.start <= 1050; });
-              if (mornWin) picked = mornWin;
-            } else {
-              var eveWin = windows.find(function (w) { return w.start >= 840; });
-              if (eveWin) picked = eveWin;
+          freeWins.forEach(function (w) {
+            // Also try placing right after minAllowedKey inside this window if window straddles it
+            var adjStart = w.start;
+            if (isFinite(minAllowedKey) && Math.floor(minAllowedKey / 2000) === dIdx) {
+              var reqM = minAllowedKey % 2000;
+              if (reqM > adjStart && reqM + dur <= w.end) adjStart = reqM;
             }
-            var slotKey = slotFromStartMin(picked.start);
-            return {
-              dayId: day.id,
-              dayLabel: fmtDayShort(day),
-              slot: slotKey,
-              clock: formatMinutes(picked.start) + "–" + formatMinutes(picked.end),
-              replaceBufferId: null,
-              reason: "Khung trống tối ưu ở " + fmtDayShort(day) + " (không trùng lịch, giữ nguyên giấc ngủ)"
-            };
-          }
+            var adjEnd = Math.min(w.end, adjStart + dur);
+            if (adjEnd - adjStart < Math.min(30, dur)) return;
+
+            var sc = scoreWindow(adjStart, adjEnd, false);
+            if (sc) {
+              var reasonParts = [sc.adjacentSame ? ("Ghép liền khối " + sm.label + " ở " + fmtDayShort(day)) : ("Khung trống ở " + fmtDayShort(day))];
+              if (minPrereqLabel) reasonParts.push("đúng thứ tự sau " + minPrereqLabel);
+              else if (maxNextLabel) reasonParts.push("trước " + maxNextLabel);
+              candidates.push({
+                score: sc.score,
+                dayId: day.id,
+                dayLabel: fmtDayShort(day),
+                slot: slotFromStartMin(adjStart),
+                clock: formatMinutes(adjStart) + "–" + formatMinutes(adjEnd),
+                replaceBufferId: null,
+                reason: reasonParts.join(" · ")
+              });
+            }
+          });
+        });
+
+        if (candidates.length) {
+          candidates.sort(function (a, b) { return b.score - a.score; });
+          return candidates[0];
         }
 
-        // PASS 3: Fallback to lightest day before exam deadline
-        var fbDay = DAYS[sortedByLoad[0] || todayIdx];
+        // Fallback respecting minDayByPrereq & deadlineIdx
+        var fbIdx = Math.min(deadlineIdx, Math.max(todayIdx, minDayByPrereq));
+        var fbDay = DAYS[fbIdx] || DAYS[todayIdx];
+        var fbStart = (isFinite(minAllowedKey) && Math.floor(minAllowedKey / 2000) === fbIdx)
+          ? Math.min(1380, (minAllowedKey % 2000) + 5)
+          : 1200;
         return {
           dayId: fbDay.id,
           dayLabel: fmtDayShort(fbDay),
-          slot: "eve",
-          clock: "20:00–20:50",
+          slot: slotFromStartMin(fbStart),
+          clock: formatMinutes(fbStart) + "–" + formatMinutes(fbStart + dur),
           replaceBufferId: null,
-          reason: "Ngày nhẹ tải nhất trước thi " + sm.label + " (có thể chỉnh lại giờ cho vừa sức)"
+          reason: "Đúng thứ tự kiến thức ở " + fmtDayShort(fbDay) + (minPrereqLabel ? (" (sau " + minPrereqLabel + ")") : "")
         };
       }
 
-      // Expose read-only audit helper for automated browser verification
+      // Expose read-only audit & logic test helper for automated browser verification
       window.__CK1_AUDIT__ = function () {
         var totals = {};
         var conflicts = 0;
@@ -4595,15 +5473,21 @@
         BACKLOG.forEach(function (t) {
           if (t.papers) totals[t.subj] = (totals[t.subj] || 0) + t.papers;
         });
+        var logicViolations = findLogicViolations();
         return {
           totals: totals,
           taskCount: DAYS.reduce(function (a, d) { return a + d.tasks.length; }, 0),
           backlogCount: BACKLOG.length,
           conflictCount: conflicts,
+          logicViolationCount: Object.keys(logicViolations).length,
+          logicViolations: logicViolations,
           undoDepth: undoStack.length,
           redoDepth: redoStack.length,
           stateVersion: APP.version,
-          migratedFromLegacy: migratedFromLegacy
+          migratedFromLegacy: migratedFromLegacy,
+          analyzeTaskLogic: analyzeTaskLogic,
+          requiresBefore: requiresBefore,
+          findSmartSlot: findSmartSlot
         };
       };
 
@@ -4811,6 +5695,8 @@
         var dPct = dTot ? Math.round((dDon / dTot) * 100) : 0;
         var ringOffset = (100.53 * (1 - (dTot ? dDon / dTot : 0))).toFixed(2);
         var conflictMap = findConflictsForDay(day);
+        var logicViolations = findLogicViolations();
+        var dayLogicViolCnt = day.tasks.filter(function (t) { return !!logicViolations[t.id]; }).length;
 
         var periodOrder = ["early", "morn", "noon", "aft", "eve", "late"];
         var bodyHtml = "";
@@ -4840,6 +5726,12 @@
               var chipLabel = t.labelOverride || sm.label;
               var isLockedFixed = (t.isMandatory || t.isExam) && !t.unlocked;
 
+              // Monotasking Subject-Block thread detection (consecutive flexible tasks of same curriculum subject)
+              var isBlockSubj = !t.isMandatory && !t.isExam && !t.isSleep && !t.isBuffer && t.subj !== "fixed" && t.subj !== "vact" && t.subj !== "ielts";
+              var prevSame = isBlockSubj && posInPeriod > 0 && !list[posInPeriod - 1].isMandatory && !list[posInPeriod - 1].isExam && !list[posInPeriod - 1].isSleep && list[posInPeriod - 1].subj === t.subj;
+              var nextSame = isBlockSubj && posInPeriod < list.length - 1 && !list[posInPeriod + 1].isMandatory && !list[posInPeriod + 1].isExam && !list[posInPeriod + 1].isSleep && list[posInPeriod + 1].subj === t.subj;
+              var blockCls = (prevSame && nextSame) ? " in-block-mid" : (nextSame ? " in-block-start" : (prevSame ? " in-block-end" : ""));
+
               var isCurrentSlot = false;
               if (day.isToday && !isDone) {
                 var rNow = parseClockRange(t.clock, t.slot);
@@ -4851,7 +5743,7 @@
                 }
               }
 
-              var rowCls = "study-entry " + subCls +
+              var rowCls = "study-entry " + subCls + blockCls +
                 (isDone ? " is-done" : "") +
                 (t.isExam ? " is-exam" : "") +
                 (t.isMandatory ? " is-mandatory" : "") +
@@ -4862,6 +5754,10 @@
               var paperTxt = (t.papers > 0 && sm.unit) ? '<span class="entry-papers">+' + t.papers + ' ' + sm.unit + '</span>' : '';
               var nowPill = isCurrentSlot ? '<span class="now-badge"><span class="now-dot" aria-hidden="true"></span>Đang vào ca</span>' : '';
               var conflictPill = conflictMap[t.id] ? '<span class="conflict-badge">Trùng giờ</span>' : '';
+              var logicInfo = logicViolations[t.id];
+              var logicPill = logicInfo
+                ? '<span class="logic-warn-badge" title="' + escHtml(logicInfo.msg) + '"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Sai thứ tự</span>'
+                : '';
               var makeupPill = t.isMakeup ? '<span class="makeup-badge">Học bù</span>' : '';
               var cueHtml = t.cue ? '<div class="entry-cue">' + escHtml(t.cue) + '</div>' : '';
               var metaHtml = t.meta ? '<span class="goal-meta">' + escHtml(t.meta) + '</span>' : '';
@@ -4901,13 +5797,14 @@
                 '<div class="' + rowCls + '" style="--stagger-i:' + (staggerIdx++) + ';" data-row-day="' + day.id + '" data-row-slot="' + pKey + '" data-row-id="' + t.id + '"' + (!isLockedFixed ? ' draggable="true" data-drag-day="' + day.id + '" data-drag-id="' + t.id + '"' : '') + '>' +
                   '<input type="checkbox" id="' + chkId + '" class="study-check" data-task-id="' + t.id + '"' + (isDone ? ' checked' : '') + ' />' +
                   '<div class="entry-time-col">' +
-                    '<span class="entry-clock">' + escHtml(t.clock) + '</span>' +
+                    '<span class="entry-clock' + (!isLockedFixed ? ' clickable-clock' : '') + '"' + (!isLockedFixed ? ' data-edit-task="' + t.id + '" data-day-id="' + day.id + '" title="Bấm để chỉnh giờ (±5p) hoặc dời ca"' : '') + '>' + escHtml(t.clock) + '</span>' +
                     paperTxt +
                   '</div>' +
                   '<div class="entry-body">' +
                     '<div class="entry-head"' + (!goalHtml && !cueHtml ? ' style="margin-bottom:0;"' : '') + '>' +
                       '<span class="subj-chip ' + subCls + '">' + escHtml(chipLabel) + '</span>' +
                       makeupPill +
+                      logicPill +
                       conflictPill +
                       nowPill +
                       '<label for="' + chkId + '" class="entry-title-lbl">' + escHtml(t.title) + '</label>' +
@@ -4966,6 +5863,14 @@
               '</div>' +
               '<div class="page-flex-bar">' +
                 '<button type="button" class="flex-mini-btn" data-add-task="' + day.id + '">+ Thêm ca</button>' +
+                '<button type="button" class="flex-mini-btn' + (dayLogicViolCnt > 0 ? ' warn-hint' : '') + '" data-sort-logic="' + day.id + '" title="Tự động sắp đúng trình tự Học mới → Ôn tập → Làm đề → Tổng kết và gom theo từng khối môn">' +
+                  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h14"/><path d="M3 12h10"/><path d="M3 18h6"/><path d="m17 14 3 3 3-3"/><path d="M20 7v10"/></svg>' +
+                  'Sắp theo logic' + (dayLogicViolCnt > 0 ? ' (' + dayLogicViolCnt + ')' : '') +
+                '</button>' +
+                '<button type="button" class="flex-mini-btn' + (Object.keys(conflictMap).length > 0 ? ' warn-hint' : '') + '" data-refresh-clocks="' + day.id + '" title="Cập nhật lại khung giờ nối tiếp nhau theo thứ tự hiện tại (giữ nguyên ca cố định & ngủ)">' +
+                  '<svg class="refresh-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>' +
+                  'Xếp lại giờ' +
+                '</button>' +
                 '<button type="button" class="flex-mini-btn" data-gather-late="' + day.id + '" title="Đẩy toàn bộ ca tự học chưa tick của ngày này vào khay Chờ học bù">Gom ca trễ</button>' +
                 (BACKLOG.length > 0 ? '<button type="button" class="flex-mini-btn" data-scroll-backlog="1" style="border-color:var(--sub-hoa-bd); color:var(--sub-hoa-ink);">Chờ bù (' + BACKLOG.length + ')</button>' : '') +
                 '<span class="undo-capsule" role="group" aria-label="Hoàn tác và làm lại">' +
@@ -5136,9 +6041,52 @@
         document.getElementById("mCue").value = task.cue || "";
         document.getElementById("mIsMakeup").checked = (mode === "backlog") ? true : !!task.isMakeup;
         document.getElementById("mIsSleep").checked = !!task.isSleep;
+        syncTimeSteppersFromInput();
 
         modalEl.classList.add("open");
         setTimeout(function () { document.getElementById("mTitle").focus(); }, 60);
+      }
+
+      function syncTimeSteppersFromInput() {
+        var raw = document.getElementById("mClock").value || "";
+        var slot = document.getElementById("mSlot").value || "eve";
+        var r = parseClockRange(raw, slot);
+        var sEl = document.getElementById("mStartDisp");
+        var eEl = document.getElementById("mEndDisp");
+        var dEl = document.getElementById("mDurDisp");
+        if (!sEl || !eEl || !dEl) return;
+        if (!r) {
+          sEl.textContent = "--:--";
+          eEl.textContent = "--:--";
+          dEl.textContent = "--";
+          return;
+        }
+        sEl.textContent = formatMinutes(r.start);
+        eEl.textContent = formatMinutes(r.end);
+        dEl.textContent = (r.end - r.start) + "p";
+      }
+
+      function nudgeModalTime(which, deltaMin) {
+        var slot = document.getElementById("mSlot").value || "eve";
+        var raw = document.getElementById("mClock").value || "";
+        var r = parseClockRange(raw, slot) || { start: 1290, end: 1340 }; // default 21:30–22:20
+        var s = r.start;
+        var e = r.end;
+        if (which === "start") {
+          s = s + deltaMin;
+          if (s >= e - 5) e = s + 5;
+        } else if (which === "end") {
+          e = Math.max(s + 5, e + deltaMin);
+        } else if (which === "both") {
+          s = s + deltaMin;
+          e = e + deltaMin;
+        }
+        // Normalize wrap around 04:00 study-day boundary safely
+        while (s < 240) { s += 1440; e += 1440; }
+        while (s >= 1680) { s -= 1440; e -= 1440; }
+        document.getElementById("mClock").value = formatMinutes(s) + "–" + formatMinutes(e);
+        document.getElementById("mSlot").value = slotFromStartMin(s);
+        syncTimeSteppersFromInput();
       }
 
       function closeTaskModal() {
@@ -5146,12 +6094,34 @@
         modalCtx = null;
       }
 
-      // ==================== HSXS GRADEBOOK CALCULATOR ====================
+      // ==================== HSXS GRADEBOOK CALCULATOR (FULL EDITABLE TX / GK / CK) ====================
       function computeScore(s, ck) {
         var sum = 0;
         for (var i = 0; i < s.tx.length; i++) sum += s.tx[i];
         var raw = (sum + 2 * s.gk + 3 * ck) / (s.tx.length + 5);
         return { raw: raw, tbm: round1(raw) };
+      }
+      function minCkForTarget(s, targetTbm) {
+        for (var q = 0; q <= 40; q++) {
+          var ckVal = q * 0.25;
+          if (computeScore(s, ckVal).tbm >= targetTbm) return ckVal;
+        }
+        return null;
+      }
+      function dynamicReqText(s) {
+        var min9 = minCkForTarget(s, 9.0);
+        var min65 = minCkForTarget(s, 6.5);
+        var maxHk1 = computeScore(s, 10.0).tbm;
+        if (s.id === "ly" && min9 === null) {
+          return "Tối đa HK1: " + maxHk1.toFixed(1) + " (kéo HK2)";
+        }
+        if (s.id === "hoa" || s.id === "dia") {
+          return min9 !== null ? ("Bắt buộc CK ≥ " + min9.toFixed(2)) : ("Tối đa HK1: " + maxHk1.toFixed(1) + " (thiếu 9.0)");
+        }
+        if (s.id === "van" || s.id === "su") {
+          return "An toàn ≥ " + (min65 !== null ? min65.toFixed(2) : "—") + (min9 !== null ? (" | 9.0: ≥ " + min9.toFixed(2)) : "");
+        }
+        return min9 !== null ? ("Cần CK ≥ " + min9.toFixed(2) + " để ≥ 9.0") : ("Tối đa HK1: " + maxHk1.toFixed(1));
       }
       function minHk2ForNine(hk1) {
         for (var i = 50; i <= 100; i++) {
@@ -5161,10 +6131,9 @@
         return "> 10.0";
       }
       function scoreMeta(s, tbm) {
-        if (s.locked) return { html: '<span class="subj-chip sub-dia">Đã chốt ≥ 9.0</span>', color: "var(--s-ok)", isNine: true };
         if (tbm >= 9.0) return { html: '<span class="subj-chip sub-dia">Đạt ≥ 9.0</span>', color: "var(--s-ok)", isNine: true };
         if (tbm < 6.5)  return { html: '<span class="subj-chip sub-exam">Dưới 6.5</span>', color: "var(--s-danger)", isNine: false };
-        if (s.id === "toan" || s.id === "anh" || s.id === "hoa" || s.id === "dia") {
+        if (s.id === "toan" || s.id === "anh" || s.id === "hoa" || s.id === "dia" || s.id === "gdqp" || s.id === "tin") {
           return { html: '<span class="subj-chip sub-hoa">Thiếu 9.0</span>', color: "var(--s-warn)", isNine: false };
         }
         return { html: '<span class="subj-chip sub-toan">An toàn ≥ 6.5</span>', color: "var(--s-accent)", isNine: false };
@@ -5176,15 +6145,47 @@
           var r = computeScore(s, s.ck);
           var st = scoreMeta(s, r.tbm);
           var wPct = Math.min(100, Math.max(0, r.tbm * 10));
+          var isEdOpen = !!openGradeEditors[s.id];
 
-          var ctrlHtml = s.locked
-            ? '<div style="font-size:12.8px; color:var(--s-ink-muted); padding:4px 0;">Điểm CK1 đã chốt cố định: <strong>10.00</strong></div>'
-            : '<div style="display:flex; align-items:center; gap:8px;">' +
-                '<button type="button" class="mini-key" aria-label="Giảm điểm ' + s.name + '" data-step-id="' + s.id + '" data-dir="-1">−</button>' +
-                '<input type="range" class="score-slider" min="0" max="10" step="0.25" aria-label="Thanh kéo điểm CK1 ' + s.name + '" data-slider-id="' + s.id + '" value="' + s.ck + '" />' +
-                '<button type="button" class="mini-key" aria-label="Tăng điểm ' + s.name + '" data-step-id="' + s.id + '" data-dir="1">+</button>' +
-                '<input type="number" class="desk-input tabular" min="0" max="10" step="0.25" aria-label="Nhập điểm CK1 ' + s.name + '" data-ck-id="' + s.id + '" value="' + s.ck.toFixed(2) + '" style="width:66px; text-align:center; font-weight:700; padding:4px 5px;" />' +
+          var txEditorHtml = "";
+          if (isEdOpen) {
+            var txPills = s.tx.map(function (v, idx) {
+              return (
+                '<span class="tx-pill-edit">' +
+                  '<input type="number" class="tx-num-in" min="0" max="10" step="0.25" value="' + v + '" data-tx-subj="' + s.id + '" data-tx-idx="' + idx + '" aria-label="Điểm TX ' + (idx + 1) + ' môn ' + s.name + '" />' +
+                  (s.tx.length > 1 ? '<button type="button" class="tx-del-btn" data-tx-del-subj="' + s.id + '" data-tx-del-idx="' + idx + '" title="Xóa cột TX này" aria-label="Xóa cột TX">&times;</button>' : '') +
+                '</span>'
+              );
+            }).join("");
+
+            txEditorHtml =
+              '<div class="grade-edit-drawer">' +
+                '<div>' +
+                  '<div style="font-size:11.5px; font-weight:700; color:var(--s-ink-muted); margin-bottom:5px;">Các cột điểm TX (hệ số 1):</div>' +
+                  '<div class="tx-pills-wrap">' +
+                    txPills +
+                    '<button type="button" class="bk-btn smart" data-tx-add-subj="' + s.id + '">+ Thêm TX</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="gk-edit-row">' +
+                  '<span style="font-weight:700;">Điểm Giữa kỳ (hệ số 2):</span>' +
+                  '<div style="display:inline-flex; align-items:center; gap:5px;">' +
+                    '<button type="button" class="mini-key" data-gk-step="' + s.id + '" data-dir="-1" aria-label="Giảm điểm GK ' + s.name + '">−</button>' +
+                    '<input type="number" class="desk-input tabular" min="0" max="10" step="0.25" value="' + s.gk + '" data-gk-id="' + s.id + '" aria-label="Điểm GK ' + s.name + '" style="width:62px; min-height:28px; padding:2px 4px; text-align:center; font-weight:700;" />' +
+                    '<button type="button" class="mini-key" data-gk-step="' + s.id + '" data-dir="1" aria-label="Tăng điểm GK ' + s.name + '">+</button>' +
+                  '</div>' +
+                '</div>' +
               '</div>';
+          }
+
+          var ctrlHtml =
+            '<div style="display:flex; align-items:center; gap:8px;">' +
+              '<span style="font-size:11.5px; font-weight:700; color:var(--s-ink-muted); min-width:24px;">CK</span>' +
+              '<button type="button" class="mini-key" aria-label="Giảm điểm CK ' + s.name + '" data-step-id="' + s.id + '" data-dir="-1">−</button>' +
+              '<input type="range" class="score-slider" min="0" max="10" step="0.25" aria-label="Thanh kéo điểm CK1 ' + s.name + '" data-slider-id="' + s.id + '" value="' + s.ck + '" />' +
+              '<button type="button" class="mini-key" aria-label="Tăng điểm CK ' + s.name + '" data-step-id="' + s.id + '" data-dir="1">+</button>' +
+              '<input type="number" class="desk-input tabular" min="0" max="10" step="0.25" aria-label="Nhập điểm CK1 ' + s.name + '" data-ck-id="' + s.id + '" value="' + s.ck.toFixed(2) + '" style="width:64px; text-align:center; font-weight:700; padding:4px 5px;" />' +
+            '</div>';
 
           html +=
             '<article class="grade-slip ' + s.cls + (s.critical ? ' is-critical' : '') + '">' +
@@ -5195,7 +6196,7 @@
                     '<span class="subj-chip ' + s.cls + '">' + s.name + '</span>' +
                     '<span id="st_' + s.id + '">' + st.html + '</span>' +
                   '</div>' +
-                  '<div class="grade-subline">' + s.note + ' — ' + s.reqText + '</div>' +
+                  '<div id="subline_' + s.id + '" class="grade-subline">' + s.note + ' — ' + dynamicReqText(s) + '</div>' +
                 '</div>' +
                 '<div id="tbm_' + s.id + '" class="grade-score-col">' +
                   '<div class="grade-tbm' + (st.isNine ? ' circled' : '') + '" style="color:' + st.color + ';">' + r.tbm.toFixed(1) + '</div>' +
@@ -5203,9 +6204,10 @@
                 '</div>' +
               '</div>' +
               '<div class="grade-cols tabular">' +
-                '<span>TX: <strong style="color:var(--s-ink-primary);">' + s.tx.join(", ") + '</strong></span>' +
-                '<span>GK: <strong style="color:var(--s-ink-primary);">' + s.gk + '</strong></span>' +
+                '<span id="cols_' + s.id + '">TX: <strong style="color:var(--s-ink-primary);">' + s.tx.join(", ") + '</strong> | GK: <strong style="color:var(--s-ink-primary);">' + s.gk + '</strong></span>' +
+                '<button type="button" class="grade-edit-tog' + (isEdOpen ? ' open' : '') + '" data-toggle-grade-edit="' + s.id + '">' + (isEdOpen ? 'Xong' : 'Sửa TX/GK') + '</button>' +
               '</div>' +
+              txEditorHtml +
               '<div class="ruler-gauge">' +
                 '<div id="gfill_' + s.id + '" class="ruler-gauge-fill" style="width:' + wPct + '%; background:' + st.color + ';"></div>' +
                 '<div class="gauge-notch" style="left:65%; background:var(--s-warn);"></div>' +
@@ -5229,9 +6231,13 @@
         var elTbm = document.getElementById("tbm_" + id);
         var elSt  = document.getElementById("st_" + id);
         var elGf  = document.getElementById("gfill_" + id);
+        var elSub = document.getElementById("subline_" + id);
+        var elCol = document.getElementById("cols_" + id);
         if (elTbm) elTbm.innerHTML = '<div class="grade-tbm' + (st.isNine ? ' circled' : '') + '" style="color:' + st.color + ';">' + r.tbm.toFixed(1) + '</div><div class="grade-raw">Thô ' + r.raw.toFixed(2) + '</div>';
         if (elSt) elSt.innerHTML = st.html;
         if (elGf) { elGf.style.width = wPct + "%"; elGf.style.background = st.color; }
+        if (elSub) elSub.textContent = s.note + " — " + dynamicReqText(s);
+        if (elCol) elCol.innerHTML = 'TX: <strong style="color:var(--s-ink-primary);">' + s.tx.join(", ") + '</strong> | GK: <strong style="color:var(--s-ink-primary);">' + s.gk + '</strong>';
         refreshHsxsKpis(true);
       }
 
@@ -5282,11 +6288,20 @@
         var critEl = document.getElementById("kpiCritical");
         critEl.textContent = "Hóa " + hoaVal.toFixed(1) + " / Địa " + diaVal.toFixed(1);
         critEl.style.color = (hoaVal >= 9.0 && diaVal >= 9.0) ? "var(--s-ok)" : "var(--s-warn)";
+        var hoaS = SUBJECT_SCORES.find(function (x) { return x.id === "hoa"; });
+        var diaS = SUBJECT_SCORES.find(function (x) { return x.id === "dia"; });
+        if (critEl.nextElementSibling && hoaS && diaS) {
+          var mH = minCkForTarget(hoaS, 9.0);
+          var mD = minCkForTarget(diaS, 9.0);
+          critEl.nextElementSibling.textContent = "Cần CK ≥ 9.0: Hóa " + (mH !== null ? mH.toFixed(2) : ">10") + " | Địa " + (mD !== null ? mD.toFixed(2) : ">10");
+        }
       }
 
       function persistScores() {
         var out = {};
-        SUBJECT_SCORES.forEach(function (s) { if (!s.locked) out[s.id] = s.ck; });
+        SUBJECT_SCORES.forEach(function (s) {
+          out[s.id] = { tx: s.tx.slice(), gk: s.gk, ck: s.ck };
+        });
         scores = out;
         persistState();
       }
@@ -5432,6 +6447,48 @@
         var addBtn = e.target.closest("[data-add-task]");
         if (addBtn) {
           openTaskModal("add", addBtn.getAttribute("data-add-task"), null);
+          return;
+        }
+
+        var logicBtn = e.target.closest("[data-sort-logic]");
+        if (logicBtn) {
+          var lDayId = logicBtn.getAttribute("data-sort-logic");
+          var lDay = DAYS.find(function (d) { return d.id === lDayId; });
+          if (lDay) {
+            pushUndo("Sắp xếp theo logic bài học");
+            var movedCnt = sortDayByLogic(lDay);
+            persistState();
+            renderMetaAndStrip(false);
+            renderSchedule(false);
+            var remViol = lDay.tasks.filter(function (t) { return !!findLogicViolations()[t.id]; }).length;
+            showToast(movedCnt > 0
+              ? ("Đã sắp lại " + movedCnt + " ca đúng trình tự Học → Ôn → Đề" + (remViol === 0 ? " và cập nhật giờ" : ""))
+              : "Trình tự bài học và khối môn trong ngày đã hợp lý");
+          }
+          return;
+        }
+
+        var refBtn = e.target.closest("[data-refresh-clocks]");
+        if (refBtn) {
+          var rDayId = refBtn.getAttribute("data-refresh-clocks");
+          var rDay = DAYS.find(function (d) { return d.id === rDayId; });
+          if (rDay) {
+            pushUndo("Xếp lại giờ trong ngày");
+            var changed = reflowDayClocks(rDay);
+            persistState();
+            renderMetaAndStrip(false);
+            renderSchedule(false);
+            var liveBtn = document.querySelector('[data-refresh-clocks="' + rDayId + '"]');
+            if (liveBtn) {
+              liveBtn.classList.remove("is-spinning");
+              void liveBtn.offsetWidth;
+              liveBtn.classList.add("is-spinning");
+            }
+            var remConf = Object.keys(findConflictsForDay(rDay)).length;
+            showToast(changed > 0
+              ? ("Đã xếp lại giờ cho " + changed + " ca" + (remConf === 0 ? " (hết trùng giờ)" : " (" + remConf + " ca còn chạm giờ ngủ)"))
+              : "Khung giờ trong ngày đã nối tiếp gọn gàng");
+          }
           return;
         }
 
@@ -5619,7 +6676,9 @@
       document.getElementById("btnAutoDistributeBacklog").addEventListener("click", function () {
         if (!BACKLOG.length) return;
         pushUndo("Xếp tự động " + BACKLOG.length + " ca bù");
-        var ids = BACKLOG.map(function (x) { return x.id; });
+        // Sort backlog topologically (Learning -> Review -> Part 1 < Part 2 -> Exam #1 < #2 -> Summary) before placing!
+        var ordered = BACKLOG.slice().sort(compareTasksLogic);
+        var ids = ordered.map(function (x) { return x.id; });
         var count = 0;
         var lastDay = selectedDay;
         ids.forEach(function (id) {
@@ -5629,7 +6688,7 @@
         selectedDay = lastDay;
         renderMetaAndStrip(true);
         renderSchedule(true);
-        showToast("Đã tự xếp tối ưu " + count + " ca học bù trước ngày thi");
+        showToast("Đã tự xếp " + count + " ca bù đúng trình tự Học → Ôn → Đề");
       });
 
       // Modal actions
@@ -5647,7 +6706,17 @@
         var curClock = document.getElementById("mClock").value;
         var dummy = { id: modalCtx.taskId || "__tmp__", clock: curClock, slot: tgtSlot, subj: document.getElementById("mSubj").value, papers: parseInt(document.getElementById("mPapers").value, 10) || 0 };
         var suggestedClock = assignSmartDropTime(dObj, dummy, tgtSlot, null, "after");
-        if (suggestedClock) document.getElementById("mClock").value = suggestedClock;
+        if (suggestedClock) {
+          document.getElementById("mClock").value = suggestedClock;
+          syncTimeSteppersFromInput();
+        }
+      });
+
+      document.getElementById("mClock").addEventListener("input", syncTimeSteppersFromInput);
+      modalEl.addEventListener("click", function (e) {
+        var nb = e.target.closest("[data-time-nudge]");
+        if (!nb) return;
+        nudgeModalTime(nb.getAttribute("data-time-nudge"), parseInt(nb.getAttribute("data-delta"), 10));
       });
 
       document.getElementById("btnApplySmartMove").addEventListener("click", function () {
@@ -5683,12 +6752,13 @@
           : removeTaskFromDay(modalCtx.dayId, modalCtx.taskId);
         if (!t) { undoStack.pop(); return; }
         t.isMakeup = true;
+        assignSmartDropTime(nextDay, t, t.slot, null, "after");
         insertTaskIntoDay(nextDay.id, t, null);
         justMovedId = t.id;
         persistState();
         closeTaskModal();
         selectDay(nextDay.id);
-        showToast("Đã dời sang " + fmtDayShort(nextDay));
+        showToast("Đã dời sang " + fmtDayShort(nextDay) + " (" + t.clock + ")");
       });
 
       document.getElementById("btnPushToBacklog").addEventListener("click", function () {
@@ -5814,7 +6884,7 @@
           DAYS = deepClone(DEFAULT_DAYS);
           DAYS.forEach(function (d) { d.isToday = (d.id === matchedToday); });
           BACKLOG = [];
-          checked = { v4_01_2: true };
+          checked = deepClone(DEFAULT_CHECKED);
           bonus = {};
           persistState();
           resetBtn.classList.remove("confirming");
@@ -5849,6 +6919,36 @@
       });
 
       document.getElementById("hsxsCardsGrid").addEventListener("input", function (e) {
+        // 1. Editable TX column
+        var txIn = e.target.closest("[data-tx-subj]");
+        if (txIn) {
+          var sid = txIn.getAttribute("data-tx-subj");
+          var tidx = parseInt(txIn.getAttribute("data-tx-idx"), 10);
+          var tv = parseFloat(txIn.value);
+          if (isNaN(tv)) return;
+          tv = Math.max(0, Math.min(10, Math.round(tv * 100) / 100));
+          var ts = SUBJECT_SCORES.find(function (x) { return x.id === sid; });
+          if (!ts || tidx < 0 || tidx >= ts.tx.length) return;
+          ts.tx[tidx] = tv;
+          persistScores();
+          updateScoreCard(sid);
+          return;
+        }
+        // 2. Editable GK input
+        var gkIn = e.target.closest("[data-gk-id]");
+        if (gkIn) {
+          var gid = gkIn.getAttribute("data-gk-id");
+          var gv = parseFloat(gkIn.value);
+          if (isNaN(gv)) return;
+          gv = Math.max(0, Math.min(10, Math.round(gv * 100) / 100));
+          var gs = SUBJECT_SCORES.find(function (x) { return x.id === gid; });
+          if (!gs) return;
+          gs.gk = gv;
+          persistScores();
+          updateScoreCard(gid);
+          return;
+        }
+        // 3. CK slider or number input
         var sl = e.target.closest("[data-slider-id]");
         var inp = e.target.closest("[data-ck-id]");
         var id = sl ? sl.getAttribute("data-slider-id") : (inp ? inp.getAttribute("data-ck-id") : null);
@@ -5857,7 +6957,7 @@
         if (isNaN(v)) return;
         v = Math.max(0, Math.min(10, v));
         var s = SUBJECT_SCORES.find(function (x) { return x.id === id; });
-        if (!s || s.locked) return;
+        if (!s) return;
         s.ck = v;
         persistScores();
         if (sl) {
@@ -5871,12 +6971,58 @@
       });
 
       document.getElementById("hsxsCardsGrid").addEventListener("click", function (e) {
+        var togBtn = e.target.closest("[data-toggle-grade-edit]");
+        if (togBtn) {
+          var tid = togBtn.getAttribute("data-toggle-grade-edit");
+          openGradeEditors[tid] = !openGradeEditors[tid];
+          renderHsxsCards();
+          return;
+        }
+        var addTxBtn = e.target.closest("[data-tx-add-subj]");
+        if (addTxBtn) {
+          var aid = addTxBtn.getAttribute("data-tx-add-subj");
+          var as = SUBJECT_SCORES.find(function (x) { return x.id === aid; });
+          if (!as) return;
+          as.tx.push(9.0);
+          openGradeEditors[aid] = true;
+          persistScores();
+          renderHsxsCards();
+          var inputs = document.querySelectorAll('[data-tx-subj="' + aid + '"]');
+          if (inputs.length) { inputs[inputs.length - 1].focus(); inputs[inputs.length - 1].select(); }
+          showToast("Đã thêm cột TX cho " + as.name);
+          return;
+        }
+        var delTxBtn = e.target.closest("[data-tx-del-subj]");
+        if (delTxBtn) {
+          var did = delTxBtn.getAttribute("data-tx-del-subj");
+          var didx = parseInt(delTxBtn.getAttribute("data-tx-del-idx"), 10);
+          var ds = SUBJECT_SCORES.find(function (x) { return x.id === did; });
+          if (!ds || ds.tx.length <= 1) return;
+          ds.tx.splice(didx, 1);
+          persistScores();
+          renderHsxsCards();
+          showToast("Đã xóa cột TX môn " + ds.name);
+          return;
+        }
+        var gkStepBtn = e.target.closest("[data-gk-step]");
+        if (gkStepBtn) {
+          var gkid = gkStepBtn.getAttribute("data-gk-step");
+          var gdir = parseInt(gkStepBtn.getAttribute("data-dir"), 10);
+          var gks = SUBJECT_SCORES.find(function (x) { return x.id === gkid; });
+          if (!gks) return;
+          gks.gk = Math.max(0, Math.min(10, Math.round((gks.gk + gdir * 0.25) * 100) / 100));
+          persistScores();
+          var gEl = document.querySelector('[data-gk-id="' + gkid + '"]');
+          if (gEl) gEl.value = gks.gk;
+          updateScoreCard(gkid);
+          return;
+        }
         var btn = e.target.closest("[data-step-id]");
         if (!btn) return;
         var id = btn.getAttribute("data-step-id");
         var dir = parseInt(btn.getAttribute("data-dir"), 10);
         var s = SUBJECT_SCORES.find(function (x) { return x.id === id; });
-        if (!s || s.locked) return;
+        if (!s) return;
         s.ck = Math.max(0, Math.min(10, Math.round((s.ck + dir * 0.25) * 100) / 100));
         persistScores();
         var nEl = document.querySelector('[data-ck-id="' + id + '"]');
@@ -5887,16 +7033,50 @@
       });
 
       document.getElementById("btnPresetDmt").addEventListener("click", function () {
-        SUBJECT_SCORES.forEach(function (s) { if (!s.locked) s.ck = s.dmtCk; });
+        SUBJECT_SCORES.forEach(function (s) { s.ck = s.dmtCk; });
         persistScores(); renderHsxsCards(); showToast("Đã nạp kịch bản ĐMT tối ưu");
       });
       document.getElementById("btnPresetTight").addEventListener("click", function () {
-        SUBJECT_SCORES.forEach(function (s) { if (!s.locked) s.ck = s.tightCk; });
-        persistScores(); renderHsxsCards(); showToast("Đã nạp mốc tối thiểu 6 suất 9.0");
+        SUBJECT_SCORES.forEach(function (s) {
+          if (s.id === "gdqp" || s.id === "tin") s.ck = 10.0;
+          else if (s.id === "toan" || s.id === "anh" || s.id === "hoa" || s.id === "dia") {
+            var m9 = minCkForTarget(s, 9.0);
+            s.ck = m9 !== null ? m9 : 10.0;
+          } else if (s.id === "ly") {
+            s.ck = 9.5;
+          } else {
+            var m65 = minCkForTarget(s, 6.5);
+            s.ck = m65 !== null ? m65 : 4.0;
+          }
+        });
+        persistScores(); renderHsxsCards(); showToast("Đã nạp mốc CK tối thiểu theo điểm TX/GK hiện tại");
       });
       document.getElementById("btnPresetRisk").addEventListener("click", function () {
-        SUBJECT_SCORES.forEach(function (s) { if (!s.locked) s.ck = (s.id === "dia") ? 8.75 : s.dmtCk; });
+        SUBJECT_SCORES.forEach(function (s) { s.ck = (s.id === "dia") ? 8.75 : s.dmtCk; });
         persistScores(); renderHsxsCards(); showToast("Đang thử Địa xuống 8.75");
+      });
+
+      var resetScoresTimer = null;
+      var resetScoresBtn = document.getElementById("btnResetScores");
+      resetScoresBtn.addEventListener("click", function () {
+        if (!resetScoresBtn.classList.contains("confirming")) {
+          resetScoresBtn.classList.add("confirming");
+          resetScoresBtn.textContent = "Xác nhận đặt lại?";
+          clearTimeout(resetScoresTimer);
+          resetScoresTimer = setTimeout(function () {
+            resetScoresBtn.classList.remove("confirming");
+            resetScoresBtn.textContent = "Khôi phục điểm gốc";
+          }, 3500);
+        } else {
+          clearTimeout(resetScoresTimer);
+          resetScoresBtn.classList.remove("confirming");
+          resetScoresBtn.textContent = "Khôi phục điểm gốc";
+          SUBJECT_SCORES = deepClone(DEFAULT_SUBJECT_SCORES);
+          openGradeEditors = {};
+          persistScores();
+          renderHsxsCards();
+          showToast("Đã khôi phục toàn bộ điểm TX, GK, CK về bảng gốc");
+        }
       });
 
       // Structured Trap Log Events
@@ -6162,6 +7342,9 @@
       renderChemTopics();
       renderTraps();
       renderPacerUi();
+      if (migratedToV4) {
+        showToast("Đã cập nhật lịch khối môn từ 18:15 hôm nay 02/01 (bắt đầu Vật lí)");
+      }
       setInterval(updateCasioLcd, 1000);
     })();
   </script>
